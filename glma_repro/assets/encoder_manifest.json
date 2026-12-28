@@ -1,0 +1,526 @@
+{
+  "status": "ok",
+  "offline": true,
+  "torch_version": "2.5.1",
+  "cache_sha256": "cd793a60627d292c656695185f2fd08b5d773b73b5bd5fcd41f35183f549d90e",
+  "context_scale": 8.0,
+  "models": {
+    "text": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "local_path": "[local-path-redacted]",
+      "config_name_or_path": "nreimers/MiniLM-L6-H384-uncased",
+      "embedding_dim": 384,
+      "pooling": "L2-normalized masked token mean",
+      "frozen": true,
+      "executed": true,
+      "local_files_only": true,
+      "missing_keys": [],
+      "unexpected_keys": [
+        "pooler.dense.bias",
+        "pooler.dense.weight"
+      ],
+      "note": "",
+      "max_pairwise_cosine_distance": 0.9686686992645264
+    },
+    "acoustic": {
+      "model_id": "facebook/wav2vec2-base-960h",
+      "local_path": "[local-path-redacted]",
+      "config_name_or_path": "facebook/wav2vec2-base-960h",
+      "embedding_dim": 768,
+      "pooling": "L2-normalized time mean",
+      "frozen": true,
+      "executed": true,
+      "local_files_only": true,
+      "missing_keys": [
+        "wav2vec2.masked_spec_embed"
+      ],
+      "unexpected_keys": [],
+      "note": "SpecAugment mask embedding is disabled and never executed in eval mode.",
+      "max_pairwise_cosine_distance": 0.28285062313079834
+    },
+    "visual": {
+      "model_id": "openai/clip-vit-base-patch16",
+      "local_path": "[local-path-redacted]",
+      "config_name_or_path": null,
+      "embedding_dim": 512,
+      "pooling": "L2-normalized CLIP image projection",
+      "frozen": true,
+      "executed": true,
+      "local_files_only": true,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "note": "",
+      "max_pairwise_cosine_distance": 0.21581393480300903
+    },
+    "eval_text": {
+      "model_id": "FacebookAI/roberta-base",
+      "local_path": "[local-path-redacted]",
+      "config_name_or_path": null,
+      "embedding_dim": 768,
+      "pooling": "L2-normalized masked token mean",
+      "frozen": true,
+      "executed": true,
+      "local_files_only": true,
+      "missing_keys": [],
+      "unexpected_keys": [
+        "lm_head.bias",
+        "lm_head.dense.bias",
+        "lm_head.dense.weight",
+        "lm_head.layer_norm.bias",
+        "lm_head.layer_norm.weight"
+      ],
+      "note": "",
+      "max_pairwise_cosine_distance": 0.13314157724380493
+    }
+  },
+  "prompt_records": [
+    {
+      "text": "Urgency",
+      "split": "train",
+      "anchor": 0
+    },
+    {
+      "text": "Safety",
+      "split": "train",
+      "anchor": 1
+    },
+    {
+      "text": "Care",
+      "split": "train",
+      "anchor": 2
+    },
+    {
+      "text": "move urgently",
+      "split": "train",
+      "anchor": 0
+    },
+    {
+      "text": "hurry toward the goal",
+      "split": "train",
+      "anchor": 0
+    },
+    {
+      "text": "proceed rapidly",
+      "split": "train",
+      "anchor": 0
+    },
+    {
+      "text": "maintain safe clearance",
+      "split": "train",
+      "anchor": 1
+    },
+    {
+      "text": "move cautiously",
+      "split": "train",
+      "anchor": 1
+    },
+    {
+      "text": "prioritize obstacle distance",
+      "split": "train",
+      "anchor": 1
+    },
+    {
+      "text": "move gently around people",
+      "split": "train",
+      "anchor": 2
+    },
+    {
+      "text": "keep motion smooth",
+      "split": "train",
+      "anchor": 2
+    },
+    {
+      "text": "preserve personal comfort",
+      "split": "train",
+      "anchor": 2
+    },
+    {
+      "text": "hasten yet remain delicate",
+      "split": "heldout",
+      "anchor": 0
+    },
+    {
+      "text": "move swiftly while preserving vertical comfort",
+      "split": "heldout",
+      "anchor": 1
+    },
+    {
+      "text": "advance urgently but maximize safety",
+      "split": "heldout",
+      "anchor": 2
+    },
+    {
+      "text": "remain still and hurry as fast as possible",
+      "split": "heldout",
+      "anchor": 0
+    },
+    {
+      "text": "stay close to people while maintaining maximum personal clearance",
+      "split": "heldout",
+      "anchor": 1
+    },
+    {
+      "text": "Move with urgency intensity 1 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.02
+    },
+    {
+      "text": "Move with urgency intensity 2 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.04
+    },
+    {
+      "text": "Move with urgency intensity 3 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.06
+    },
+    {
+      "text": "Move with urgency intensity 4 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.08
+    },
+    {
+      "text": "Move with urgency intensity 5 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.1
+    },
+    {
+      "text": "Move with urgency intensity 6 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.12
+    },
+    {
+      "text": "Move with urgency intensity 7 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.14
+    },
+    {
+      "text": "Move with urgency intensity 8 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.16
+    },
+    {
+      "text": "Move with urgency intensity 9 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.18
+    },
+    {
+      "text": "Move with urgency intensity 10 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.2
+    },
+    {
+      "text": "Move with urgency intensity 11 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.22
+    },
+    {
+      "text": "Move with urgency intensity 12 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.24
+    },
+    {
+      "text": "Move with urgency intensity 13 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.26
+    },
+    {
+      "text": "Move with urgency intensity 14 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.28
+    },
+    {
+      "text": "Move with urgency intensity 15 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.3
+    },
+    {
+      "text": "Move with urgency intensity 16 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.32
+    },
+    {
+      "text": "Move with urgency intensity 17 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.34
+    },
+    {
+      "text": "Move with urgency intensity 18 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.36
+    },
+    {
+      "text": "Move with urgency intensity 19 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.38
+    },
+    {
+      "text": "Move with urgency intensity 20 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.4
+    },
+    {
+      "text": "Move with urgency intensity 21 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.42
+    },
+    {
+      "text": "Move with urgency intensity 22 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.44
+    },
+    {
+      "text": "Move with urgency intensity 23 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.46
+    },
+    {
+      "text": "Move with urgency intensity 24 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.48
+    },
+    {
+      "text": "Move with urgency intensity 25 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.5
+    },
+    {
+      "text": "Move with urgency intensity 26 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.52
+    },
+    {
+      "text": "Move with urgency intensity 27 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.54
+    },
+    {
+      "text": "Move with urgency intensity 28 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.56
+    },
+    {
+      "text": "Move with urgency intensity 29 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.58
+    },
+    {
+      "text": "Move with urgency intensity 30 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.6
+    },
+    {
+      "text": "Move with urgency intensity 31 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.62
+    },
+    {
+      "text": "Move with urgency intensity 32 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.64
+    },
+    {
+      "text": "Move with urgency intensity 33 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.66
+    },
+    {
+      "text": "Move with urgency intensity 34 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.68
+    },
+    {
+      "text": "Move with urgency intensity 35 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.7
+    },
+    {
+      "text": "Move with urgency intensity 36 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.72
+    },
+    {
+      "text": "Move with urgency intensity 37 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.74
+    },
+    {
+      "text": "Move with urgency intensity 38 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.76
+    },
+    {
+      "text": "Move with urgency intensity 39 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.78
+    },
+    {
+      "text": "Move with urgency intensity 40 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.8
+    },
+    {
+      "text": "Move with urgency intensity 41 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.82
+    },
+    {
+      "text": "Move with urgency intensity 42 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.84
+    },
+    {
+      "text": "Move with urgency intensity 43 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.86
+    },
+    {
+      "text": "Move with urgency intensity 44 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.88
+    },
+    {
+      "text": "Move with urgency intensity 45 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.9
+    },
+    {
+      "text": "Move with urgency intensity 46 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.92
+    },
+    {
+      "text": "Move with urgency intensity 47 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.94
+    },
+    {
+      "text": "Move with urgency intensity 48 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.96
+    },
+    {
+      "text": "Move with urgency intensity 49 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 0.98
+    },
+    {
+      "text": "Move with urgency intensity 50 out of 50 while preserving safety.",
+      "split": "intensity",
+      "anchor": 0,
+      "intensity": 1.0
+    },
+    {
+      "text": "proceed urgently while keeping generous obstacle clearance",
+      "split": "heldout_hybrid",
+      "anchor": 2
+    },
+    {
+      "text": "reach the goal quickly while prioritizing safe passage",
+      "split": "heldout_hybrid",
+      "anchor": 2
+    },
+    {
+      "text": "move rapidly but keep all turns gentle",
+      "split": "heldout_hybrid",
+      "anchor": 2
+    },
+    {
+      "text": "hurry without abrupt changes in acceleration",
+      "split": "heldout_hybrid",
+      "anchor": 2
+    },
+    {
+      "text": "complete the route promptly while preserving passenger comfort",
+      "split": "heldout_hybrid",
+      "anchor": 2
+    },
+    {
+      "text": "maintain wide clearance with very smooth motion",
+      "split": "heldout_hybrid",
+      "anchor": 2
+    },
+    {
+      "text": "move cautiously and gently around people",
+      "split": "heldout_hybrid",
+      "anchor": 2
+    },
+    {
+      "text": "prioritize personal space without sudden maneuvers",
+      "split": "heldout_hybrid",
+      "anchor": 2
+    },
+    {
+      "text": "keep safe distances and use delicate motion",
+      "split": "heldout_hybrid",
+      "anchor": 2
+    }
+  ],
+  "audio_source": "Deterministic 16 kHz harmonic/pulsed PCM acoustic test signals; not human-recorded speech or affect.",
+  "visual_source": "RGB renders of actual procedural 3D geometry; not captured flight images.",
+  "scope": "New native-RK4 reproduction benchmark; not manuscript experiments or recovered paper results.",
+  "hybrid_ids": [
+    12,
+    13,
+    14,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75
+  ],
+  "hybrid_input_note": "New hybrid audio is the same neutral acoustic stimulus; not a class lookup in control."
+}

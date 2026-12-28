@@ -1,0 +1,574 @@
+% Use the class's supported original-vector option for amsmath compatibility.
+\PassOptionsToClass{orivec}{llncs}
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array,graphicx}
+\usepackage{algorithm,algpseudocode}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\LLM}{\mathrm{text}}
+
+
+\title{Supplementary Material: Weakly-Supervised Metric-Preserving Cross-Modal Manifold Alignment for Constrained Multi-Agent Control}
+\titlerunning{GLMA: Supplementary Material}
+\author{}
+\authorrunning{}
+\institute{}
+\begin{document}
+\maketitle
+\noindent This standalone supplement provides full proofs of the main-paper
+theorems, our acoustic stress protocol, experimental settings, and additional
+qualitative visualizations. The analytical results hold under the stated
+assumptions; deployment scope is discussed in Section~6 of the main paper. Reproduction source and paired-seed audits accompany the anonymous supplementary archive.
+
+\section{Proof of Theorem 1: Non-Collapse Separation and Metric Sensitivity}
+\subsection{Constructive Sensitivity Bound}
+Let $s$ be the concatenation of fixed, normalized text, audio, and visual
+features. The relevant input metric is Euclidean distance between these feature
+vectors, not edit distance between raw prompts. Write the adapter as
+\begin{equation}
+\mathcal F(s)=\phi_L(\bar W_L\phi_{L-1}(\cdots
+ \phi_1(\bar W_1s+b_1)\cdots)+b_L),
+\qquad
+\bar W_\ell=\frac{c_\ell W_\ell}{\max\{\|W_\ell\|_2,\varepsilon_{\rm sn}\}}.
+\label{eq:sn}
+\end{equation}
+Here $\varepsilon_{\rm sn}>0$, all activations are 1-Lipschitz, and the chosen
+positive layer bounds satisfy $c:=\prod_{\ell=1}^L c_\ell<1$. Biases cancel
+under subtraction. Since
+$\|\bar W_\ell\|_2\le c_\ell$, each layer satisfies
+\begin{equation}
+\|\phi_\ell(\bar W_\ell v+b_\ell)
+ -\phi_\ell(\bar W_\ell v'+b_\ell)\|_2
+ \le c_\ell\|v-v'\|_2.
+\end{equation}
+Induction through all layers gives
+\begin{equation}
+\|\mathcal F(s)-\mathcal F(s')\|_2
+ \le c\|s-s'\|_2\le c\epsilon
+ \quad\text{whenever }\|s-s'\|_2\le\epsilon.
+\label{eq:sensitivity}
+\end{equation}
+This proves a strict Lipschitz upper bound by construction, instead of assuming
+that training happens to produce a contraction. The input and output dimensions
+may differ; no Banach fixed-point conclusion is used. An upper bound on the
+true spectral norm must be used in (\ref{eq:sn}). Underestimating it with an
+unverified numerical iteration can invalidate the certificate.
+
+If the implementation includes a residual connection, normalization, or attention
+within $\mathcal F$, its Lipschitz constant must also be included. In particular,
+spectrally normalizing only the projection matrices of an unconstrained attention
+block does not establish a global contraction. The spatial LiDAR attention in
+the main paper is outside the adapter bound. Frozen encoders do not imply that
+small changes in raw language necessarily have small feature distance.
+
+For any downstream parameter map $K$ with Lipschitz constant $L_K$ on the latent
+domain, composition yields
+\begin{equation}
+\|K(\mathcal F(s))-K(\mathcal F(s'))\|_2
+ \le L_Kc\epsilon.
+\end{equation}
+For example, the sigmoid reward map $K(z)=\sigma(W_{\aff}z+b_{\aff})$ has
+$L_K\le\|W_{\aff}\|_2/4$ in Euclidean norm. This does not assert a global
+Lipschitz bound for the closed-loop dynamics or for a QP solution map at changing
+active constraints.
+
+\subsection{Topological Distance Distortion and Anti-Collapse}
+Let $\mathcal P$ be the joint training context--prompt pair distribution and define the distance
+residual
+\begin{equation}
+D_{ab}=\|z^a-z^b\|_2-\beta d_{\cos}(e_a,e_b),
+\qquad \mathcal L_{\rm topo}=\mathbb E_{\mathcal P}[D_{ab}^2].
+\end{equation}
+If $\mathcal L_{\rm topo}\le\epsilon_{\rm topo}$, taking square roots directly
+gives the claimed RMS distortion bound
+\begin{equation}
+\sqrt{\mathbb E_{\mathcal P}[D_{ab}^2]}
+ \le\sqrt{\epsilon_{\rm topo}}.
+\end{equation}
+Here $z^a=\mathcal F(s_a)$ and $z^b=\mathcal F(s_b)$, with contexts
+$(s_a,s_b)$ associated with prompts $(p_a,p_b)$. By Cauchy--Schwarz,
+$\mathbb E_{\mathcal P}D_{ab}\ge-\mathbb E_{\mathcal P}|D_{ab}|
+\ge-\sqrt{\epsilon_{\rm topo}}$. Therefore
+\begin{equation}
+\mathbb E_{\mathcal P}\|z^a-z^b\|_2
+\ge\beta\mathbb E_{\mathcal P}d_{\cos}(e_a,e_b)-\sqrt{\epsilon_{\rm topo}}.
+\end{equation}
+When the right-hand side is positive, a constant latent map almost surely
+contradicts the inequality. This is expected separation on $\mathcal P$, rather
+than a uniform lower bound for every pair. Exact collapse also implies
+$\mathcal L_{\rm topo}=\beta^2\mathbb E_{\mathcal P}d_{\cos}(e_a,e_b)^2$.
+
+Cauchy--Schwarz also gives
+$\mathbb E_{\mathcal P}|D_{ab}|\le\sqrt{\epsilon_{\rm topo}}$, and Markov's
+inequality gives, for $r>0$,
+\begin{equation}
+\Pr_{\mathcal P}(|D_{ab}|\ge r)\le\epsilon_{\rm topo}/r^2.
+\label{eq:probability}
+\end{equation}
+Thus, on pairs with $\beta d_{\cos}(e_a,e_b)>r$ and $|D_{ab}|<r$,
+\begin{equation}
+\|z^a-z^b\|_2\ge\beta d_{\cos}(e_a,e_b)-r>0.
+\end{equation}
+This explains the anti-collapse effect on reference-separated pairs. If a
+particular training pair has probability mass $q_{ab}>0$, then
+$q_{ab}D_{ab}^2\le\epsilon_{\rm topo}$ and hence
+$|D_{ab}|\le\sqrt{\epsilon_{\rm topo}/q_{ab}}$. An average loss therefore
+does not yield a uniform bound independent of pair probability.
+
+The cosine reference is a dissimilarity rather than a guaranteed Euclidean
+metric, so exact isometry is not assumed. Nor does small empirical training
+loss provide a population generalization bound, a guarantee for arbitrary OOD
+prompts, or input-to-state stability of a dynamical controller. The bounds are parameterized by $\epsilon_{\rm topo}$ and the layer norms;
+they characterize the mathematical objective and architecture.
+\hfill$\square$
+
+\section{Proof of Proposition 1: Actuator Envelope Admissibility}
+Let $u\in\mathbb R^4$ denote motor commands with
+$\Omega=[u_{\min},u_{\max}]^4$, $u_{\max}>u_{\min}$. A nonsingular static
+allocation matrix $M$ maps motor commands to the collective thrust and torque.
+The raw inverse allocation is
+\begin{equation}
+u_{\rm raw}=M^{-1}\begin{bmatrix} f_i\\\tau_i\end{bmatrix}.
+\end{equation}
+Define the midpoint and positive half-width componentwise:
+\begin{equation}
+u_{0,r}=\frac{u_{\max}+u_{\min}}2,\qquad
+a_r=\frac{u_{\max}-u_{\min}}2,\qquad r=1,\ldots,4.
+\end{equation}
+The stated generative projection is
+\begin{equation}
+\mathcal G_r(z,u_{\rm raw})
+ =u_{0,r}+a_r\omega_r(z)\tanh(u_{{\rm raw},r}/a_r),
+\qquad \omega_r(z)=\sigma([W_{\aff}z+b_{\aff}]_r).
+\end{equation}
+For every finite argument, $0<\omega_r(z)<1$ and
+$|\tanh(u_{{\rm raw},r}/a_r)|<1$. Consequently,
+\begin{equation}
+|\mathcal G_r-u_{0,r}|<a_r,
+\qquad
+u_{\min}<\mathcal G_r<u_{\max}.
+\end{equation}
+Closure gives the non-strict bounds for limiting values. This proves
+$\mathcal G(z,u_{\rm raw})\in\Omega$ for every latent code and finite raw
+command. The midpoint is essential to the symmetric expression. If $u_0$ is a
+different hover operating point, the scale must instead be bounded by
+$\min\{u_0-u_{\min},u_{\max}-u_0\}$ componentwise.
+
+The final QP explicitly optimizes over $\Omega^N$, so its solution, when it
+exists, also satisfies the motor bounds. Saturating a command after solving a
+QP without these bounds would in general invalidate its barrier inequalities.
+This proof establishes motor-command admissibility only. It does not establish
+that a desired wrench remains achievable, that hover or tracking is maintained,
+or that a safe input exists under saturation. It also does not prove feasibility
+of the barrier QP; that is an independent assumption in Theorem~3.
+\hfill$\square$
+
+\section{Proof of Theorem 2: Cross-Modal Perturbation-to-Barrier Coupling}
+Assume $\mathcal F$ has Lipschitz constant $L_{\mathcal F}$ on the context
+domain, and $\delta$ is $L_\delta$-Lipschitz with
+$0\le\delta(z)\le\delta_{\max}$ and $R_{\rm base}\ge0$.
+For $z=\mathcal F(s)$, $z^+=\mathcal F(s^+)$ and
+$\|s^+-s\|_2\le\epsilon$, Theorem~1 gives
+\begin{equation}
+\begin{aligned}
+b&:=\delta(z^+)-\delta(z),\\
+|b|&\le L_\delta\|z^+-z\|_2
+\le L_\delta L_{\mathcal F}\epsilon=:\eta_\delta.
+\end{aligned}
+\end{equation}
+Writing $r=R_{\rm base}+\delta(z)$, at a fixed physical state $x$,
+\begin{align}
+h_{\rm obs}^i(x,z^+)-h_{\rm obs}^i(x,z)
+&=-[(r+b)^2-r^2]=-2rb-b^2\\
+&\ge-2(R_{\rm base}+\delta_{\max})\eta_\delta-\eta_\delta^2.
+\end{align}
+Thus $\Delta_{\rm jump}(\epsilon)=2(R_{\rm base}+\delta_{\max})\eta_\delta+\eta_\delta^2$
+bounds the possible loss of clearance. The result is uniform over physical
+positions and applies to any cross-modal feature perturbation within the
+specified norm bound. Since $\eta_\delta$ increases with $L_{\mathcal F}$, contraction
+reduces this bound. It does not impose temporal contraction of closed-loop
+trajectories or a global Lipschitz guarantee on raw language inputs.
+
+For an obstacle update, $h_{\rm obs}^i(x,z)\ge\Delta_{\rm jump}$ suffices for
+$h_{\rm obs}^i(x,z^+)\ge0$. This is conservative: a direct check may accept
+additional safe updates, for example when the margin decreases. The stated
+sufficient guard also checks the new $\psi_1$ levels and continuing QP feasibility;
+clearance slack alone does not imply either condition. Swarm barriers do not
+depend on $z$, so their jump bound is zero.
+
+For AWGN in acoustic features, the theorem holds conditional on a realized
+feature norm $\|s^+-s\|_2\le\epsilon$. Gaussian noise is unbounded, and a
+$-10$\,dB SNR does not by itself specify a deterministic $\epsilon$. The
+$90.7\%$ AAS retention is empirical semantic evidence, not a safety probability
+inferred from this bound.\hfill$\square$
+
+\section{Proof of Theorem 3: Guarded Dual-Timescale HO-CBF Invariance}
+\subsection{Domain and Relative Degree}
+Use the stacked state $x$ of all agents and the control-affine dynamics
+\begin{equation}
+\dot x=f(x)+g(x)u,\qquad u=a\in\mathcal A^N,
+\label{eq:affine}
+\end{equation}
+on a specified operating domain. Here $\mathcal A=[-1.2,1.2]^3$ per agent at the nominal speed setting; $\Omega$ instead denotes the bounded rotor space. The nominal 6-DOF equations are
+\begin{equation}
+\begin{cases}
+m_i\ddot{p}_i=m_i g e_3-f_iR_i e_3+f_{\rm ext,i},\\
+\dot{R}_i=R_i[\omega_i]_\times,\\
+J_i\dot{\omega}_i=\tau_i-\omega_i\times(J_i\omega_i).
+\end{cases}
+\end{equation}
+The derivation below requires a twice differentiable position barrier with
+$L_gh_k=0$ and valid relative-degree-two input dependence on this domain.
+In the implementation the QP input is full-rank virtual acceleration. Motor-level underactuation is handled by the cascaded SE(3) loop and is not assumed to provide instantaneous horizontal relative-degree-two motor authority. A tracking-error allowance enters the outer constraints; its configured value is not a global certificate for the inner loop. The continuous-time proof remains conditional on its model and feasibility assumptions.
+
+For fixed obstacle position, write $q_i=p_i-p_{\rm obs}$,
+$v_i=\dot p_i$, and $r(z)=R_{\rm base}+\delta(z)$. Within a held semantic
+interval, $\dot z=0$ and hence $\dot r=\ddot r=0$. The barrier derivatives are
+\begin{align}
+h_{\rm obs}^i&=q_i^Tq_i-r(z)^2,\\
+\dot{h}_{\rm obs}^i&=2q_i^Tv_i,\\
+\ddot h_{\rm obs}^i&=2v_i^Tv_i+2q_i^T\ddot{p}_i.
+\end{align}
+For $q_{ij}=p_i-p_j$ and $v_{ij}=\dot p_i-\dot p_j$,
+\begin{align}
+h_{\rm swarm}^{ij}&=q_{ij}^Tq_{ij}-(2R_{\rm base})^2,\\
+\dot{h}_{\rm swarm}^{ij}&=2q_{ij}^Tv_{ij},\\
+\ddot h_{\rm swarm}^{ij}&=2v_{ij}^Tv_{ij}
+ +2q_{ij}^T(\ddot{p}_i-\ddot p_j).
+\label{eq:joint}
+\end{align}
+Equation~(\ref{eq:joint}) contains both agents' inputs. A joint QP or a
+compatible reciprocal allocation must account for both; treating each
+independent agent as if it controlled the whole relative acceleration is invalid.
+
+Without ZOH the obstacle derivatives additionally contain
+$-2r\dot r$ and $-2[(\dot r)^2+r\ddot r]$, respectively. Merely adding
+$\partial h/\partial z\,\dot z$ to a second-order Lie-derivative formula is
+therefore insufficient. Moving obstacles similarly require their velocities
+and accelerations, or certified bounds; the fixed-obstacle proof cannot simply
+be reused without them.
+
+\subsection{Second-Order Barrier Inequality}
+For each enforced $h_k$, define
+\begin{equation}
+\psi_{0,k}=h_k,\qquad
+\psi_{1,k}=L_fh_k+\alpha_1(h_k),
+\qquad
+\mathcal C_*(z)=\bigcap_k\{h_k\ge0,\psi_{1,k}\ge0\}.
+\end{equation}
+The functions $\alpha_1,\alpha_2$ are appropriate extended class-$\mathcal K$
+functions, with the differentiability needed below. Since $z$ is fixed and
+$L_gh_k=0$, differentiation gives
+\begin{equation}
+\dot{\psi}_{1,k}
+ =L_f^2h_k+L_gL_fh_k\,u+\alpha_1'(h_k)L_fh_k.
+\end{equation}
+Consequently the correct affine constraint on $u$ is
+\begin{equation}
+\Phi_k(x,u,z):=L_f^2h_k+L_gL_fh_k\,u
+ +\alpha_1'(h_k)L_fh_k+\alpha_2(\psi_{1,k})\ge0.
+\label{eq:hocbf}
+\end{equation}
+This is exactly $\dot{\psi}_{1,k}+\alpha_2(\psi_{1,k})\ge0$, the
+second-order constraint in the main-paper HO-CBF QP. The first-order expression
+$\dot{h}_k+\alpha(h_k)\ge0$ would not supply the required control constraint.
+These conditions follow the established HO-CBF construction
+\cite{xiao2022hocbf}.
+
+The QP is
+\begin{equation}
+\underset{u\in\Omega^N}{\operatorname{minimize}}\quad
+ \tfrac12\|u-u_{\rm ref}\|_2^2
+\quad\text{subject to }\Phi_k(x,u,z)\ge0\quad\text{for every }k.
+\label{eq:qp}
+\end{equation}
+When the feasible set is non-empty, it is compact and convex; continuity of the
+objective gives existence and strict convexity gives uniqueness. Neither fact
+establishes that the feasible set is non-empty. Non-overlapping obstacle
+geometry and $h_k\ge0$ at the initial time are insufficient: an agent can
+already have an unrecoverable closing velocity. This is why initial
+$\psi_{1,k}\ge0$ and continuing feasibility are explicitly assumed.
+
+\subsection{Comparison Argument Within Each Hold Interval}
+Suppose $x(t_j)\in\mathcal C_*(z_j)$ at the beginning of a hold interval.
+Under an admissible, locally Lipschitz control selection satisfying
+(\ref{eq:hocbf}) throughout that interval,
+\begin{equation}
+\dot{\psi}_{1,k}\ge-\alpha_2(\psi_{1,k}).
+\end{equation}
+The scalar comparison lemma preserves $\psi_{1,k}(t)\ge0$ from a nonnegative
+initial value. From the definition of $\psi_{1,k}$, it follows that
+\begin{equation}
+\dot{h}_k=\psi_{1,k}-\alpha_1(h_k)\ge-\alpha_1(h_k).
+\end{equation}
+A second comparison preserves $h_k(t)\ge0$. Applying this argument to every
+constraint preserves their intersection $\mathcal C_*(z_j)$ on the interval.
+
+At a semantic update, let the measured feature change be bounded by
+$\epsilon$. For every obstacle require
+$h_k(x,z)\ge\Delta_{\rm jump}(\epsilon)$; for a $z$-independent swarm barrier
+require its unchanged $h_k(x,z)\ge0$. Theorem~2 proves that all new barriers
+remain nonnegative. Independently require $\psi_{1,k}(x,z^+)\ge0$ and
+continuing feasibility of the constrained controller. These checks imply
+$x\in\mathcal C_*(z^+)$; otherwise retain $z$. Complete trajectories and
+nonaccumulating updates permit induction over intervals, proving nonnegativity
+of every enforced barrier. The first-order state check is essential because
+changing $h$ also changes $\alpha_1(h)$ in $\psi_1$.
+\hfill$\square$
+
+\subsection{Sampled Execution, Disturbances, and Geometric Scope}
+The preceding proof requires continuous enforcement. A ZOH on $z$ does not
+guarantee that a digital controller holding $u$ for a sampling period satisfies
+(\ref{eq:hocbf}) between samples. A sufficient additional condition, if a
+validated bound $B_k$ is available, is
+\begin{equation}
+|\Phi_k(x(t),u_j,z_j)-\Phi_k(x(t_j),u_j,z_j)|
+ \le B_k(t-t_j),\qquad t\in[t_j,t_j+\Delta].
+\end{equation}
+Then requiring $\Phi_k(x(t_j),u_j,z_j)\ge B_k\Delta$ preserves the
+continuous inequality for the held input. The bound $B_k$ and sampling margin are additional sufficient conditions
+for sampled execution. Observed CPU timing characterizes computation, not this intersample bound.
+
+Unknown aerodynamic disturbances require an additional worst-case derivative
+bound in (\ref{eq:hocbf}); arbitrary disturbances are not covered. A delay of
+$0.5$\,s in the qualitative example is likewise outside the theorem. Finally,
+the spherical barriers enforce their stated clearances. An anisotropic social
+ellipsoid needs its own barrier and feasibility analysis. Rewarding the
+ellipsoidal comfort proxy does not make it an invariant physical constraint.
+
+
+\section{Executed acoustic-noise protocol}
+The frozen acoustic model is \path{facebook/wav2vec2-base-960h}. Additive white Gaussian noise is applied to the stored 16\,kHz PCM waveform with $\sigma_n^2=P_s10^{-\gamma/10}$, $\gamma=-10$\,dB, and deterministic anchor noise seeds 900--902. Frozen Wav2Vec representations are then recomputed and cached. Text and visual features remain unchanged. This is waveform noise, not token noise. Under fifty paired test seeds the recorded condition has SR $1.000$, CR $0$, and AAS $0.192\pm0.112$. SNR does not itself bound the realized feature perturbation in Theorem~2.
+\setcounter{algorithm}{1}
+\begin{algorithm}[tb]
+\caption{Executed acoustic stress evaluation}\label{alg:acoustic_stress}
+\begin{algorithmic}[1]
+\Require Frozen pretrained encoder weights, saved PCM, fixed calibration and policy
+\State Add seeded AWGN at $-10$\,dB to each anchor waveform
+\State Recompute and normalize frozen Wav2Vec embeddings
+\For{each of the 50 paired evaluation seeds}
+\State Keep text/vision clean; execute the frozen policy with noisy audio features
+\State Record termination, collision, QP/tracking outcomes and episode descriptor mean
+\State Standardize descriptors and centre RoBERTa reference with training-only statistics
+\State Compute episode cosine AAS, without outcome offsets
+\EndFor
+\State Report mean/SD; do not substitute a token-noise or Welch-test protocol
+\end{algorithmic}
+\end{algorithm}
+
+\section{Implementation and hyperparameters}
+The main-paper architecture schematic summarizes the executed two-stage procedure. Encoders follow MiniLM, wav2vec~2.0, CLIP and RoBERTa \cite{wang2020minilm,baevski2020wav2vec,radford2021clip,liu2019roberta}; checkpoint identifiers below distinguish the actual variants. The following settings come from the saved training configuration, not nominal external hardware specifications.
+\begin{table}[tb]\centering\small
+\caption{Executed full-budget settings.}\label{tab:hyper}
+\begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
+Setting & Value\\\midrule
+Text / acoustic / visual & MiniLM-L6-v2 / Wav2Vec2-base-960h / CLIP-ViT-B/16\\
+Evaluation text & FacebookAI/RoBERTa-base, distinct from training text\\
+Latent dimension / distance scale & 32 / $\beta=1$\\
+Training budget & 320 episodes, at most 1,400 physics steps each\\
+Seeds & One training seed (7); fifty paired test seeds\\
+Physics / policy & Native 6-DOF RK4, 50\,Hz / 12.5\,Hz\\
+Navigation optimizer & Adam; base $3\times10^{-4}$, goal/value $9\times10^{-4}$\\
+Discount / GAE / clip & $0.999$ / $1.0$ / $0.2$\\
+Epochs / minibatch & 4 / 256\\
+Semantic optimizer & Paired episodic PPO; 12 episodes, 6 epochs per update\\
+Head LR / KL / advantage scale & $0.018$ / $0.20$ / 10\\
+Head schedule & Full through active age 72; cosine to $0.00009/0.01$ at 120\\
+Logit noise / regularization & $0.90\to0.30$ over 120 active episodes; soft outer band $\pm2.4$\\
+Training projection & $W_{\aff}\leftarrow W_{\aff}P_{\rm train}$, three frozen anchors only\\
+Semantic strength / action gain & 16 / 1.1\\
+Tracking margin / nominal slew & $0.50$\,m/s$^2$ / $0.8$\,m/s$^3$\\
+QP slew objective / attitude gains & $2.0$ / $k_R=3.0$, $k_\omega=0.5$\\
+Actuation / ray limit & Four bounded rotors / 10\,m\\
+Software / device & PyTorch 2.5.1; CPU; offline cached real weights\\
+Scenes / swarm & 12 layouts in three domains; five agents\\
+Variability / goal radius & $\pm10\%$ modeled parameters / $0.35$\,m\\
+\bottomrule\end{tabularx}\end{table}
+
+\paragraph{Frozen model identifiers.}
+\begin{description}
+\item[Text:] \path{sentence-transformers/all-MiniLM-L6-v2}.
+\item[Acoustic:] \path{facebook/wav2vec2-base-960h}.
+\item[Visual:] \path{openai/clip-vit-base-patch16}.
+\item[Evaluation:] \path{FacebookAI/roberta-base}.
+\end{description}
+\paragraph{Calibration.}
+The shared evaluation map is \path{aas_calibration.npz} from M36, fitted on independent training-anchor reference rollouts. Its SHA256 is
+\begin{center}\scriptsize\texttt{d1a12126c65179ba0be68ab310ef055538}\\\texttt{a22b1d81ec12f6df98c8a2cc5494d0}.\end{center}
+Episode descriptor means are standardized with saved training statistics before the cosine; RoBERTa references use the saved training-anchor mean. The descriptor is speed, height/3, positive shape clearance/5 and instantaneous jerk/10. No inverse-jerk spike or per-step cosine averaging is used. Topology loss is a single training-run probe, and interpolation is one five-point sequence per configuration; these are not fifty independent outcomes.
+
+\paragraph{Baseline and safety interpretation.}
+Nine locally implemented families are GLMA-Full, MAPPO, PPO+CBF, VLM-Social-Nav, HEIGHT, HCL, ORCA, SFM and APF; the merge comprises 54 configurations, 21 training jobs and 5,750 evaluation episodes. Common-shield variants use the same acceleration-QP interface and shared Full control snapshot; ablations use their own learned representation. Classical origins are APF, SFM and ORCA \cite{khatib1986realtime,helbing1995social,van_den_berg_2011_orca}. HEIGHT remains an inspired interaction-attention alias without a verified original-paper attribution. No SICNav, LM-Nav or MR-Nav results were collected. The numerical benchmark does not validate commercial simulators or accelerator timing. QP failure terminates an episode and is not a recovered fallback. Shared-machine mean latency is distinct from a worst-case real-time deadline.
+
+\section{Complete paired comparison and sensitivity results}
+Tables below use the expanded global family of 279 two-sided paired Wilcoxon tests (no pre-existing significance markers change): $\dagger$ Full better, $\ddagger$ comparison better. Fifty paired test seeds share prompts/scenes. One training seed per model limits generalization over initialization. No interpolation/topology paired significance is inferred from a single sequence/run.
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Complete systems and common shielding. For repeated-prompt suites, mean/SD are computed after averaging within each paired seed.}
+\label{tab:common}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method / condition & SR & CR & AAS & SCS \\
+\midrule
+\path{GLMA-Full__hocbf} & $1.000\pm0.000$ & $0.000\pm0.000$ & $0.234\pm0.047$ & $0.970\pm0.012$ \\
+\path{SFM__off} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.076\pm0.124^{\dagger}$ & $0.969\pm0.014$ \\
+\path{SFM__hocbf} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.119\pm0.115^{\dagger}$ & $0.971\pm0.013$ \\
+\path{ORCA__off} & $0.840\pm0.370$ & $0.000\pm0.000$ & $-0.140\pm0.087^{\dagger}$ & $0.961\pm0.023^{\dagger}$ \\
+\path{ORCA__hocbf} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.142\pm0.069^{\dagger}$ & $0.967\pm0.017$ \\
+\path{APF__off} & $0.280\pm0.454^{\dagger}$ & $0.620\pm0.490^{\dagger}$ & $0.099\pm0.164^{\dagger}$ & $0.965\pm0.016^{\dagger}$ \\
+\path{APF__hocbf} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.206\pm0.062^{\dagger}$ & $0.972\pm0.013^{\ddagger}$ \\
+\path{MAPPO__off} & $0.000\pm0.000^{\dagger}$ & $1.000\pm0.000^{\dagger}$ & $0.099\pm0.117^{\dagger}$ & $0.971\pm0.000$ \\
+\path{MAPPO__hocbf} & $0.000\pm0.000^{\dagger}$ & $0.000\pm0.000$ & $-0.058\pm0.079^{\dagger}$ & $0.979\pm0.003$ \\
+\path{PPO+CBF__off} & $0.000\pm0.000^{\dagger}$ & $1.000\pm0.000^{\dagger}$ & $-0.104\pm0.075^{\dagger}$ & $0.993\pm0.000^{\ddagger}$ \\
+\path{PPO+CBF__hocbf} & $0.000\pm0.000^{\dagger}$ & $0.000\pm0.000$ & $-0.073\pm0.081^{\dagger}$ & $0.984\pm0.004^{\ddagger}$ \\
+\path{VLM-Social-Nav__off} & $0.660\pm0.479^{\dagger}$ & $0.340\pm0.479^{\dagger}$ & $0.206\pm0.057$ & $0.959\pm0.020^{\dagger}$ \\
+\path{VLM-Social-Nav__hocbf} & $0.640\pm0.485^{\dagger}$ & $0.000\pm0.000$ & $0.207\pm0.051$ & $0.960\pm0.017^{\dagger}$ \\
+\path{HEIGHT__off} & $0.000\pm0.000^{\dagger}$ & $1.000\pm0.000^{\dagger}$ & $0.169\pm0.066^{\dagger}$ & $0.984\pm0.000^{\ddagger}$ \\
+\path{HEIGHT__hocbf} & $0.000\pm0.000^{\dagger}$ & $0.000\pm0.000$ & $-0.050\pm0.082^{\dagger}$ & $0.977\pm0.007^{\ddagger}$ \\
+\path{HCL__off} & $0.000\pm0.000^{\dagger}$ & $1.000\pm0.000^{\dagger}$ & $-0.233\pm0.045^{\dagger}$ & $0.981\pm0.001^{\ddagger}$ \\
+\path{HCL__hocbf} & $0.000\pm0.000^{\dagger}$ & $0.000\pm0.000$ & $-0.187\pm0.070^{\dagger}$ & $0.982\pm0.002^{\ddagger}$ \\
+\path{HCL+CBF__hocbf} & $0.000\pm0.000^{\dagger}$ & $0.000\pm0.000$ & $-0.008\pm0.097^{\dagger}$ & $0.977\pm0.003$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Ablations and data budget. For repeated-prompt suites, mean/SD are computed after averaging within each paired seed.}
+\label{tab:supp_ablation}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method / condition & SR & CR & AAS & SCS \\
+\midrule
+\path{ablation_no_llm} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.240\pm0.040^{\dagger}$ & $0.972\pm0.017$ \\
+\path{ablation_no_ltopo} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.250\pm0.033^{\dagger}$ & $0.973\pm0.016^{\ddagger}$ \\
+\path{ablation_mlp} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.066\pm0.225^{\dagger}$ & $0.971\pm0.012^{\ddagger}$ \\
+\path{ablation_no_shield} & $0.000\pm0.000^{\dagger}$ & $1.000\pm0.000^{\dagger}$ & $-0.050\pm0.168^{\dagger}$ & $0.982\pm0.004^{\ddagger}$ \\
+\path{modality_text} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.251\pm0.026^{\dagger}$ & $0.976\pm0.014^{\ddagger}$ \\
+\path{modality_text_visual} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.255\pm0.027^{\dagger}$ & $0.974\pm0.015^{\ddagger}$ \\
+\path{modality_text_acoustic} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.047\pm0.229^{\dagger}$ & $0.969\pm0.014$ \\
+\path{data_0.05} & $0.560\pm0.501^{\dagger}$ & $0.000\pm0.000$ & $-0.259\pm0.026^{\dagger}$ & $0.977\pm0.017^{\ddagger}$ \\
+\path{data_0.2} & $0.340\pm0.479^{\dagger}$ & $0.000\pm0.000$ & $-0.256\pm0.028^{\dagger}$ & $0.972\pm0.022$ \\
+\path{data_0.5} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.256\pm0.028^{\dagger}$ & $0.973\pm0.019$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Sensitivity and stress. For repeated-prompt suites, mean/SD are computed after averaging within each paired seed.}
+\label{tab:all_stress}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method / condition & SR & CR & AAS & SCS \\
+\midrule
+\path{beta_0.5} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.169\pm0.168^{\dagger}$ & $0.973\pm0.014^{\ddagger}$ \\
+\path{beta_2.0} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.011\pm0.191^{\dagger}$ & $0.972\pm0.013^{\ddagger}$ \\
+\path{latent_8} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.245\pm0.037^{\dagger}$ & $0.972\pm0.014^{\ddagger}$ \\
+\path{latent_16} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.255\pm0.032^{\dagger}$ & $0.969\pm0.018$ \\
+\path{latent_64} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.176\pm0.171^{\dagger}$ & $0.973\pm0.013^{\ddagger}$ \\
+\path{stress_density0.1_speed1.0} & $0.900\pm0.303$ & $0.000\pm0.000$ & $0.012\pm0.235$ & $0.924\pm0.025$ \\
+\path{stress_density0.1_speed1.5} & $0.900\pm0.303$ & $0.000\pm0.000$ & $0.012\pm0.235$ & $0.924\pm0.025$ \\
+\path{stress_density0.1_speed2.0} & $0.900\pm0.303$ & $0.000\pm0.000$ & $0.012\pm0.235$ & $0.924\pm0.025$ \\
+\path{stress_density0.3_speed1.0} & $0.680\pm0.471$ & $0.000\pm0.000$ & $-0.158\pm0.148$ & $0.864\pm0.038$ \\
+\path{stress_density0.3_speed1.5} & $0.680\pm0.471$ & $0.000\pm0.000$ & $-0.157\pm0.148$ & $0.864\pm0.038$ \\
+\path{stress_density0.3_speed2.0} & $0.680\pm0.471$ & $0.000\pm0.000$ & $-0.157\pm0.148$ & $0.864\pm0.038$ \\
+\path{stress_density0.5_speed1.0} & $0.360\pm0.485$ & $0.000\pm0.000$ & $-0.200\pm0.114$ & $0.830\pm0.035$ \\
+\path{stress_density0.5_speed1.5} & $0.360\pm0.485$ & $0.000\pm0.000$ & $-0.200\pm0.114$ & $0.830\pm0.035$ \\
+\path{stress_density0.5_speed2.0} & $0.360\pm0.485$ & $0.000\pm0.000$ & $-0.200\pm0.114$ & $0.830\pm0.035$ \\
+\path{cluttered_lab} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.231\pm0.050$ & $0.987\pm0.001$ \\
+\path{cluttered_lab_APF} & $0.000\pm0.000$ & $1.000\pm0.000$ & $0.128\pm0.072$ & $0.980\pm0.000$ \\
+\path{cluttered_lab_ORCA} & $0.000\pm0.000$ & $1.000\pm0.000$ & $-0.060\pm0.078$ & $0.984\pm0.000$ \\
+\path{nonconvex_gantry} & $1.000\pm0.000$ & $0.000\pm0.000$ & $0.266\pm0.023$ & $0.984\pm0.001$ \\
+\path{nonconvex_gantry_APF} & $0.000\pm0.000$ & $1.000\pm0.000$ & $0.176\pm0.062$ & $0.981\pm0.000$ \\
+\path{nonconvex_gantry_ORCA} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.103\pm0.075$ & $0.988\pm0.000$ \\
+\path{lag_0.5s} & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.054\pm0.236$ & $0.973\pm0.011$ \\
+\path{acoustic_awgn_minus10} & $1.000\pm0.000$ & $0.000\pm0.000$ & $0.192\pm0.112$ & $0.970\pm0.012$ \\
+\path{heldout_hybrids_12} & $1.000\pm0.000$ & $0.000\pm0.000$ & $0.070\pm0.027$ & $0.970\pm0.012$ \\
+\path{semantic_intensity_50} & $1.000\pm0.000$ & $0.000\pm0.000$ & $0.303\pm0.010$ & $0.969\pm0.012$ \\
+\path{contradictory_prompts} & $1.000\pm0.000$ & $0.000\pm0.000$ & $0.078\pm0.023$ & $0.971\pm0.011$ \\
+\path{semantic_switch_guard} & $1.000\pm0.000$ & $0.000\pm0.000$ & $0.234\pm0.047$ & $0.970\pm0.012$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\paragraph{Non-leading comparisons and statistical scope.}
+SFM ties Full on SR/CR. Unshielded VLM-Social-Nav has AAS $0.206\pm0.057$ versus Full $0.234\pm0.047$, but $p_{\rm adj}=1.0$; its CR is $0.34$ versus zero. ORCA's SR difference has $p_{\rm adj}=0.5473$. Without-topology and MLP AAS differences have $p_{\rm adj}=4.96\times10^{-13}$ and $7.80\times10^{-11}$. 24 matched configurations have higher mean SCS than Full; crashed, deadlocked or truncated episodes can inflate comfort/smoothness proxies. Interpreting these metrics without completion would be misleading. The full collection contains 184 tied/worse comparison endpoints for Full across the tested metrics; this is not a count of significant effects.
+
+\paragraph{All nonzero safety/collision outcomes.}
+Unshielded APF has 31 collision episodes, MAPPO 50, PPO+CBF 50, VLM-Social-Nav 17 and HEIGHT 50; removing Full's shield also gives 50. Cluttered-lab APF/ORCA and gantry APF each have 50 collisions. Shielded MAPPO has 41 QP failures; shielded PPO+CBF has 4; shielded VLM has 16 QP failures and 1,262 tracking violations; shielded HEIGHT has 39 tracking violations. Density stress has 2/2/2, 3/4/4 and 6/6/6 QP failures by increasing density and speed. The added HCL suite has 50 collisions unshielded, 50 QP failures/279 tracking violations with common shielding, and 34 QP failures/458 tracking violations when shield-trained. Across all 54 configurations, 25 have safety events: 448 collision episodes, 180 QP-failure episodes and 2,038 tracking violations. Full's default grid itself has zero QP/tracking failures and collisions. These observations do not establish unconditional feasibility for common-shielded controllers.
+
+\paragraph{Held-out and development alignment.}
+Main-table prompts 12--14 are unseen instruction hybrids. The separate twelve-hybrid suite has AAS $0.070\pm0.027$ over fifty seed means. Its per-seed subspace-normalized AAS was not saved and is not reconstructed from development values. Development anchor AAS reaches $0.9703$; the last-three range is approximately $0.0024$. All fifty semantic-switch benchmark episodes ended before the scheduled tick-700 proposal, so their unchanged scores provide no evidence about an actual switch. Development and test episodes are never pooled for significance. The 50 numeral levels yield $\rho=-0.2478$, speed span $0.00505$\,m/s. Continuous Care-to-Urgency embedding interpolation yields $\rho=1.000$, span $0.2244$\,m/s, versus MLP $0.1829$ and without topology $0.0720$\,m/s; these three interpolation sequences have zero QP/tracking failures. Main-figure numbers are resolved by labels; the architecture schematic precedes the empirical figures.
+
+\section{Claim-linked cost and parameter evidence}
+The main claims map to these supplementary endpoints: C1 uses complete systems/common shielding, C2 uses ablations and semantic trajectories, C3 uses all stress rows and the rejected-proposal replay, and C4 uses the cost table below and the saved development convergence curve. Main Sections~6 and~7 separate boundaries from the conclusion. Saved actor inference latency is descriptive and distinct from environment-step time; the incremental HCL run is not a controlled cross-run timing comparison. Pretrained encoder parameters are not in policy checkpoints and are not guessed. Counts exclude buffers, include value networks, and distinguish fixed common-control modules. Baseline wall times can be short because episodes fail early; nominal episode budgets are not equal computation.
+\begin{table}[tbp]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Saved C4 endpoints. CPU times are paired-seed mean $\pm$ SD in ms; wall time is the saved 320-episode training duration in seconds. Dashes denote unavailable/inapplicable values. Stage~2 exists only for the semantic GLMA variants.}\label{tab:efficiency_all}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrr@{}}\toprule
+Method & Step ms & QP ms & Total / S1 active & S2 active & Train s\\\midrule
+APF & $1.242\pm0.159$ & -- & -- & -- & -- \\
+GLMA-Full & $1.783\pm0.415$ & $0.492\pm0.256$ & 82450/82186 & 99 & 598.628 \\
+HEIGHT & $1.267\pm0.174$ & -- & 105612/51111 & -- & 107.214 \\
+MAPPO & $1.228\pm0.141$ & -- & 115308/60807 & -- & 72.845 \\
+MLP & $1.738\pm0.397$ & $0.472\pm0.243$ & 89394/89130 & 99 & 598.847 \\
+ORCA & $1.277\pm0.155$ & -- & -- & -- & -- \\
+PPO+CBF & $2.168\pm0.755$ & $0.921\pm0.618$ & 82540/28039 & -- & 706.302 \\
+SFM & $1.257\pm0.156$ & -- & -- & -- & -- \\
+VLM-Social-Nav & $1.228\pm0.140$ & -- & -- & -- & -- \\
+w/o L\_topo & $1.741\pm0.407$ & $0.473\pm0.246$ & 82450/82186 & 99 & 746.688 \\
+HCL & $1.229\pm0.177$ & -- & 219023/164522 & -- & 65.805 \\
+HCL + common shield & $2.745\pm1.920$ & $1.508\pm1.758$ & 219023/164522 & -- & 65.805 \\
+HCL+CBF & $2.103\pm0.889$ & $0.882\pm0.741$ & 219023/164522 & -- & 618.393 \\
+\bottomrule\end{tabular}}\end{table}
+Full/MLP/without-topology have 165 fixed control parameters plus the 99-parameter neutral head in Stage~1; their remaining policy parameters are eligible for training. Full's Stage~2 freezes 82,351 policy parameters. The adapter contains 54,336 parameters. Cached encoders are external to these counts; online execution adds their parameter/inference costs. Saved training platform is macOS 26.5.1/arm64 CPU with PyTorch 2.5.1 and single-threaded BLAS/OMP; the supplied Python is 3.12.16. The two-stage schedule was not ablated against single-stage training in this grid. MAPPO/PPO+CBF/HEIGHT each carry 54,501 fixed common-interface parameters, including the adapter, that are not their navigation actor. The 99 stored head parameters are constrained by the rank-two anchor projection, so stored parameter count is not unconstrained model dimension.
+
+\paragraph{Incremental HCL adaptation and provenance.}
+HCL \cite{chen2026hcl} denotes a local continuous-control family adaptation, not an official SMAC/AVC reproduction. Each agent combines local perception and pooled observed-neighbor tokens with cached multimodal context. A 32-D GRU intent is held for four policy decisions; a hypernetwork generates residual actor output weights. A centralized team critic trains with PPO (actor/value LR $3\times10^{-4}/9\times10^{-4}$, four epochs, batch 256, $\gamma=.999$, GAE $1$, clip $.2$, KL stop $.025$); local unit-Gaussian temporal-intent KL has coefficient $.01$. There is no topology loss, two-stage freeze or anchor projection. Both jobs use seed 7, 320 full-distance episodes of at most 1,400 steps and the same cache, motor map, locked calibration and physics as the main benchmark. All 164,522 neural parameters are trainable; another 54,501 common-interface parameters are fixed and excluded from that neural count; cost-table totals include this interface. The off-trained checkpoint supplies both HCL and HCL+common-shield evaluations; shield-trained HCL+CBF is separate. No interpolation sweep was collected for these new configurations.
+
+\begin{table}[tbp]\centering\small
+\caption{Incremental actor-inference latency, 50-seed mean $\pm$ sample SD (ms); measured separately from environment-step latency.}
+\begin{tabular}{lr}\toprule
+Configuration & Actor inference ms\\\midrule
+\path{HCL__off} & $0.174\pm0.034$ \\
+\path{HCL__hocbf} & $0.172\pm0.015$ \\
+\path{HCL+CBF__hocbf} & $0.168\pm0.012$ \\
+\bottomrule\end{tabular}\end{table}
+
+\section{Frozen-checkpoint visualization replays}
+Replays use seed 42000, fixed scenes and saved final checkpoints, with no retraining. They are qualitative extraction artifacts, not additional benchmark samples or inputs to calibration/statistics. Different episode termination lengths remain visible. Box geometry is rendered from the actual procedural scene. Colours in trajectory panels identify agents rather than semantic labels.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.95\textwidth]{glma_repro/results/m3_full/figures_final/5.6-7.pdf}
+\caption{Visualization-only hospital anchor replays: mean speed, ground height and instantaneous jerk versus time for Urgency, Safety and Care. Curves come from seed 42000 and the frozen final Full checkpoint; they are not fifty-seed confidence bands.}
+\label{fig:modulation_3d}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.95\textwidth]{glma_repro/results/m3_full/figures_final/5.6-8.pdf}
+\caption{Hospital trajectory replays at seed 42000: (a) the PPO+CBF policy executed without shielding, (b) shielded Full with Urgency, and (c) shielded Full with Care. These are distinct saved policies, not a controlled causal estimate from a single trajectory.}
+\label{fig:3d_modulation_results}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.95\textwidth]{glma_repro/results/m3_full/figures_final/semantic_switch.pdf}
+\caption{Additional visualization-only semantic-update replay at seed 42000. A proposal is scheduled at tick 250 (5\,s), earlier than the benchmark schedule; the dashed line marks the actual tick-252 (5.04\,s) proposal, rejected because the pre-update clearance slack failed; the held semantics remain unchanged; minimum barrier and acceleration tracking error use the actual sampled states. The dotted line is the configured $0.50$\,m/s$^2$ tracking margin, not a measured worst-case guarantee.}
+\label{fig:switch_trace}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.95\textwidth]{glma_repro/results/m3_full/figures_final/m333_convergence.pdf}
+\caption{Development Full learning curve from the saved convergence study. SR is distinct from held-out test SR; anchor AAS is distinct from main-table hybrid AAS. Matched ablation endpoints are not expanded into invented learning curves.}
+\label{fig:convergence}
+\end{figure}
+\paragraph{Anonymous reproducibility archive.}
+The accompanying archive provides code, configurations, the locked calibration, cached features, result records, and audit/plot scripts with path identifiers redacted in copies. Pretrained weights are not redistributed. Offline execution requires the documented local environment or cached dependencies; this is not a claim of a hosted release.
+\bibliographystyle{splncs04}
+\bibliography{GLMA_ECML_PKDD_2027}
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "model_id": "facebook/wav2vec2-base-960h",
+  "local_path": "[local-path-redacted]",
+  "SNR_dB": -10.0,
+  "seeds": [
+    900,
+    901,
+    902
+  ],
+  "executed": true,
+  "frozen": true,
+  "local_files_only": true,
+  "sha256": "56f6fd1100d11e699e3213b4120e97e7fbea4172b2427e3370dbc48d1978fb51",
+  "missing_keys": [
+    "wav2vec2.masked_spec_embed"
+  ],
+  "unexpected_keys": [],
+  "note": "SpecAugment mask embedding is disabled and never executed in eval mode."
+}

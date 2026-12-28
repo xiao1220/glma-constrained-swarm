@@ -1,0 +1,106 @@
+{
+  "aas_calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+  "active_parameter_count": 164522,
+  "checkpoint_sha256": "c149c60d04000b8ea9c3a3ec449639f2ae5b646c7d68be58a513e87cfbef6529",
+  "citation": {
+    "authors": "Hao Chen; Meiqi Wu; Yang Yu; Kaiqi Huang; Jianbin Jiao",
+    "conference": "ECML PKDD 2026",
+    "doi": "10.1007/978-3-032-37670-1_19",
+    "implementation": "local shared-interface HCL-family adaptation, not official reproduction",
+    "key": "chen2026hcl",
+    "pages": "323--339",
+    "proceedings_year": 2027,
+    "title": "Hierarchical Cognitive Learning for Cooperative Multi-agent Reinforcement Learning"
+  },
+  "complete": true,
+  "config": "HCL__off",
+  "domain_breakdown": {
+    "factory_floors": {
+      "AAS": -0.24623447908414722,
+      "CR": 1.0,
+      "SCS": 0.9816424463288217,
+      "SR": 0.0,
+      "n": 17
+    },
+    "hospital_wards": {
+      "AAS": -0.206432116886333,
+      "CR": 1.0,
+      "SCS": 0.979769570941459,
+      "SR": 0.0,
+      "n": 17
+    },
+    "urban_plazas": {
+      "AAS": -0.2485980459605395,
+      "CR": 1.0,
+      "SCS": 0.9814836938974835,
+      "SR": 0.0,
+      "n": 16
+    }
+  },
+  "episodes": 50,
+  "expected_episodes": 50,
+  "interp_sweep_QP_failures": null,
+  "interp_sweep_episodes": [],
+  "interp_sweep_rho": null,
+  "interp_sweep_speed_span": null,
+  "interp_sweep_tracking_violations": null,
+  "interpolation_status": "Not collected: this incremental protocol is the paired held-out main-table suite, not a sweep.",
+  "metrics": {
+    "AAS": {
+      "mean": -0.2334580173373359,
+      "n": 50,
+      "std": 0.04526217993968992
+    },
+    "CR": {
+      "mean": 1.0,
+      "n": 50,
+      "std": 0.0
+    },
+    "CR_percent": {
+      "mean": 100.0,
+      "n": 50,
+      "std": 0.0
+    },
+    "SCS": {
+      "mean": 0.9809548679190901,
+      "n": 50,
+      "std": 0.0008967798764676719
+    },
+    "SR": {
+      "mean": 0.0,
+      "n": 50,
+      "std": 0.0
+    },
+    "goal_distance_mean": {
+      "mean": 7.714541260630934,
+      "n": 50,
+      "std": 0.011234891772253348
+    },
+    "inference_latency_ms": {
+      "mean": 0.17377366756343027,
+      "n": 50,
+      "std": 0.034414995465566575
+    },
+    "normalized_jerk": {
+      "mean": 0.047612830202274414,
+      "n": 50,
+      "std": 0.0022419496911689845
+    },
+    "qp_latency_ms": {
+      "mean": null,
+      "n": 0,
+      "std": null
+    },
+    "step_latency_ms": {
+      "mean": 1.2285340158708353,
+      "n": 50,
+      "std": 0.17715908385833926
+    }
+  },
+  "parameter_count": 164522,
+  "protocol_hash": "aa887054ab55628ee03d09144d7d357fd9c884009305d41762a7c7c429bc0b85",
+  "qp_failures": 0,
+  "shield_failures": 0,
+  "tracking_violations": 0,
+  "training_wall_seconds": 65.80507720797323
+}

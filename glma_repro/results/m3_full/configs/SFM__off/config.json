@@ -1,0 +1,13 @@
+{
+  "checkpoint_config": {},
+  "method": "SFM",
+  "name": "SFM__off",
+  "protocol_hash": "9ebcd30439880052afc09230ef2f8b575425415d38833da6c321aa5042b7fff4",
+  "shield": "off",
+  "stress": {},
+  "suite": "main_b1",
+  "train": {
+    "no_shield": true
+  },
+  "train_key": "SFM__trained"
+}

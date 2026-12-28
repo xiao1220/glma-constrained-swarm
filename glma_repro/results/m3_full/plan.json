@@ -1,0 +1,602 @@
+{
+  "a_slew_max": 0.8,
+  "a_track_margin": 0.5,
+  "action_gain": 1.1,
+  "action_repeat": 4,
+  "baseline_provenance": "Local family implementations, not official author code. See baselines/PROVENANCE.md.",
+  "batch_size": 256,
+  "configs": [
+    {
+      "method": "GLMA-Full",
+      "name": "GLMA-Full__hocbf",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "main",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "SFM",
+      "name": "SFM__off",
+      "shield": "off",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "SFM__trained"
+    },
+    {
+      "method": "SFM",
+      "name": "SFM__hocbf",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "SFM__trained"
+    },
+    {
+      "method": "ORCA",
+      "name": "ORCA__off",
+      "shield": "off",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "ORCA__trained"
+    },
+    {
+      "method": "ORCA",
+      "name": "ORCA__hocbf",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "ORCA__trained"
+    },
+    {
+      "method": "APF",
+      "name": "APF__off",
+      "shield": "off",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "APF__trained"
+    },
+    {
+      "method": "APF",
+      "name": "APF__hocbf",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "APF__trained"
+    },
+    {
+      "method": "MAPPO",
+      "name": "MAPPO__off",
+      "shield": "off",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "MAPPO__trained"
+    },
+    {
+      "method": "MAPPO",
+      "name": "MAPPO__hocbf",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "MAPPO__trained"
+    },
+    {
+      "method": "PPO+CBF",
+      "name": "PPO+CBF__off",
+      "shield": "off",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": false
+      },
+      "train_key": "PPO+CBF__trained"
+    },
+    {
+      "method": "PPO+CBF",
+      "name": "PPO+CBF__hocbf",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": false
+      },
+      "train_key": "PPO+CBF__trained"
+    },
+    {
+      "method": "VLM-Social-Nav",
+      "name": "VLM-Social-Nav__off",
+      "shield": "off",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "VLM-Social-Nav__trained"
+    },
+    {
+      "method": "VLM-Social-Nav",
+      "name": "VLM-Social-Nav__hocbf",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "VLM-Social-Nav__trained"
+    },
+    {
+      "method": "HEIGHT",
+      "name": "HEIGHT__off",
+      "shield": "off",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "HEIGHT__trained"
+    },
+    {
+      "method": "HEIGHT",
+      "name": "HEIGHT__hocbf",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "main_b1",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "HEIGHT__trained"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "ablation_no_llm",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "ablation",
+      "train": {
+        "no_llm": true
+      },
+      "train_key": "ablation_no_llm"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "ablation_no_ltopo",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "ablation",
+      "train": {
+        "no_ltopo": true
+      },
+      "train_key": "ablation_no_ltopo"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "ablation_mlp",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "ablation",
+      "train": {
+        "encoder_type": "mlp"
+      },
+      "train_key": "ablation_mlp"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "ablation_no_shield",
+      "shield": "off",
+      "stress": {},
+      "suite": "ablation",
+      "train": {
+        "no_shield": true
+      },
+      "train_key": "ablation_no_shield"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "modality_text",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "modality",
+      "train": {
+        "modality": "text"
+      },
+      "train_key": "modality_text"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "modality_text_visual",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "modality",
+      "train": {
+        "modality": "text_visual"
+      },
+      "train_key": "modality_text_visual"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "modality_text_acoustic",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "modality",
+      "train": {
+        "modality": "text_acoustic"
+      },
+      "train_key": "modality_text_acoustic"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "data_0.05",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "data_efficiency",
+      "train": {
+        "data_fraction": 0.05
+      },
+      "train_key": "data_0.05"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "data_0.2",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "data_efficiency",
+      "train": {
+        "data_fraction": 0.2
+      },
+      "train_key": "data_0.2"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "data_0.5",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "data_efficiency",
+      "train": {
+        "data_fraction": 0.5
+      },
+      "train_key": "data_0.5"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "beta_0.5",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "sensitivity",
+      "train": {
+        "beta": 0.5
+      },
+      "train_key": "beta_0.5"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "beta_2.0",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "sensitivity",
+      "train": {
+        "beta": 2.0
+      },
+      "train_key": "beta_2.0"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "latent_8",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "sensitivity",
+      "train": {
+        "latent_dim": 8
+      },
+      "train_key": "latent_8"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "latent_16",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "sensitivity",
+      "train": {
+        "latent_dim": 16
+      },
+      "train_key": "latent_16"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "latent_64",
+      "shield": "hocbf",
+      "stress": {},
+      "suite": "sensitivity",
+      "train": {
+        "latent_dim": 64
+      },
+      "train_key": "latent_64"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "stress_density0.1_speed1.0",
+      "shield": "hocbf",
+      "stress": {
+        "density": 0.1,
+        "speed_multiplier": 1.0
+      },
+      "suite": "stress",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "stress_density0.1_speed1.5",
+      "shield": "hocbf",
+      "stress": {
+        "density": 0.1,
+        "speed_multiplier": 1.5
+      },
+      "suite": "stress",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "stress_density0.1_speed2.0",
+      "shield": "hocbf",
+      "stress": {
+        "density": 0.1,
+        "speed_multiplier": 2.0
+      },
+      "suite": "stress",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "stress_density0.3_speed1.0",
+      "shield": "hocbf",
+      "stress": {
+        "density": 0.3,
+        "speed_multiplier": 1.0
+      },
+      "suite": "stress",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "stress_density0.3_speed1.5",
+      "shield": "hocbf",
+      "stress": {
+        "density": 0.3,
+        "speed_multiplier": 1.5
+      },
+      "suite": "stress",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "stress_density0.3_speed2.0",
+      "shield": "hocbf",
+      "stress": {
+        "density": 0.3,
+        "speed_multiplier": 2.0
+      },
+      "suite": "stress",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "stress_density0.5_speed1.0",
+      "shield": "hocbf",
+      "stress": {
+        "density": 0.5,
+        "speed_multiplier": 1.0
+      },
+      "suite": "stress",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "stress_density0.5_speed1.5",
+      "shield": "hocbf",
+      "stress": {
+        "density": 0.5,
+        "speed_multiplier": 1.5
+      },
+      "suite": "stress",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "stress_density0.5_speed2.0",
+      "shield": "hocbf",
+      "stress": {
+        "density": 0.5,
+        "speed_multiplier": 2.0
+      },
+      "suite": "stress",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "cluttered_lab",
+      "shield": "hocbf",
+      "stress": {
+        "scene_id": "cluttered_lab"
+      },
+      "suite": "qualitative",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "APF",
+      "name": "cluttered_lab_APF",
+      "shield": "off",
+      "stress": {
+        "scene_id": "cluttered_lab"
+      },
+      "suite": "qualitative",
+      "train": {},
+      "train_key": "cluttered_lab_APF"
+    },
+    {
+      "method": "ORCA",
+      "name": "cluttered_lab_ORCA",
+      "shield": "off",
+      "stress": {
+        "scene_id": "cluttered_lab"
+      },
+      "suite": "qualitative",
+      "train": {},
+      "train_key": "cluttered_lab_ORCA"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "nonconvex_gantry",
+      "shield": "hocbf",
+      "stress": {
+        "scene_id": "nonconvex_gantry"
+      },
+      "suite": "qualitative",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "APF",
+      "name": "nonconvex_gantry_APF",
+      "shield": "off",
+      "stress": {
+        "scene_id": "nonconvex_gantry"
+      },
+      "suite": "qualitative",
+      "train": {},
+      "train_key": "nonconvex_gantry_APF"
+    },
+    {
+      "method": "ORCA",
+      "name": "nonconvex_gantry_ORCA",
+      "shield": "off",
+      "stress": {
+        "scene_id": "nonconvex_gantry"
+      },
+      "suite": "qualitative",
+      "train": {},
+      "train_key": "nonconvex_gantry_ORCA"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "lag_0.5s",
+      "shield": "hocbf",
+      "stress": {
+        "sensor_lag": 0.5
+      },
+      "suite": "stress",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "acoustic_awgn_minus10",
+      "shield": "hocbf",
+      "stress": {
+        "SNR_dB": -10
+      },
+      "suite": "stress",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "heldout_hybrids_12",
+      "shield": "hocbf",
+      "stress": {
+        "hybrid_prompts": true
+      },
+      "suite": "semantics",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "semantic_intensity_50",
+      "shield": "hocbf",
+      "stress": {
+        "intensity_sweep": true
+      },
+      "suite": "semantics",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "contradictory_prompts",
+      "shield": "hocbf",
+      "stress": {
+        "contradictory": true
+      },
+      "suite": "semantics",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    },
+    {
+      "method": "GLMA-Full",
+      "name": "semantic_switch_guard",
+      "shield": "hocbf",
+      "stress": {
+        "semantic_switch": true
+      },
+      "suite": "semantics",
+      "train": {},
+      "train_key": "GLMA-Full__hocbf"
+    }
+  ],
+  "continuous_sweep": "Care-to-Urgency real-text interpolation; 5x400 physics steps per non-stress config",
+  "epochs": 4,
+  "evaluation_manifest_sha256": "bf7a4f110249413becc2420638293607557d7bdf1ec30c1e3971fdb6b57b8026",
+  "execution_patch": {
+    "kind": "spawn-autograd-only",
+    "source_sha256": "cbd9ded5685328d880b1b7b17fc4b3492101a23e669ab42b1acda2291c612f74"
+  },
+  "external_aas_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+  "finite_episode": true,
+  "frozen_cache_sha256": "cd793a60627d292c656695185f2fd08b5d773b73b5bd5fcd41f35183f549d90e",
+  "gae_lambda": 1.0,
+  "gamma": 0.999,
+  "latent_semantics": true,
+  "max_steps": 1400,
+  "preset": "full",
+  "protocol_hash": "9ebcd30439880052afc09230ef2f8b575425415d38833da6c321aa5042b7fff4",
+  "semantic_weight": 16.0,
+  "source_sha256": "ed9068a36ce81099028979ff1813b6111a3220e407f44be248b5bda671136a75",
+  "statistical_protocol": "50 paired test seeds. Classical ANOVA/Dunnett are exploratory IID summaries; paired dz also reported.",
+  "stress_protocol": "Static human density in 54 m^3 placement volume; speed is ego command multiplier. Lag delays policy perception only; motor IMU/HO-CBF stay current.",
+  "train_curriculum": false,
+  "train_episodes": 320,
+  "train_max_steps": 1400,
+  "training_seed": 7
+}

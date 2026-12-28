@@ -1,0 +1,483 @@
+{
+  "source": "[source-PDF pathname omitted from anonymous release]",
+  "backend": "PDFKit (pypdf/pymupdf unavailable; offline package installation failed)",
+  "chapters": [
+    {
+      "first_two_pages": [
+        "Bridging the Oﬄine-to-Online Gap\nin Cooperative Behavior Cloning\nwith Distilled Intent Mo deling\nHaoxi Wang1,2\n, Yiming Rong1,3\n, Ziyi Wang1,3\n, Yixin Zhang1,3\n, Xinlei Ma2,4\n,\nShuang Xu 1\n, and Bo X u1(B )\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\nSciences, Beijing 100049, China\n[affiliation/contact line redacted]\n100049, China\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\nAbstract. Behavior cloning (BC) in cooperative multi-agent systems\noften exhibits an oﬄine-to-online performance gap. Policies that achieve\nsimilar oﬄine imitation scores can still experience severe performance\ndegradation at test time due to mode averaging, symmetry-induced coor-\ndination failures, and covariate shift. Prior approaches to improving coor-\ndination generalization often rely on costly large-scale online interactions\nor uninterpretable latent teammate representations. To address this, we\npropose a deployable, intent-level teammate modeling framework. We\nuse a pretrained large language model to annotate discrete intent labels\noﬄine, train a deployable Student intent predictor, and condition a BC\npolicy on the predicted intent. This yields an interpretable semantic con-\nditioning signal and supports mechanistic analysis: intent tokens act as\na discrete gating variable that can stabilize role allocation and miti-\ngate symmetry-induced coordination conflicts under teammate policy\nshift, while providing semantically structured priors for decision mak-\ning. We evaluate our framework in OvercookedV2 under a strict out-of-\ndistribution (OOD) policy-level split. Our Student achieves high OOD\nintent prediction (0.863 accuracy, 0.752 macro-F1), and intent condition-\ning improves OOD teammate-action prediction (0.635 vs. 0.602 macro-\nF1). Most importantly, intent-conditioned deployment increases OOD\ncross-play return by 78.6% compared to observation-only BC, raising\nthe score from 118.9 to 212.4. In contrast, a frozen pretrained policy\nac hieves only 8.9 under the same protocol. These results indicate that\nsemantic intent conditioning can substantially reduce the BC deployment\ngap through a deployable and interpretable teammate model.\nSupplementary Information The online version contains supplementary material\navailable a t https://doi.org/10.1007/978-3-032-37670-1_15.\nc The Author(s), under exclusive license to Springer Nature Switzerland AG 2027\nM. Ceci et al. (Eds.): ECML PKDD 2026, LNAI 16945, pp. 255–271, 2027.\nhttps://doi.org/10.1007/978-3-032-37670-1_\n15",
+        "256 H. Wang et al.\nKeywords: Multi-Agent Coordination · Teammate Modeling ·\nBeha vior Cloning · Seman tic Conditioning\n1 Introduction\nLearning cooperative policies purely from oﬄine demonstrations is attractive in\nmany multi-agent settings [30], where additional online interaction is costly,\nrisky, or operationally constrained. Yet in coo perative partially observable\nstochastic games (POSGs) [11], oﬄine imitation does not directly translate into\nonline coordination: policies with similar one-step behavior cloning (BC) accu-\nracy can exhibit drastically diﬀerent team returns once d eployed in closed-loop\ninteraction with a previously unseen teammate policy [4]. This oﬄine-to-online\ncoordination gap is not merely a consequence of standard covariate shift, but also\nof coordination-specific ambiguity that is not captured by con ventional oﬄine\nobjectives: multiple valid coordination modes can induce mode averaging [12]\nand indecisive actions, symmetric agents can fall in to symmetry-induced co nflicts\n[15], and small imitation errors can compound into unrecov erable coordination\nfailures [27]. These observations suggest that robust oﬄine coordination under\nteammate-policy out-of-distribution (OOD) requires more than accurate one-\nstep imitation; it requires a structured coordination signal that disambiguates\nthe teammate’s coordination mo de at deployment.\nExisting approaches to improving coordination usually miss at least one\nof three desirable properties: compatibility with purely oﬄine training, inter-\npretable coordination semantics, and deployable test-time inference. Meth-\nods that rely on online interaction—including population-based training—can\nimprove robustness b y broadening the interaction distribution, but their depen-\ndence on extensive environment r ollouts makes them unsuitable for oﬄine-first\nsettings [5, 17]. Teammate-modeling approaches instead remain compatible with\noﬄine learning by conditioning policies on representations inferred from team-\nmate history [25, 26, 36], but these representations are often latent and opaque,\nmaking their coordination role diﬃcult to interpret and their generalization to\nOOD teammates potentially brittle. Methods based on large language model\n(LLM) oﬀer a more semantic route by i ntroducing language-level abstractions\n[16, 22], yet their high inference cost limits closed-loop deployment, and prompt-\nbased semantic predictions can be sensitive to model capability [6], with weaker\nmodels more prone to hallucinated or weakly grounded outputs. Consequently,\nachieving coordination generalization that is simultaneously oﬄine-trainable,\ninterpretable, an d deployable remains challenging.\nTo address these limitations, we propose a deployable oﬄine framework that\ndistills privileged coordination semantics into a causal intent variable for coopera-\ntive decision making (Fig. 1). The key idea is that coordination-relevant structure\nis often easier to identify oﬄine with bidirectional hindsight, yet must ultimately\nbe inferred online from strictly causal observations when interacting with unseen\nteammates. We therefore introduce teammate intent not merely as an auxiliary\nsemantic label, but as a small, explicit, and interpretable semantic bottleneck for"
+      ],
+      "headers": [
+        {
+          "heading": "1 Introduction",
+          "pdf_page": 307
+        },
+        {
+          "heading": "2 Related Work",
+          "pdf_page": 309
+        },
+        {
+          "heading": "3 Preliminaries",
+          "pdf_page": 310
+        },
+        {
+          "heading": "4 Methods",
+          "pdf_page": 311
+        },
+        {
+          "heading": "4.1 Teacher LLM: Offline Semantic Supervision",
+          "pdf_page": 311
+        },
+        {
+          "heading": "4.2 Student Model: Distilling a Deployable Intent Predictor",
+          "pdf_page": 312
+        },
+        {
+          "heading": "4.3 Decision Model: Intent-Conditioned Policy Learning",
+          "pdf_page": 313
+        },
+        {
+          "heading": "5 Experiments",
+          "pdf_page": 314
+        },
+        {
+          "heading": "5.1 Experimental Setup",
+          "pdf_page": 314
+        },
+        {
+          "heading": "5.2 Main Result: Online Coordination with OOD Teammates",
+          "pdf_page": 316
+        },
+        {
+          "heading": "5.3 Distilled Intent Is Deployable and Informative",
+          "pdf_page": 317
+        },
+        {
+          "heading": "5.4 Mechanism Analysis: How Intent Addresses Three Coordination Failures",
+          "pdf_page": 319
+        },
+        {
+          "heading": "6 Conclusion and Limitations",
+          "pdf_page": 320
+        },
+        {
+          "heading": "References",
+          "pdf_page": 320
+        }
+      ],
+      "pdf_start": 306,
+      "title": "Bridging the Offline-to-Online Gap in Cooperative Behavior Cloning with Distilled Intent Modeling",
+      "printed_start": 255
+    },
+    {
+      "first_two_pages": [
+        "Centralized Yet Scalable: Revisiting Policy\nDesign for Cooperative Multi-agent\nLearning\n,\nZhuofan Xu1(B )\n, Benedikt Bollig1\n, Matthias Függer1\nThomas Nowak1,2\n, and Vincent Le Dréau1\n1 Université Paris-Saclay, CNRS, ENS Paris-Saclay, Laboratoire Méthodes Fo rmelles,\n91190 Gif-sur-Yvette, France\n[affiliation/contact line redacted]\n2 Institut Universitaire de France, P aris, F rance\nAbstract. The Centralized Training with Decentralized Execution\n(CTDE) paradigm has become increasingly popular in multi-agent rein-\nforcement learning and is widely adopted in recent works. However,\ndecentralized policies operate under partial observations and may achieve\nsuboptimal performance compared to centralized policies, while naive\ncentralized policies often struggle to scale with larger numbers of agents.\nTo address these limitations, we introduce Centralized Permutation\nEquivariant (CPE) learning, a scalable centralized training and execution\n(CTE) framework that transforms standard CTDE algorithms by replac-\ning decentralized execution with a fully centralized policy, while retaining\ntheir centralized training components. Our policy network is built upon\na Global–Local Permutation Equivariant (GLPE) architecture, which is\nlightweight, computationally eﬃcient, and agent-number-agnostic at the\narchitectural level. Empirical results show that CPE can be seamlessly\nintegrated with both value decomposition and actor–critic methods,\nconsistently improving the performance of classical CTDE approaches\nacross cooperative benchmarks such as MPE, SMAC, and RWARE, while\nmatching state-of-the-art performance on RWARE. These results suggest\nthat scalable centralized execution constitutes a promising alternative to\ndecentralized policies in coordination-intensive MARL settings.\nKeywords: Multi-Agent Reinforcement Learning · Permutation\nEquivariance · Reinforcement L earning\n1 Introduction\nMulti-Agent Reinforcement Learning (MARL) has received increasing attention\nfrom the Deep Reinforcement Learning (DRL) community. Its applications span\nSupplementary Information The online version contains supplementary material\navailable at https://doi.org/10.1007/978-3-032-37670-1_16.\nc The Author(s), under exclusive license to Springer Nature Switzerland AG 2027\nM. Ceci et al. (Eds.): ECML PKDD 2026, LNAI 16945, pp. 272–288, 2027.\nhttps://doi.org/10.1007/978-3-032-37670-1_\n16",
+        "Revisiting Policy Design for Cooperative Multi-agent Learning 273\nvarious domains where multi-agent systems are required, suc h as traﬃc c on-\ntrol [26] and games [4,9]. However, MARL inherits the curse of dimensionality\nfrom DRL, which becomes more severe in the multi-agent setting. When joint\nobservations and joint actions are constructed from individual agents’ observa-\ntions and actions, the size of the observation and action spaces grows exponen-\ntially with the number of agents. This poses a significant challenge for centralized\napproaches that map joint observations to joint actions.\nRecently, a class of MARL algorithms has emerged under the Centralized\nTraining with Decentralized Execution (CTDE) paradigm, such as QMIX [17],\nQPLEX [22], and MAPPO [27], showing strong performance across various\nMARL benchmarks. The core idea of CTDE is to employ decentralized policies\nduring execution while incorporating centralized components during training to\nimprove coordination and learning eﬃciency. CTDE methods typically share\npolicy parameters among agents, which further improves sample eﬃciency and\nreduces the number of trainable parameters. While CTDE has become the dom-\ninant paradigm in cooperative MARL, it remains unclear whether decentralized\nexecution is always necessary for scalability or policy quality.\nLimits of CTDE. Two common arguments supporting decentralized execution\nare: (1) grounding decisions in local observations avoids the exponential growth\nof observation and action spaces, and (2) it reflects real-world scenarios where\ninter-agent communication is limited. However, these assumptions are not always\nsupported by current MARL benchmarks. In many widely used testbeds, the\nnumber of agents is relatively small (often fewer than five), making scalabil-\nity less critical. Moreove r, in tasks such as Multi-Agent Particle Environment\n(MPE), agents often observe rich information about others (e.g., positions and\nvelocities), which weak ens assumptions of restricted communication or severe\npartial observability.\nMore fundamentally, decentralized policies may lack suﬃcient information\nfor optimal decision-making. Consider a state in a m ulti-robot warehouse task\n(RWARE) shown in Fig.1, where robots (agents) (orange hexagons) must collect\ndesignated shelves (green squares). Agent A is about to choose its next action.\nIf Agent B’s position is as shown in the figure, the optimal decision for Agent\nA is to collect Shelf2; but if Agent B is instead at position X, Agent A should\ncollect Shelf1. If Agen t A observes only its own position and the shelf locations,\nwithout awareness of other agents’ positions, it cannot distinguish between these\nscenarios and may therefore make suboptimal decisions.\nContribution: Scalable Centralized Execution. Motivated by these limitations,\nwe investigate whether scalable centralized execution can outperform decentral-\nized execution in cooperative settings. To this end, we propose Centralized\nPermutation Equivariant (CPE) learning, a framework that transforms\nexisting CTDE algorithms into a scalable Centralized Training and Execution\n(CTE) paradigm. Rather than modifying the centralized training mechanisms\nof CTDE, CPE retains components such as value decomposition or centralized\ncritics, thereby preserving their ability to exploit additional state information"
+      ],
+      "headers": [
+        {
+          "heading": "1 Introduction",
+          "pdf_page": 323
+        },
+        {
+          "heading": "2 MARL, CTDE, and PE",
+          "pdf_page": 325
+        },
+        {
+          "heading": "2.1 Permutation Equivariance",
+          "pdf_page": 326
+        },
+        {
+          "heading": "3 Related Work",
+          "pdf_page": 327
+        },
+        {
+          "heading": "4 CPE Learning",
+          "pdf_page": 328
+        },
+        {
+          "heading": "5 Experimental Evaluation",
+          "pdf_page": 331
+        },
+        {
+          "heading": "6 Limitations",
+          "pdf_page": 336
+        },
+        {
+          "heading": "7 Conclusion",
+          "pdf_page": 337
+        },
+        {
+          "heading": "References",
+          "pdf_page": 337
+        }
+      ],
+      "pdf_start": 323,
+      "title": "Centralized Yet Scalable: Revisiting Policy Design for Cooperative Multi-agent Learning",
+      "printed_start": 272
+    },
+    {
+      "first_two_pages": [
+        "Hierarchical Cognitive Learning\nfor Cooperative Multi-agent\nReinforcement Learning\nHao Chen, Meiqi Wu, Yang Yu, Kaiqi Huang, and Jianbin Jiao(B )\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\nAbstract. Cooperative multi-agent reinforcement learning (MARL)\naims to enable agents to achieve coordinated behaviors in complex envi-\nronments. However, existing methods often struggle to strike a balance\nbetween rapid local adaptation and consistent long-term cooperation,\nresulting in poor coordination. To address this challenge, we propose\nHierarchical Cognitive Learning (HCL), a framework inspired by hier-\narchical mechanisms of human decision-making. This framework mod-\nels hierarchical cognitive processes by integrating short-term perceptual\nalignment for responsive coordination, long-term intent modeling for\nstrategic abstraction, and cognitive policy generation that unifies both\npathways to produce coherent joint behaviors. This design allows agents\nto dynamically balance immediate reactions and long-horizon planning\nunder partial observability. We evaluate HCL on the Active Voltage Con-\ntrol (AVC) task, the StarCraft Multi-Agent Challenge (SMAC) bench-\nmark, and the SMAC-Hard benchmark, covering both continuous and\ndiscrete a ction spaces. Experimental results demonstrate that HCL out-\nperforms state-of-the-art methods, facilitating eﬀective multi-agent coor-\ndination.\nKeywords: Multi-Agent Reinforcement Learning · Deep\nReinforcement L earning · Cognitive Learning\n1 Introduction\nMulti-agent reinforcement learning (MARL) has become a powerful paradigm\nfor solving complex sequential decision-making problems in cooperative en vi-\nronments, including power system control [9], autonomous traﬃc managemen t\n[4], and multi-robot coordination [16]. In these environments, agents must make\ndecisions under partial observability while pursuing shared objectives. To address\nthese challenges, the centralized training with decen tralized execution (CTDE)\nparadigm has become the dominant framewo rk in cooperative MARL, enabling\nc The Author(s), under exclusive license to Springer Nature Switzerland AG 2027\nM. Ceci et al. (Eds.): ECML PKDD 2026, LNAI 16945, pp. 323–339, 2027.\nhttps://doi.org/10.1007/978-3-032-37670-1_\n19",
+        "324 H. Chen et al.\nagents to leverage global information during training while maintaining decen-\ntralized policies during execution. By sharing a centralized critic or value func-\ntion, CTDE methods allow agents to coordinate implicitly through join t opti-\nmization, leading to significant advances in cooperative control a nd multi-agent\nbenchmarks.\nHowever, despite these advantages, existing CTDE-based approaches [13,24,\n25] often struggle to strike a balance between rapid local adaptation and consis-\ntent long-term cooperation, resulting in suboptimal coordination among agents.\nIn practice, most CTDE algorithms rely on short-term policy updates driven by\nimmediate rewards or local correlations, lacking an explicit mechanism to cap-\nture how cooperative strategies should evolve across time. This single-timescale\nlearning paradigm encourages agents to overemphasize reactive behaviors while\nneglecting the development of intent-driven cooperation. Furthermore, the struc-\ntural gap between the centralized critic and decentralized actors can introduce\ninconsistent optimization signals, amplifying coordination instability under par-\ntial observability and non-stationary interactions. These limitations call for a\nhierarchical mechanism that enables agents to integrate fast perceptual adapta-\ntion with long-term strategic intent, which motivates the hierarchical design of\nthe proposed framework.\nTo address these challenges, we propose HCL, a neuro-cognitively moti-\nvated hierarchical framework for cooperative MARL. Findings from cognitive\nneuroscience suggest that human decision-making involves two interacting path-\nways: the prefrontal cortex governs s hort-term perceptual and attentional con-\ntrol, while the hippocampus encodes long-term memory and intent formation\n[5,14]. Guided by this dual-pathway principle, HCL decomposes coordination\ninto two complementary processes operating at distinct temporal scales. The\nshort-term perceptual alignment pathway aggregates local cues to enhance sit-\nuational awareness and responsive coordination, analogous to prefrontal con-\ntrol. The long-term intent modeling pathway integrates temporal trajectories to\ninfer task-level intent and contextual abstraction, resembling hippocampal-based\nmemory integration. These pathways jointly condition a structure-aware pol-\nicy generation mechanism: the short-term consensus is concatenated with each\nagent’s observation to modulate the policy i nput, while the long-term intent con-\nditions a hypernetwork that generates the actor’s output-layer parameters. This\ndesign decouples the construction of a shared coordination signal from its agent-\nspecific interpretation, enabling flexible yet coherent behavior without explicit\ninter-agent communication during execution.\nTo improve temporal stability, HCL incorporates a temporal KL-based con-\nsensus anchor that constrains the evolution of long-term latent representations,\npreventing drift in the inferred intent space. Comprehensive experiments on the\nActive Voltage Control task, the StarCraft Multi-Agent Challenge benchmark,\nand the SMAC-Hard benchmark demonstrate that HCL achieves stronger coor-\ndination performance compared with state-of-the-art baselines.\nThe main contributions of this work are as follows:"
+      ],
+      "headers": [
+        {
+          "heading": "1 Introduction",
+          "pdf_page": 374
+        },
+        {
+          "heading": "2 Related Work",
+          "pdf_page": 376
+        },
+        {
+          "heading": "3 Preliminaries",
+          "pdf_page": 377
+        },
+        {
+          "heading": "3.1 Dec-POMDP",
+          "pdf_page": 377
+        },
+        {
+          "heading": "3.2 Centralized Training with Decentralized Execution",
+          "pdf_page": 377
+        },
+        {
+          "heading": "4 Method",
+          "pdf_page": 378
+        },
+        {
+          "heading": "4.1 Short-Term Perceptual Alignment",
+          "pdf_page": 378
+        },
+        {
+          "heading": "4.2 Long-Term Intent Modeling",
+          "pdf_page": 379
+        },
+        {
+          "heading": "4.3 Cognitive Policy Generation",
+          "pdf_page": 380
+        },
+        {
+          "heading": "5 Experiments",
+          "pdf_page": 383
+        },
+        {
+          "heading": "5.1 Experimental Settings",
+          "pdf_page": 383
+        },
+        {
+          "heading": "5.2 Main Results",
+          "pdf_page": 385
+        },
+        {
+          "heading": "5.3 Ablation Study",
+          "pdf_page": 387
+        },
+        {
+          "heading": "6 Conclusion",
+          "pdf_page": 388
+        },
+        {
+          "heading": "References",
+          "pdf_page": 388
+        }
+      ],
+      "pdf_start": 374,
+      "title": "Hierarchical Cognitive Learning for Cooperative Multi-agent Reinforcement Learning",
+      "printed_start": 323
+    },
+    {
+      "first_two_pages": [
+        "Multi-modal Oﬄine Decomposition\nfor Expertise: A Structural Approac h\nto Robust Oﬄine Meta-RL\nChun-Yu Lin and Pei-Yuan W u(B )\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\nAbstract. Oﬄine Meta-Reinforcement Learning (OMRL) enables\nagents to generalize to unseen tasks using pre-collected static datasets.\nHowever, a critical challenge arises when these datasets are of mixed\nquality, originating from multi-modal behavior policies that blend expert\ndemonstrations with sub-optimal explorations. While current approaches\nprioritize behavior-invariant purification, this strategy does not neces-\nsarily imply that the learned representation preserves the minimal suﬃ-\ncient statistics of task-defining transition and reward dynamics, result-\ning in an under-specified latent space that fails to resolve unseen task\nstructures during inference. To overcome this, we propose Multi-modal\nOﬄine Decomposition for Expertise (MODE), a framework to address\nthe challenge of learning optimal meta-policy from mixed-quality oﬄine\ndataset. MODE consists of three components: (1) a Recurrent GM-VAE\ncontext model that incorporates Recurrent Neural Network (RNN) and\nGaussian Mixture Model (GMM) on top of Variational Auto-encoder\n(VAE) architecture to robustly capture task representations from tem-\nporal features; (2) a GMM-based behavior decomposition process that\ndistinguishes between varying quality mo des within the dataset; and (3)\na Lower Confidence Bound (LCB) selection mechanism that guides a\nhyper-policy to selectively combine the most promising Gaussian com-\nponents based on value estimation and uncertainty. Experimental results\ndemonstrate that our method consistently outperforms state-of-the-art\nbaselines on continuous control benchmarks in MuJoCo, particularly in\nscenarios involving mixed-qualities. Our method not only achieves higher\nasymptotic returns, but also exhibits significantly lower variance, high-\nlighting its robustness to task variations and data noise.\nKeywords: Oﬄine Meta Reinforcement Learning · Gaussian Mixture\nModel · Lower Confidence Bound\nSupplementary Information The online v ersion contains supplementary material\navailable at https://doi.org/10.1007/978-3-032-37670-1_20.\nc The Author(s), under exclusive license to Springer Nature Switzerland AG 2027\nM. Ceci et al. (Eds.): ECML PKDD 2026, LNAI 16945, pp. 340–356, 2027.\nhttps://doi.org/10.1007/978-3-032-37670-1_\n20",
+        "Multi-modal Oﬄine Decomposition for Expertise 341\n1 Introduction\nIn recent years, deep reinforcement learning (DRL) has demonstrated remark-\nable eﬀectiveness in robotics and autonomous driving [21,22,27,43]. However,\nstandard DRL algorithms require millions of active environment int eractions to\nachieve optimality [17,26,35]. This prohibitive sample complexity prevents such\nonline algorithms from practical deployment in fields where interacting with the\nenvironment is expensive, dangerous, or time-consuming [10]. Furthermore, stan-\ndard DRL algorithms often suﬀer from overfitting [6,42], which imposes fragility\non agents when facing e nvironmental changes.\nTo mitigate the high cost of environment interactions and the fragility asso-\nciated with environmental shifts, Oﬄine Meta-RL (OMRL) has emerged as a\npromising paradigm. OMRL allows agents to learn from pre-collected, static\ndatasets without real-time interactions. This meta-training framework extends\nthe agen t’s capability to handle environmental changes by training across various\nenvironments, thereby learning transferable skills to adapt to new tasks [11,34].\nDespite the success of OMRL, a critical yet often overlooked problem in\nOMRL domain is the prevalence of mixed-quality datasets derived from multi-\nmodal behavior policies. In real-world applications, datasets are typically com-\nposed of expert demonstrations, random explorations, and even catastrophic\nfailures [12]. The key challenge is to learn an optimal strategy from such het-\nerogeneous data without being biased by suboptimal behavior. Recent meta-RL\nmethods attempt to a ddress this issue by explicitly disentangling task represen-\ntations from behavior policies [15,41]. For instance, [15] maximizes the mutual\ninformation between the task representation and the task, while enforcing in vari-\nance to behavior policies through regularization.\nHowever, ensuring behavior policy invariance does not necessarily imply that\nthe learned representation preserves the transition dynamics and reward function\nthat characterize the task. Without ensuring that the representation captures\nsuﬃcient statistics of the task-defining transition dynamics and reward function,\nthe resulting latent space may lack the structural properties required for reliable\ntask inference. This under-specification limits extrapolation to unseen tasks and\ncontributes to a persistent generalization gap.\nTo address these limitations, we propose Multi-modal Oﬄine Decomposi-\ntion for Expertise (MODE), an OMRL framework tailored for heterogeneous\noﬄine datasets. The overall pipeline is described in Fig. 1. Instead of discard-\ning behavior information to enforce policy invariance, MODE explicitly models\nand decomposes diverse policy modes within the latent space. By preserving\nand disentangling heterogeneous behavioral patterns, MODE enables the agent\nto identify and prioritize high-quality decision signals from mixed-quality data,\nthereby improving policy learning and generalization.\nIn summary, this paper makes three main contributions: (1) We introduce\na GM-VAE context model paired with an RNN feature extractor to robustly\ncapture task representations from oﬄine data. (2) We propose a GMM-based\nbehavior policy decomposition combined with an LCB selection mechanism that\nallows for the eﬀective decomposition of multi-modality behavior policies. (3) We"
+      ],
+      "headers": [
+        {
+          "heading": "1 Introduction",
+          "pdf_page": 392
+        },
+        {
+          "heading": "2 Related Work",
+          "pdf_page": 393
+        },
+        {
+          "heading": "2.1 Offline Meta-RL",
+          "pdf_page": 393
+        },
+        {
+          "heading": "2.2 Multi-modality Behavior Policy",
+          "pdf_page": 394
+        },
+        {
+          "heading": "2.3 Uncertainty Quantification and Pessimism in Offline RL",
+          "pdf_page": 394
+        },
+        {
+          "heading": "3 Preliminaries",
+          "pdf_page": 395
+        },
+        {
+          "heading": "3.1 Problem Formulation",
+          "pdf_page": 395
+        },
+        {
+          "heading": "3.2 Context-Based OMRL",
+          "pdf_page": 396
+        },
+        {
+          "heading": "4 Methodology",
+          "pdf_page": 397
+        },
+        {
+          "heading": "4.1 Context Encoder",
+          "pdf_page": 397
+        },
+        {
+          "heading": "4.2 Multi-modal Behavior Decomposition",
+          "pdf_page": 399
+        },
+        {
+          "heading": "4.3 Meta-Policy and Critic Training",
+          "pdf_page": 399
+        },
+        {
+          "heading": "5 Experiments",
+          "pdf_page": 400
+        },
+        {
+          "heading": "5.1 Experiment Settings",
+          "pdf_page": 400
+        },
+        {
+          "heading": "5.2 Performance Comparison on MuJoCo Environments",
+          "pdf_page": 401
+        },
+        {
+          "heading": "5.3 Ablation Study",
+          "pdf_page": 402
+        },
+        {
+          "heading": "5.4 Analysis of Behavior Decomposition and Selection Mechanism",
+          "pdf_page": 403
+        },
+        {
+          "heading": "6 Conclusion",
+          "pdf_page": 404
+        },
+        {
+          "heading": "References",
+          "pdf_page": 404
+        }
+      ],
+      "pdf_start": 391,
+      "title": "Multi-modal Offline Decomposition for Expertise: A Structural Approach to Robust Offline Meta-RL",
+      "printed_start": 340
+    },
+    {
+      "first_two_pages": [
+        "Oﬀ-Policy Evaluation in Two-Stage\nRecommender Systems via L atent\nDistribution A lignment\nYuki Aizawa1(B )\n, Tsunenori Mine2\n, and Yutaka A rakawa2\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\nAbstract. Many large-scale recommender systems adopt a two-stage\narchitecture to balance computational eﬃciency and performance. Oﬀ-\npolicy evaluation (OPE) of candidate generators in such two-stage rec-\nommender systems is challenging because action-set changes can vio-\nlate the overlap assumption required by standard importance-weighting\nestimators. Existing proxy-based methods address this by aggregating\nactions into equivalence classes, but their reliance on heuristics can incur\nsubstantial approximation bias. In this work, we propose Latent-Proxy\nAlignment IPS (LPAIPS), which addresses this limitation by learning\nreward-aware latent proxies. LPAIPS learns a mapping from context–\naction pairs to discrete latent classes and promotes latent-space over-\nlap through distribution alignment. As a theoretical contribution, we\nformalize suﬃcient conditions for latent overlap control and character-\nize the bias–variance trade-oﬀ in terms o f mean squared error (MSE).\nThrough experiments on both synthetic data and a real-world public\ndataset (Open Bandit Dataset), we show that LPAIPS achieves sub-\nstantially lower MSE than IPS, IIPS, and Proxy IPS in severe support-\nmismatch settings, with up to a 9.2-fold reduction in MSE relative to\nProxy IPS under severe support mismatch and up to a 74% reduction in\nMSE on the real-world dataset.\nKeywords: Oﬀ-Policy Evaluation · Contextual Bandits · Two-Stage\nRecommender S ystems · Candidate Generation · Distribution\nAlignment\n1 Introduction\nMany large-scale recommender systems adopt a two-stage architecture consisting\nof a candidate generator that retriev es a small set of candidates from a vast\nSupplementary Material. The online appendix is available a t https://doi.org/10.\n5281/zenodo.20690139.\nc The Author(s), under exclusive license to Springer Nature Switzerland AG 2027\nM. Ceci et al. (Eds.): ECML PKDD 2026, LNAI 16945, pp. 357–375, 2027.\nhttps://doi.org/10.1007/978-3-032-37670-1_\n21",
+        "358 Y. Aizawa et al.\nitem catalog, followed by a ranking policy that selects final recommendations\nfrom this candidate set [3]. Since the candidate generator determines the action\nspace on which the ranking policy operates, it is essential to evaluate the impact\nof changes t o the candidate generator before deployment. Oﬀ-policy evaluation\n(OPE) [5,18,35,41] has been widely studied as a methodology for estimating the\nperformance of a new policy from logged data, but applying it to the evaluation\nof candidate generators presents unique challenges. Wang et al. [40] were the\nfirst to address this problem, formulating the evaluation of candidate generators\nas OPE with a changing action space.\nIn this setting, because the new candidate generator introduces novel actions\nthat were never presented during log collection, the logging policy’s propen-\nsity for these actions is structurally zero. This phenomenon is known as struc-\ntural support mismatch [7,20,28]. The common support assumption underlying\nexisting OPE methods breaks down in this situation, a nd standard importance-\nweighting estimators [11] cannot account for the reward contributions of such\nnovel actions. Wang et al. [40] proposed an estimator based on propensity scores\nmarginalized over equivalence classes (proxies) to address this problem. This\nframework provides a pathway for OPE under structural support mismatch.\nHowever, estimation accuracy strongly depends on the construction of the prox-\nies, yet the design principles remain insuﬃciently understood. Heuristic design\nmethods such as feature-based clustering may degrade estimation accuracy in\nen vironments where proximity in the feature space does not adequately reflect\nthe reward structure. Therefore, a framework for automatically learning proxies\nthat adapt to the reward structure in a data-driven manner is needed.\nIn this work, we propose the Latent-Proxy Alignment IPS (LPAIPS) esti-\nmator. LPAIPS learns a stochastic encoder that maps context–action pairs into\ndiscrete latent classes and redefines importance weights in the latent space. The\ncore insight is that even when support is structurally absent at the action level,\nIPS-style evaluation remains feasible if actions are mapped to reward-relevant\nlatent classes suﬃciently covered by the logging data. LPAIPS operationalizes\nthis by performing importance weighting in a learned latent space, employing\ndistribution alignment and spectral normalization to explicitly control the latent\nlogging mass. We present a theoretical framework that characterizes suﬃcient\nconditions under which latent-space importance weights are cont rolled, in terms\nof a lower bound on average latent logging mass and an upper bound on its\nper-context variation. Under this framework, we analyze the bias of LPAIPS,\nits overlap-based variance control, and the intrinsic trade-oﬀ between the two.\nIn experiments on synthetic data and the Open Bandit Dataset [30], LPAIPS\nachieves up to a 9.2-fold reduction in MSE relative to Proxy IPS (PIPS) under\nsevere support mismatch and up to a 74% reduction in MSE on real-world\ndata; even when feature-space pro ximity does not align with reward structure,\nit achieves up to a 22-fold reduction in MSE relative to PIPS.\nThe contributions of this work are threefold: (1) We present a general the-\noretical framework for suﬃcient conditions for latent-space importance-weight\ncontrol under structural support mismatch, characterized by a lower bound on"
+      ],
+      "headers": [
+        {
+          "heading": "1 Introduction",
+          "pdf_page": 408
+        },
+        {
+          "heading": "2 Related Work",
+          "pdf_page": 410
+        },
+        {
+          "heading": "3 Preliminaries",
+          "pdf_page": 411
+        },
+        {
+          "heading": "3.1 Problem Setup",
+          "pdf_page": 411
+        },
+        {
+          "heading": "3.2 Existing Estimators",
+          "pdf_page": 411
+        },
+        {
+          "heading": "4 LPAIPS Estimator",
+          "pdf_page": 412
+        },
+        {
+          "heading": "4.1 Definition of the Latent Proxy Space",
+          "pdf_page": 412
+        },
+        {
+          "heading": "4.2 Definition of the LPAIPS Estimator",
+          "pdf_page": 413
+        },
+        {
+          "heading": "5 Theoretical Analysis",
+          "pdf_page": 413
+        },
+        {
+          "heading": "5.1 Bias Analysis",
+          "pdf_page": 413
+        },
+        {
+          "heading": "5.2 Latent Overlap Control and Variance Analysis",
+          "pdf_page": 414
+        },
+        {
+          "heading": "5.3 Integrated MSE Upper Bound and Bias–Variance Trade-Off",
+          "pdf_page": 415
+        },
+        {
+          "heading": "6 Learning Latent Proxies via Distribution Alignment",
+          "pdf_page": 416
+        },
+        {
+          "heading": "7 Experiments",
+          "pdf_page": 417
+        },
+        {
+          "heading": "7.1 Synthetic Data Experiments",
+          "pdf_page": 418
+        },
+        {
+          "heading": "7.2 Real-World Data Experiments",
+          "pdf_page": 421
+        },
+        {
+          "heading": "8 Limitations and Future Work",
+          "pdf_page": 422
+        },
+        {
+          "heading": "9 Conclusion",
+          "pdf_page": 424
+        },
+        {
+          "heading": "References",
+          "pdf_page": 424
+        }
+      ],
+      "pdf_start": 408,
+      "title": "Off-Policy Evaluation in Two-Stage Recommender Systems via Latent Distribution Alignment",
+      "printed_start": 357
+    },
+    {
+      "first_two_pages": [
+        "JEPAMatch: Geometric Representation\nShaping for Semi-supervised Learning\nAli Aghababaei-Harandi(B )\n, Aude Sportisse, a nd Massih-Reza Amini\n[affiliation/contact line redacted]\nGrenoble, France\n{ali.aghababaei-harandi,aude.sportisse,\n[affiliation/contact line redacted]\nAbstract. Semi-supervised learning has emerged as a powerful\nparadigm for leveraging large amounts of unlabeled data to improve\nthe performance of machine learning models when labeled data are\nscarce. Among existing approaches, methods derived from FixMatch\nhave achieved state-of-the-art results in image classification by combin-\ning weak and strong data augmentations with confidence-based pseudo-\nlabeling. Despite their strong empirical performance, these methods typi-\ncally struggle with two critical bottlenecks: majority classes tend to dom-\ninate the learning process, which is amplified by incorrect pseudo-labels,\nleading to biased models. Furthermore, noisy early pseudo-labels prevent\nthe model from forming clear decision boundaries, requiring prolonged\ntraining to learn informative representations. In this paper, we move\nbeyond conventional logit-based output thresholding, toward an explicit\nshaping of geometric representations. Our approach is inspired by the\nrecently proposed Latent-Euclidean Joint-Embedding Predictive Archi-\ntectures (LeJEPA), a theoretically grounded framework asserting that\nmeaningful representations should exhibit an isotropic Gaussian struc-\nture in latent space. Building on this principle, we propose a new training\nobjective that combines adaptive pseudo-label selection with a latent-\nspace regularization term.\nOur proposed approach encourages well-structured representations\nwhile preserving the advantages of pseudo-labeling strategies. Through\nextensive experiments on CIFAR-100, STL-10 and Tiny-ImageNet, we\ndemonstrate that the proposed method consistently outperforms exist-\ning baselines. In addition, our method significantly accelerates the con-\nvergence, drastically reducing the overall computational cost compared\nto standard FixMatch-based pipelines.\nKeywords: Semi-supervised Learning · Joint-embedding predictive\narch itecture· Self-Supervised Geometry\n1 Introduction\nSemi-supervised learning (SSL) [7] has attracted increasing attention across a\nwide range of domains, including computer vision [30], domain adaptation [6,\nc The Author(s), under exclusive license to Springer Nature Switzerland AG 2027\nM. Ceci et al. (Eds.): ECML PKDD 2026, LNAI 16945, pp. 611–628, 2027.\nhttps://doi.org/10.1007/978-3-032-37670-1_\n35",
+        "612 A. Aghababaei-Harandi et al.\n12] and natural language processing [9], as well as in application areas such\nas medicine [13] or biology [25]. Its appeal lies in its ability to leverage both\nlabeled and unlabeled data during training, improving predictive performance\nor achieving comparable results with fewer labeled samples. This is particularly\nadvantageous in r eal-world scenarios where acquiring large-scale labeled datasets\nis expensive and even impossible in some cases.\nA variety of approaches have been explored in the literature, including\npseudo-labeling methods [23,26], consistency regularization techniques [16,21,\n29], and graph-based methods [28]. Recent deep learning SSL methods combine\npseudo-labeling with consistency regularization and data augmentation, ac hiev-\ning remarkable empirical performance gains [4,27,32].\nA particularly influential paradigm is FixMatch [27], where predictions\nobtained from weakly augmented inputs supervise the model on strongly aug-\nmented versions of the same samples. Despite its empirical success, FixMatch\nsuﬀers from two main limitations: pseudo-label selection relies on a fixed confi-\ndence threshold, which can bias training toward majority classes, and i t requires\na large number of iterations to converge. Adaptive or class-dependent thresholds\nhave been proposed to mitigate the first issue [33,36], but the convergence speed\nproblem remains unaddressed.\nRecently, joint-embedding predictive architectures (JEPAs) [1] have emerged\nas a promising alternative paradigm for representation learning in computer\nvision. JEPAs augment an encoder with a predictive model that directly predicts\nembeddings of a ugmented or local views, encouraging the encoder to capture\nsemantically meaningful features without reconstructing raw inputs.\nBuilding on this idea, LeJEPA [3] proposes a theoretical framework sug-\ngesting that high-quality representations should follow an isotropic Gaussian\ndistribution in the embedding space, characterized by equal variance along all\ndirections and the absence of preferred axes. Overall, JEPA-based methods are\nprimarily designed for stable representation learning; however, they may also\npromote more eﬃcient feature learning and improved convergence dynamics.\nIn this work, we leverage the theoretically grounded architecture introduced\nin LeJEPA and integrate it into FlexMatch [36], a variant of FixMatch with\nadaptive thresholding. Our proposed method, termed JEPAMatch, addresses\nthe limitations of confidence-based semi-supervised learning b y decoupling dis-\ncrete classification training from the geometric organization of the representation\nspace.\nTo this end, the learning process is decomposed into two complementary lev-\nels: a Curriculum Level responsible for pseudo-label selection and a Representa-\ntion Level that structures the learned feature space. Notably, JEPAMatch is not\nlimited to FlexMatch and can be adapted to other FixMatch variants, such as\nFreeMatch and SoftMatch, further extending its applicability. By jointly optimiz-\ning these two levels, JEPAMatch improves classification performance, mitigates\nthe class imbalance induced by confidence-based pseudo-labeling, and facilitates\nfaster and more stable convergence. We empirically validate these advantages"
+      ],
+      "headers": [
+        {
+          "heading": "1 Introduction",
+          "pdf_page": 659
+        },
+        {
+          "heading": "2 Related Works",
+          "pdf_page": 661
+        },
+        {
+          "heading": "3 Preliminaries: Semi-supervised Learning Formulation",
+          "pdf_page": 662
+        },
+        {
+          "heading": "4 Proposed Method: JEPAMatch",
+          "pdf_page": 663
+        },
+        {
+          "heading": "4.1 Curriculum Level: Dynamic Pseudo-labeling",
+          "pdf_page": 663
+        },
+        {
+          "heading": "4.2 Representation Level: Self-supervised Geometry",
+          "pdf_page": 665
+        },
+        {
+          "heading": "4.3 Total Loss Formulation",
+          "pdf_page": 668
+        },
+        {
+          "heading": "5 Experimental Setup",
+          "pdf_page": 668
+        },
+        {
+          "heading": "6 Experimental Results",
+          "pdf_page": 669
+        },
+        {
+          "heading": "6.1 Main Results",
+          "pdf_page": 669
+        },
+        {
+          "heading": "6.2 Empirical Analysis",
+          "pdf_page": 671
+        },
+        {
+          "heading": "7 Conclusion",
+          "pdf_page": 674
+        },
+        {
+          "heading": "References",
+          "pdf_page": 674
+        }
+      ],
+      "pdf_start": 659,
+      "title": "JEPAMatch: Geometric Representation Shaping for Semi-supervised Learning",
+      "printed_start": 611
+    },
+    {
+      "first_two_pages": [
+        "PAPA: Online Personalized Active\nPreference Alignment\nAnindya Sarkar1(B )\n, Nasik Muhammad Nafi2\n, Isaac Lyngaas2\n,\nMuralikrishnan Gopalakrishnan Meena2\n, and Yevgeniy Vo robeychik1\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\n[affiliation/contact line redacted]\nAbstract. Diﬀusion models are highly eﬀective at modeling complex\ndata distributions, including images and text. However, in applications\nlike personalized recommender systems, the objective often shifts to mod-\neling specific regions of the distribution that maximize user preferences—\ninitially unknown but gradually uncovered through interactive feedback.\nThis can naturally be framed as a reinforcement learning problem, where\nthe goal is to fine-tune a diﬀusion model to maximize a reward func-\ntion based on preferences. However, the main challenge lies in learning a\nparameterized reward model, which typically requires large-scale prefer-\nence data—something that is often not feasible in practice. In this work,\nwe introduce PAPA, a method that bypasses the requirement for a reward\nmodel by directly optimizing the diﬀusion model using real-time user\nfeedback. PAPA enables feedback-eﬃcient preference alignment, drawing\ninspiration from the variational inference framework. We demonstrate\nPAPA’s eﬀectiveness through extensive experiments and ablation stud-\nies across diverse domains. Additionally, based on theoretical insights,\nwe propose an enhanced fine-tuning strategy that requires less compu-\ntational budget and accelerates the fine-tuning process, further boost-\ning PAPA’s suitability for real-world deployment. Code is available at\nhttps://github.com/NasikNafi/papa.\nKeywords: Diﬀusion Model · Active Alignment · Active Learning\n1 Introduction\nDiﬀusion models are deep generative models [11] that generate data by revers-\ning a diﬀusion process, excelling at c apturing complex spaces like n atural image\nA. Sarkar and N. M. Nafi—Equal contribution.\nSupplementary Information The online version con tains supplementary material\navailable at https://doi.org/10.1007/978-3-032-37670-1_38.\nThis is a U.S. government work and not under copyright protection in the U.S.;\nforeign copyright protection may apply\nM. Ceci et al. (Eds.): ECML PKDD 2026, LNAI 16945, pp. 666–683, 2026.\nhttps://doi.org/10.1007/978-3-032-37670-1_\n38",
+        "PAPA: Online Personalized Active Preference Alignment 667\nmanifolds. However, in applications like personalized product recommendations,\nthe goal is to steer generation toward items that align with individual user pref-\nerences, which are revealed over time through user activity. A similar challenge\narises in other domains as well. For instance, in image generation, diﬀusion mod-\nels are trained on vast datasets scraped from the internet, but practical appli-\ncations often require images with high aesthetic quality . In fact, many other\nscenarios share this general structure, such as drug discovery, where the goal is\nto guide generation toward compounds with high bioactivity. This can be framed\nas a reinforcement learning (RL) problem [2,23], where the objective is to fine-\ntune the diﬀusion model to maximize a reward that reflects the desired properties\nof the user’s preferences. However, these methods rely on extensive preference\ndata to learn the reward model, making them ineﬀective in s cenarios like per-\nsonalized recommendation platforms, where large-scale preference data for each\nuser is unavailable but can be gathered through costly interactive feedback [23].\nFigure 1 presents an overview of the online personalized activ e preference align-\nmen t task.\nFig. 1. Problem ov erview.\nThe challenge is twofold: Firstly, achieving this objective requires eﬃcient\nexploration. However, in high-dimensional spaces, such as those of natural\nimages, this goes beyond simply discovering new regions. It also necessitates\nrespecting the structural constraints of the problem. For instance, in areas like\nproduct recommendation, valid solutions—such as realistic-looking products—\nare typically confined to a l ower-dimensional manifold within a much larger\ndesign space [26]. Therefore, an eﬀective, feedback-eﬃcient fine-tuning method\nmust explore this space while staying within the feasible area [23], as venturing\noutside would lead to wasteful invalid queries. Moreover, fine-tuning the diﬀu-\nsion model to aggressively optimize based on the preferences collected so far\ncan reduce sample diversity. This is because human preferences are often multi-\nmodal, and the model, if overly focused on a narrow set of preferences, may fail\nto capture the full spectrum of diverse user preferences, leading to a less varied"
+      ],
+      "headers": [
+        {
+          "heading": "1 Introduction",
+          "pdf_page": 714
+        },
+        {
+          "heading": "2 Related Work",
+          "pdf_page": 717
+        },
+        {
+          "heading": "3 Preliminaries",
+          "pdf_page": 718
+        },
+        {
+          "heading": "4 Problem Formulation",
+          "pdf_page": 718
+        },
+        {
+          "heading": "5 Algorithm",
+          "pdf_page": 719
+        },
+        {
+          "heading": "6 Experiments and Results",
+          "pdf_page": 725
+        },
+        {
+          "heading": "6.1 Class-Targeted Alignment",
+          "pdf_page": 726
+        },
+        {
+          "heading": "6.2 Fine Grained Preference Alignment",
+          "pdf_page": 727
+        },
+        {
+          "heading": "6.3 Analysis and Ablation",
+          "pdf_page": 728
+        },
+        {
+          "heading": "7 Conclusion",
+          "pdf_page": 730
+        },
+        {
+          "heading": "References",
+          "pdf_page": 730
+        }
+      ],
+      "pdf_start": 714,
+      "title": "PAPA: Online Personalized Active Preference Alignment",
+      "printed_start": 666
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "checkpoint_config": {
+    "a_slew_max": 0.8,
+    "a_track_margin": 0.5,
+    "aas_calibration": "results/m3_full/shared/aas_calibration.npz",
+    "action_gain": 1.1,
+    "action_repeat": 4,
+    "adapter": {
+      "certificate": {
+        "L_F": 0.81,
+        "layers": [
+          {
+            "cap": 0.9,
+            "certified_norm_upper": 0.8943230362126761
+          },
+          {
+            "cap": 0.9,
+            "certified_norm_upper": 0.8998901766414759
+          }
+        ]
+      },
+      "dims": [
+        1664,
+        32,
+        32
+      ],
+      "spectral_caps": [
+        0.9,
+        0.9
+      ]
+    },
+    "architecture": "GLMAPolicy(\n  (adapter): CertifiedAdapter(\n    (layers): ModuleList(\n      (0-1): 2 x SpectralCapLinear()\n    )\n  )\n  (margin): LipschitzMargin()\n  (actuator): LatentActuatorMap(\n    (weight_head): Linear(in_features=32, out_features=4, bias=True)\n  )\n  (voxel): SwarmAttention(\n    (ray): Linear(in_features=4, out_features=32, bias=True)\n    (neighbor): Linear(in_features=6, out_features=32, bias=True)\n    (attention): MultiheadAttention(\n      (out_proj): NonDynamicallyQuantizableLinear(in_features=32, out_features=32, bias=True)\n    )\n    (norm): LayerNorm((32,), eps=1e-05, elementwise_affine=True)\n    (ff): Sequential(\n      (0): Linear(in_features=32, out_features=64, bias=True)\n      (1): GELU(approximate='none')\n      (2): Linear(in_features=64, out_features=32, bias=True)\n    )\n    (norm2): LayerNorm((32,), eps=1e-05, elementwise_affine=True)\n    (output): Linear(in_features=32, out_features=64, bias=True)\n  )\n  (proprio): Sequential(\n    (0): LayerNorm((24,), eps=1e-05, elementwise_affine=True)\n    (1): Linear(in_features=24, out_features=32, bias=True)\n    (2): Tanh()\n  )\n  (fusion): Sequential(\n    (0): Linear(in_features=128, out_features=64, bias=True)\n    (1): Tanh()\n  )\n  (actor): Linear(in_features=64, out_features=3, bias=True)\n  (semantic_head): Linear(in_features=32, out_features=3, bias=True)\n  (goal_actor): Linear(in_features=6, out_features=3, bias=False)\n  (critic): Sequential(\n    (0): Linear(in_features=96, out_features=64, bias=True)\n    (1): Tanh()\n    (2): Linear(in_features=64, out_features=1, bias=True)\n  )\n  (z_condition): LayerNorm((32,), eps=1e-05, elementwise_affine=True)\n  (episode_critic): Sequential(\n    (0): Linear(in_features=32, out_features=32, bias=True)\n    (1): Tanh()\n    (2): Linear(in_features=32, out_features=1, bias=True)\n  )\n)",
+    "awr_beta": 12.0,
+    "awr_lambda": 0.01,
+    "awr_max_weight": 20.0,
+    "awr_steps": 50,
+    "awr_temperature": 0.6,
+    "batch_size": 256,
+    "beta": 1.0,
+    "checkpoint_every": 5,
+    "common_control": null,
+    "data_fraction": 1.0,
+    "decision_observations": true,
+    "dev_max_steps": 1400,
+    "dev_snapshot_every": 0,
+    "development_eval": true,
+    "device": "cpu",
+    "encoder_type": "attention",
+    "episodes": 320,
+    "epochs": 4,
+    "eval_episodes": 9,
+    "evaluate_initial": false,
+    "finite_episode": true,
+    "frozen_cache_sha256": "cd793a60627d292c656695185f2fd08b5d773b73b5bd5fcd41f35183f549d90e",
+    "gae_lambda": 1.0,
+    "gamma": 0.999,
+    "gamma_per_decision": 0.999,
+    "hardware": {
+      "cpu_count": 15,
+      "machine": "arm64",
+      "platform": "macOS-26.5.1-arm64-arm-64bit"
+    },
+    "latent_dim": 32,
+    "latent_semantics": true,
+    "log_every": 10,
+    "lr": 0.0003,
+    "matched_episodes": 20,
+    "max_steps": 1400,
+    "modality": "full",
+    "no_llm": false,
+    "no_ltopo": false,
+    "no_shield": false,
+    "offline": true,
+    "output": "results/m3_full/training/GLMA-Full__hocbf",
+    "pair_adv_scale": 10.0,
+    "parameter_count": 82450,
+    "physics_dt": 0.02,
+    "policy_kind": "GLMA-Full",
+    "ppo_clip": 0.2,
+    "protocol_notes": [
+      "Native 6-DOF RK4, not recovered manuscript results.",
+      "Shared learned actors command velocity directly; no goal autopilot.",
+      "Navigation PPO excludes style; semantic PPO uses arrival-gated episodic style only.",
+      "Stage1 mature navigation; Stage2 frozen trunk with 12-episode on-policy antithetic paired PPO. Legacy replay algorithms are not used. Pair batch, Adam and RNG states are checkpointed.",
+      "Actor observations may repeat; HO-CBF and physics still run every 0.02 s.",
+      "Adapter/margin fixed within complete episodes; PPO updates between episodes.",
+      "AAS never enters reward; training-text anchor weights modulate actual distance, proximity and jerk costs.",
+      "Optional start curriculum is training-only; canonical test starts, goals and success thresholds unchanged.",
+      "Data fraction is on-policy rollout budget fraction, not a claim of offline-label efficiency."
+    ],
+    "resume": true,
+    "seed": 7,
+    "semantic_epochs": 6,
+    "semantic_lr": 0.018,
+    "semantic_target_kl": 0.2,
+    "semantic_warmup": 65,
+    "semantic_weight": 16.0,
+    "shield_interface": "paired_onpolicy_v31b_anchor_span",
+    "stage1_only": false,
+    "stage1_protocol": "authority_window_v33b",
+    "target_kl": 0.025,
+    "topo_weight": 10.0,
+    "train_curriculum": false,
+    "versions": {
+      "gymnasium": "1.4.0",
+      "numpy": "2.5.5",
+      "osqp": "1.1.3",
+      "pillow": "13.0.0",
+      "scipy": "1.18.1",
+      "torch": "2.5.1",
+      "transformers": "4.50.3"
+    },
+    "wall_seconds": 0.0
+  },
+  "method": "GLMA-Full",
+  "name": "lag_0.5s",
+  "protocol_hash": "9ebcd30439880052afc09230ef2f8b575425415d38833da6c321aa5042b7fff4",
+  "shield": "hocbf",
+  "stress": {
+    "sensor_lag": 0.5
+  },
+  "suite": "stress",
+  "train": {},
+  "train_key": "GLMA-Full__hocbf"
+}

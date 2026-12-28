@@ -1,0 +1,479 @@
+% Use the class's supported original-vector option for amsmath compatibility.
+\PassOptionsToClass{orivec}{llncs}
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage{algorithm,algpseudocode}
+\usepackage{microtype,etoolbox}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\setcounter{topnumber}{5}
+\setcounter{totalnumber}{5}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 1pt}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\result}[3]{\shortstack{$#1$\\$\pm #2#3$}}
+\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\LLM}{\mathrm{text}}
+
+
+\title{Weakly-Supervised Metric-Preserving Cross-Modal Manifold Alignment for Constrained Multi-Agent Control}
+\titlerunning{Cross-Modal Manifold Alignment for Constrained Multi-Agent Control}
+\author{}
+\authorrunning{}
+\institute{}
+% Compact positive spacing; preserve LNCS type sizes and page geometry.
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{-8\p@\@plus -2\p@\@minus -2\p@}{-0.5em}{\normalfont\normalsize\itshape}}
+\makeatother
+\let\GLMAbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\GLMAbibliography{#1}\setlength{\baselineskip}{9.2pt}}
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\begin{abstract}
+Sparse supervision underconstrains semantic geometry, heads and clearance. Generative Latent Manifold Alignment (GLMA) couples distance-supervised contraction, anchor projection and guarded HO-CBF filtering, with conditional non-collapse and barrier/invariance bounds. Across 54 configurations, 21 training jobs, nine families, 5,750 episodes and 50 paired test seeds, GLMA-Full attains success rate $1.000\pm0.000$, collision rate $0.000\pm0.000$, held-out alignment $0.234\pm0.047$, and comfort proxy $0.970\pm0.012$; twelve hybrids attain $0.070\pm0.027$. AAS gains are $0.310$ over SFM (tied success/collision rates), $0.484$ over w/o $\mathcal{L}_{\mathrm{topo}}$, and $0.300$ over MLP ($p_{\rm adj}\le7.80\times10^{-11}$); VLM-Social-Nav's collision rate is $0.340$. Both local HCL adaptations have zero success: unshielded HCL always collides; HCL+CBF has zero collisions but 34 QP-failure episodes. Continuous Care--Urgency span is $3.1\times$ wider than w/o $\mathcal{L}_{\mathrm{topo}}$ ($0.2244$ vs.\ $0.0720$\,m/s). We document nonsignificant contrasts and crowd, lag and numeral boundaries under one training seed, accompanied by anonymized code and paired-seed audit artifacts.
+\keywords{Weak supervision \and Cross-modal alignment \and Multi-agent learning \and High-order control barrier functions}
+\end{abstract}
+
+\section{Introduction}
+Language-conditioned swarms must vary urgency, clearance and smoothness in shared 3D space, yet demonstrations for every instruction and scene are costly. Sparse supervision leaves semantic geometry and safety margins underconstrained: which freedoms should be restricted to learn continuous cross-modal control?
+
+Three gaps make this tension concrete. \textbf{(1) Unconstrained semantic geometry:} language/VLM priors \cite{Shah2022LM-Nav:,Song2024VLM-Social-Nav:} supply preferences without non-collapse guarantees or safety filtering; classical controllers \cite{khatib1986realtime,helbing1995social,van_den_berg_2011_orca} lack continuous language modulation. \textbf{(2) Unidentifiable head directions:} sparse anchors leave high-dimensional head responses to hybrid commands underdetermined. \textbf{(3) Unguarded barrier jumps:} fixed-margin safe RL/HO-CBF applications \cite{safe_emam_2022,safe_brunke_2022,xiao2022hocbf} leave clearance changes that invalidate barriers at zero motion unresolved.
+
+GLMA couples these restrictions (Figure~\ref{fig:architecture}): contraction bounds feature sensitivity, distance supervision excludes supervised-pair collapse, mature-trunk freezing stabilizes episodic learning, and rank-two projection removes unidentified head directions. A dual-timescale HO-CBF guards semantic-margin jumps while retaining continuous test-time modulation.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{glma_architecture.pdf}
+\caption{GLMA pipeline [C1--C4]: pre-conditioning adapter bound, training-only head projection and guarded switching (Theorems~\ref{thm:two}--\ref{thm:three}).}\label{fig:architecture}
+\end{figure}
+
+Joint endpoints, matched removals, budget variation and stress suites test this coupling \cite{Francis2023Principles}. Our contributions are:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item \textbf{Method.} A weakly-supervised 32-D adapter with 3D-SwarmAttention, decoupled learning, a 99-parameter episodic head with rank-two anchor-span projection, and dual-timescale HO-CBF filtering, without per-timestep imitation.
+\item \textbf{Theory.} Conditional non-collapse/sensitivity (Theorem~\ref{thm:one}), actuator admissibility (Proposition~\ref{prop:envelope}), perturbation-to-barrier jumps (Theorem~\ref{thm:two}), and guarded invariance (Theorem~\ref{thm:three}).
+\item \textbf{Evidence.} In 54 configurations, 5,750 episodes and 50 paired seeds, GLMA-Full attains SR/CR $1.000/0.000$ and AAS $0.234\pm0.047$: $+0.310$ over SFM at tied SR/CR, versus VLM-Social-Nav's $0.660/0.340$ SR/CR and PPO+CBF's zero SR. HCL/HCL+CBF also have zero SR; HCL has CR $1$, and HCL+CBF has 34 QP terminations. AAS gains are $0.484/0.300$ over w/o $\mathcal{L}_{\mathrm{topo}}$/MLP ($p_{\rm adj}\le7.80\times10^{-11}$). Interpolation span is $3.1\times$ wider ($0.2244$ vs.\ $0.0720$\,m/s, $\rho=1.000$); CPU step/QP times are $1.783\pm0.415/0.492\pm0.256$\,ms. Stress suites characterize operating boundaries.
+\end{enumerate}
+
+\section{Related Work}
+\paragraph{Representation geometry.}
+JEPAMatch shapes image representations against collapse, while MODE decomposes offline behaviour modes \cite{aghababaei2026jepamatch,lin2026mode}. GLMA instead preserves frozen-language distances and relates feature sensitivity to barrier changes. MiniLM, wav2vec~2.0 and CLIP supply the frozen multimodal features; RoBERTa supplies an independent evaluation space \cite{wang2020minilm,baevski2020wav2vec,radford2021clip,liu2019roberta}.
+\paragraph{Language and cooperative intent.}
+Language/VLM navigation provides instruction priors \cite{Shah2022LM-Nav:,Song2024VLM-Social-Nav:}; HCL motivates our evaluated local continuous-control adaptation (unshielded and HO-CBF trained), not an official AVC/SMAC reproduction; intent distillation models cooperative intent \cite{chen2026hcl,wang2026intent}. GLMA complements these axes with continuous, distance-supervised semantic control and a training-span restriction, using PPO/MAPPO foundations \cite{schulman2017proximalpolicyoptimizationalgorithms,yu2022surprisingeffectivenessppocooperative}.
+\paragraph{Geometric and safe control.}
+Potential fields, social forces and reciprocal collision avoidance provide geometric navigation \cite{khatib1986realtime,helbing1995social,van_den_berg_2011_orca}; CBF safe learning and high-order barriers constrain execution \cite{safe_emam_2022,safe_brunke_2022,xiao2022hocbf}. JEPAMatch, MODE and intent distillation target semi-supervised vision, offline meta-RL and cooperative behaviour cloning from expert trajectories; Francis et al. provide an evaluation taxonomy \cite{aghababaei2026jepamatch,lin2026mode,wang2026intent,Francis2023Principles}. These 2025/ECML-PKDD-2026 regimes differ from online weakly-supervised continuous language-to-HO-CBF control. The missing intersection targeted here is a bounded interface from sparse cross-modal geometry, through an identifiable semantic head, to guarded changes of the control constraints themselves.
+
+\section{Alignment Model and Modular Guarantees}
+GLMA restricts collapse, anchor-null drift and unguarded barrier jumps. The map $\mathcal F:\mathcal X\to\mathcal Z$ produces $z\in\mathcal Z$ conditioning policy $\pi_\theta$ and safe set $\mathcal C(z)$, retaining continuous 6-DOF swarm modulation (Figure~\ref{fig:architecture}).
+\subsection{Metric-Preserving Cross-Modal Alignment}
+\textbf{Why.} Task reward underconstrains semantic distances: an adapter can map
+``Urgency'' and ``Care'' to indistinguishable codes despite successful navigation.
+\textbf{How.} Inputs are fixed, normalized MiniLM-L6-v2 text, Wav2Vec~2.0
+acoustic, and CLIP-ViT-B/16 visual features \cite{wang2020minilm,baevski2020wav2vec,radford2021clip} concatenated as $s_t$; the output is
+$z_{\aff}=\mathcal F(s_t)\in\mathbb R^{32}$ from a spectrally normalized MLP
+(Assumption~1). Contexts $(s_a,s_b)$ are paired with prompts $(p_a,p_b)$:
+$z_{\aff}^a=\mathcal F(s_a)$, $z_{\aff}^b=\mathcal F(s_b)$, and
+$e_a=E_{\LLM}(p_a)$, $e_b=E_{\LLM}(p_b)$. We minimize
+\begin{equation}
+\mathcal L_{\mathrm{topo}}=\mathbb E_{(s_a,p_a),(s_b,p_b)}
+ \left[\left(\|z_{\aff}^a-z_{\aff}^b\|_2
+       -\beta d_{\cos}(e_a,e_b)\right)^2\right],\quad \beta=1.0.
+\label{eq:ltopo}
+\end{equation}
+The expectation is over training context--prompt pairs, with $d_{\cos}(e_a,e_b)=1-e_a^\top e_b/(\|e_a\|_2\|e_b\|_2)$ for nonzero embeddings.
+\textbf{Evidence.} We test the distance-preservation mechanism with the
+w/o $\mathcal{L}_{\mathrm{topo}}$ and $w/o$ LLM ablations
+(Table~\ref{tab:ablation_study}) and the continuous embedding sweep
+(Figure~\ref{fig:continuous_interp}); Theorem~\ref{thm:one} gives its
+sensitivity and distortion bounds.
+
+\subsection{Assumptions and Non-Collapse Guarantee}\label{sec:assumptions}
+\paragraph{Assumption 1 (Adapter and margin regularity).}
+Each affine layer uses spectral normalization \cite{miyato2018spectral}:
+$\bar W_\ell=c_\ell W_\ell/\max\{\|W_\ell\|_2,\varepsilon_{\rm sn}\}$,
+with layer caps $c_\ell>0$, numerical floor $\varepsilon_{\rm sn}>0$, and 1-Lipschitz activations. Including fusion,
+$L_{\mathcal F}\le\prod_\ell c_\ell<1$ uses certified norm bounds.
+On $\mathcal{Z}$, $\delta$ is $L_\delta$-Lipschitz and
+$0\le\delta(z)\le\delta_{\max}$; $R_{\rm base}\ge0$ is the base clearance (Section~\ref{sec:guard}).
+\paragraph{Assumption 2 (Dynamics).}
+Dynamics (\ref{eq:dynamics}) are locally Lipschitz with bounded actuation
+$\Omega$ and valid relative-degree-two affine input dependence for each
+smooth barrier on the operating domain.
+\paragraph{Assumption 3 (Guarded ZOH).}
+The semantic code is constant within each synchronous interval; updates obey
+Theorem~\ref{thm:three}'s guard. The proof assumes continuous barrier enforcement.
+\paragraph{Assumption 4 (Initial state and feasibility).}
+Initially $x\in\mathcal C_*(z)=\bigcap_k\{h_k\ge0,\psi_{1,k}\ge0\}$, with $h_k,\psi_{1,k}$ defined in Section~\ref{sec:guard}.
+Assume continuing joint-QP feasibility, locally Lipschitz control selection,
+complete trajectories, and nonaccumulating update times. Decentralized QPs
+require compatible reciprocal allocations or bounded neighbor inputs.
+
+\begin{theorem}[Non-collapse separation and metric sensitivity]\label{thm:one}
+Under Assumption~1, $\|s-s'\|_2\le\epsilon$ implies
+$\|\mathcal F(s)-\mathcal F(s')\|_2\le L_{\mathcal F}\epsilon$.
+If $\mathcal L_{\rm topo}\le\epsilon_{\rm topo}$, then, on the same pair distribution,
+\begin{equation}
+\mathbb E\|z_{\aff}^a-z_{\aff}^b\|_2
+\ge\beta\mathbb E d_{\cos}(e_a,e_b)-\sqrt{\epsilon_{\rm topo}}.
+\label{eq:separation}
+\end{equation}
+A positive right-hand side excludes a constant representation almost surely.
+RMS distance distortion is at most $\sqrt{\epsilon_{\rm topo}}$; a downstream parameter map $K$ with Lipschitz constant $L_K$ has drift at most $L_KL_{\mathcal F}\epsilon$.
+\end{theorem}
+\paragraph{Proof sketch.}
+Let $D=\|z_{\aff}^a-z_{\aff}^b\|_2-\beta d_{\cos}(e_a,e_b)$. Compose layerwise norm bounds and apply Cauchy--Schwarz: $|\mathbb ED|\le\sqrt{\mathbb ED^2}$. Detailed proofs are in the supplement.
+
+\subsection{Volumetric Attention and Kinodynamic Envelope}
+\textbf{Why.} Flattening spatial tokens reduces held-out AAS from $+0.234$ to $-0.066$ without hurting default completion (Table~\ref{tab:ablation_study}). Unshielded APF/ORCA always collide in the cluttered lab; APF always collides at the gantry. Figures~\ref{fig:3d_qualitative_comparison},~\ref{fig:3d_volumetric_inference} show fixed-seed illustrative replays.
+\textbf{How.} Inputs are LiDAR rays, proprioception, and $z_{\aff}$; outputs
+are volumetric features and bounded motor references. Ray-casting and spatial
+attention preserve geometric structure before the midpoint map $\mathcal G$ after acceleration filtering.
+
+For agent $i$, position $p_i$, attitude $R_i\in SO(3)$, angular velocity
+$\omega_i$, collective thrust $f_i$, torque $\tau_i$, and inertia $J_i$ obey
+\begin{equation}
+\begin{cases}
+m_i\ddot{p}_i=m_i g e_3-f_iR_i e_3+f_{\mathrm{ext},i},\\
+\dot{R}_i=R_i[\omega_i]_\times,\\
+J_i\dot{\omega}_i=\tau_i-\omega_i\times(J_i\omega_i).
+\end{cases}\label{eq:dynamics}
+\end{equation}
+Here $m_i$ is mass, $g$ gravity, $e_3=[0,0,1]^\top$ the NED vertical unit vector, $f_{\mathrm{ext},i}$ external force, and $[\omega_i]_\times$ the cross-product matrix. Ray indices $(j,k)$ specify azimuth/elevation; $r\ge0$ is distance and $\mathcal X_{\rm obs}$ the obstacle set. For a ray direction $\hat d_{j,k}$, let $d_{j,k}=r\hat d_{j,k}$ and define normalized range
+\begin{equation}
+l_{j,k}^{i}=\min\left\{1.0,\frac{1}{d_{\max}}
+ \inf_{r\ge0}\{\|d_{j,k}\|:p_i+R_i d_{j,k}\in\mathcal X_{\rm obs}\}\right\},
+\quad d_{\max}=10.0\,\mathrm m.
+\label{eq:lidar}
+\end{equation}
+An empty intersection gives unit range. Voxelized LiDAR features provide
+queries, keys, and values for spatial multi-head self-attention:
+\begin{equation}
+\operatorname{Atten}(Q,K,V)=\operatorname{softmax}
+ \left(QK^T/\sqrt{d_k}\right)V.
+\label{eq:attention}
+\end{equation}
+$Q,K,V$ are attention queries, keys and values, with key dimension $d_k$. The spatial branch produces voxel features $h_{\rm vox}$ alongside proprioceptive features $h_{\rm phys}$. Let $\tilde{z}$ be the training-anchor-centred, LayerNorm-conditioned code. Semantic weights and policy features are
+\begin{equation}
+\omega(\tilde{z})=\sigma(W_{\aff}\tilde{z}+b_{\aff}),\label{eq:omega}
+\end{equation}
+\begin{equation}
+z_t=\tanh(W_f[h_{\rm phys};h_{\rm vox};\tilde{z}]+b_f),
+\qquad a_t\sim\pi_\theta(\cdot\mid z_t).\label{eq:fusion}
+\end{equation}
+Here $\sigma$ is the elementwise logistic sigmoid, $(W_{\aff},b_{\aff})$ the semantic head, $(W_f,b_f)$ fusion weights/bias, $[\cdot;\cdot]$ concatenation, $z_t$ fused policy features, and $a_t$ the policy action. The vector $\omega(\tilde{z})$ denotes reward/actuation weights and is distinct from body
+angular velocity $\omega_i$. For rotor channel $r\in\{1,\ldots,4\}$, the separate four-channel rotor gate is $\gamma(z)\in(0,1)^4$. Let
+$\Omega=[u_{\min},u_{\max}]^4$, $u_{0,r}=(u_{\max}+u_{\min})/2$, and
+$a_r=(u_{\max}-u_{\min})/2>0$. After the mixer, use
+$u_r=u_{0,r}+a_r\gamma_r(z)\tanh(u_{{\rm raw},r}/a_r)$.
+
+\begin{proposition}[Actuator envelope admissibility]\label{prop:envelope}
+For finite raw commands and the above midpoint-centered map $\mathcal G$,
+$\mathcal G(z,u_{\rm raw})\in\Omega$ for every latent code. The outer safety QP constrains acceleration; this map separately bounds the resulting rotor commands.
+\end{proposition}
+\paragraph{Proof.}
+$0<\gamma_r<1$ and $|\tanh|<1$ imply $|u_r-u_{0,r}|<a_r$.
+Hence the rotor commands lie in the motor envelope.
+\textbf{Evidence.} The $w/o$ 3D-SwarmAttention ablation
+(Table~\ref{tab:ablation_study}) isolates the spatial encoder; the 3D comparison
+and gantry cases (Figures~\ref{fig:3d_qualitative_comparison}
+and~\ref{fig:3d_volumetric_inference}) test its geometric role.
+
+\subsection{Dual-Timescale ZOH and Second-Order HO-CBF}\label{sec:guard}
+\textbf{Why.} A margin update can invalidate safety without motion.
+Illustratively, a state at $0.5$\,m that is safe under ``Urgency''
+($\delta=0.1$\,m) becomes unsafe under ``Safety'' ($\delta=0.8$\,m), since
+$0.5^2-(R_{\rm base}+0.8)^2<0$. These are illustrative values, not test settings.
+\textbf{How.} Inputs are the physical state, nominal command, and proposed
+semantic code $z^+$; the output is a constrained virtual acceleration. We bound the
+update-induced barrier jump, guard the update, and hold the accepted code fixed
+while applying the second-order QP (Algorithm~\ref{alg:glma_loop}).
+For obstacle centers $p_{\rm obs}$ and base clearance $R_{\rm base}$, set
+\begin{equation}
+h_{\rm obs}^i(x,z)=\|p_i-p_{\rm obs}\|^2
+ -(R_{\rm base}+\delta(z))^2,\label{eq:hobs}
+\end{equation}
+\begin{equation}
+h_{\rm swarm}^{ij}(x)=\|p_i-p_j\|^2-(2R_{\rm base})^2,\quad i\ne j.
+\label{eq:hswarm}
+\end{equation}
+Obstacle extents are absorbed into clearance. These spherical barriers enforce
+geometric separation; the social ellipsoid remains a comfort objective.
+\begin{theorem}[Cross-modal perturbation-to-barrier coupling]\label{thm:two}
+Under Assumption~1, let $z=\mathcal F(s)$, $z^+=\mathcal F(s^+)$ and
+$\|s^+-s\|_2\le\epsilon$. At any fixed physical state,
+\begin{equation}
+\begin{aligned}
+h_{\rm obs}^i(x,z^+)&\ge h_{\rm obs}^i(x,z)-\Delta_{\rm jump}(\epsilon),\\
+\Delta_{\rm jump}(\epsilon)&=2(R_{\rm base}+\delta_{\max})\eta_\delta+\eta_\delta^2,
+\quad \eta_\delta=L_\delta L_{\mathcal F}\epsilon.
+\end{aligned}\label{eq:jump}
+\end{equation}
+\end{theorem}
+\paragraph{Proof sketch.}
+Theorem~\ref{thm:one} gives $|\delta(z^+)-\delta(z)|\le\eta_\delta$.
+Expand the difference of squared radii and use
+$R_{\rm base}+\delta(z)\le R_{\rm base}+\delta_{\max}$.
+Thus contraction shrinks the jump bound and supplies analytical update slack.
+
+
+Define
+$\psi_{0,k}=h_k$ and $\psi_{1,k}=\dot{h}_k+\alpha_1(h_k)$, with suitable smooth
+extended class-$\mathcal K$ functions $\alpha_1,\alpha_2$; $k$ indexes enforced constraints. For $N$ agents and stacked virtual accelerations $a$, the consistent
+second-order QP is
+\begin{equation}
+\begin{aligned}
+a_{\rm safe}&=\arg\min_{a\in\mathcal A^N}\tfrac12\|a-a_{\rm ref}\|_2^2+\tfrac{w_s}{2}\|a-a_{\rm prev}\|_2^2,\\
+\text{subject to }\quad
+&\dot{\psi}_{1,k}(x,a,z)+\alpha_2(\psi_{1,k}(x,z))\ge0,
+\quad\text{for every }k.
+\end{aligned}\label{eq:qp}
+\end{equation}
+Here $a_{\rm ref},a_{\rm prev}$ are nominal and previous accelerations, $\mathcal A=[-1.2,1.2]^3$ in the default operating condition and $w_s=2$. The implemented constraint includes a robust tracking allowance; the outer input is virtual acceleration, then the inner loop and bounded rotor map realize it. The derivative includes both agents for a swarm barrier. A first-order
+$\dot{h}+\alpha(h)$ filter would omit the relevant input dependence.
+
+\begin{theorem}[Guarded dual-timescale HO-CBF invariance]\label{thm:three}
+Under Assumptions~1--4, feasible continuous enforcement of (\ref{eq:qp})
+preserves $\mathcal C_*(z)$ between updates. For an update with
+$\|s^+-s\|_2\le\epsilon$, require $h_k(x,z)\ge\Delta_k(\epsilon)$, where
+$\Delta_k=\Delta_{\rm jump}$ for obstacle barriers and $\Delta_k=0$ for the
+$z$-independent swarm barriers. Also require $\psi_{1,k}(x,z^+)\ge0$ and
+continuing QP feasibility. Then guarded updates preserve every enforced $h_k\ge0$.
+\end{theorem}
+\paragraph{Proof sketch.}
+Comparison preserves $\psi_{1,k}\ge0$, then $h_k\ge0$; Theorem~\ref{thm:two} and the remaining guard transfer membership at updates. Strict convexity gives a unique minimizer whenever feasible; see the supplement.
+\textbf{Evidence.} We isolate constraint enforcement through $w/o$ CBF Shielding
+(Table~\ref{tab:ablation_study}) and report observed CPU computation
+(Table~\ref{tab:robust_efficiency}, efficiency block).
+
+
+\section{Weakly-Supervised Optimization and Execution}
+\paragraph{Representation and Coupled Execution.}
+MiniLM-L6-v2, Wav2Vec2-base-960h and CLIP-ViT-B/16 features are cached and concatenated; RoBERTa-base defines the independent evaluation space \cite{wang2020minilm,baevski2020wav2vec,radford2021clip,liu2019roberta}. Checkpoint identifiers are in the supplement. The spectrally normalized adapter outputs a 32-dimensional code. Anchor centering/LayerNorm condition actor and head with $\tilde{z}$; Theorem~\ref{thm:one} certifies $\mathcal F$ before normalization.
+3D-SwarmAttention operates on 48 spherical rays and neighbor geometry, alongside goal-relative proprioception. Parameter-shared actors produce three-dimensional velocity commands. A nominal velocity/slew governor, an acceleration-space HO-CBF QP, an SE(3) inner loop, a rotor mixer and the bounded motor map feed native 6-DOF RK4 integration. Physics/shielding run at 50\,Hz, policy at 12.5\,Hz (four-step repeats), with $\pm10\%$ parameter randomization; execution uses procedural RK4 simulation.
+
+\paragraph{Two-Stage Decoupled Learning and Subspace Restriction.}
+Navigation and style optimization have different credit horizons: penalizing fast motion before arrivals are reliable can suppress velocity authority. Training until competence and deterministic authority mature, then freezing the trunk, makes episodic semantic comparisons refer to a stationary navigation system. The projection $W_{\aff}\leftarrow W_{\aff}P_{\rm train}$ removes unidentifiable directions outside the rank-two span of the three centred training anchors in 32 dimensions. This constrains optimizer drift in anchor-null directions using training prompts alone. Full-budget runs use seed 7 and at most 320 episodes of 1,400 physics steps. Stage~1 trains navigation and the enabled topology loss with neutral head $W_{\aff}=0,b_{\aff}=-1$. After episode 75, readiness requires ten-episode rolling SR $\ge0.90$, pre-noise actor authority $\ge0.88$ and speed $\ge0.52$\,m/s. The authority is the mean norm of the raw $\tanh$ actor output. The episode-130 fallback requires rolling SR $\ge0.80$ and may restore a strictly better successful training snapshot. Snapshot ranking uses success and deterministic authority; rollback clears the window. Navigation/feature LR halves after episode 50 when rolling SR $\ge0.90$. Selection uses training rollout metrics alone. Stage~2 freezes navigation, value, adapter and normalization parameters and buffers. Only the affine semantic head is optimized by on-policy episodic PPO, using 12 episodes (six orthogonal Gaussian-marginal antithetic pairs) per update. Paired trials share context, geometry, seed and action-noise stream. Logits are sampled once per episode; inference uses their deterministic mean. Head gradients are detached from step-level navigation PPO. The return is arrival- and collision-gated physical style credit, without AAS or prompt identifiers in the policy update. 
+
+\paragraph{Optimization and Fixed Evaluation Calibration.}
+Adam uses base/goal/value LR $3\times10^{-4}/9\times10^{-4}/9\times10^{-4}$, $\gamma=0.999$, GAE $\lambda=1$, clip $0.2$, four epochs and minibatches of 256; failed finite-horizon timeouts do not bootstrap. Head LR/KL is $0.018/0.20$ through active age 72, decaying to $0.00009/0.01$ at 120; logit noise decreases $0.90\to0.30$, with a soft $\pm2.4$ outer penalty. Semantic strength/action gain are 16/1.1. Nominal slew/QP weight/tracking allowance are $0.8$\,m/s$^3$/2/$0.50$\,m/s$^2$. Complete settings are in the supplement; the same schedule applies to all three GLMA variants. For episode descriptor mean $\bar B$, the four entries are mean speed, ground height divided by 3, nonnegative shape clearance divided by 5, and instantaneous jerk magnitude divided by 10, averaged across agents and time. Training-only calibration fixes descriptor mean $\mu_B$, scale $s_B$, reference mean $\mu_R$, and $\mathcal W_{\rm eval}$. The same saved M36 map is used for every configuration, without refitting on evaluation data. The social-comfort motion proxy is:
+\begin{equation}
+\begin{aligned}\mathrm{SCS}={}&0.4(1-J_{\rm norm})
+&+0.6\left(1-\exp[-\tfrac12(p-p_h)^T\Sigma^{-1}(p-p_h)]\right),\\
+\Sigma={}&\operatorname{diag}(1,0.5,0.4)^2.\end{aligned}
+\label{eq:scs}
+\end{equation}
+Here $p$ and $p_h$ denote agent and human positions, $\Sigma$ the social ellipsoid covariance, and $J_{\rm norm}$ normalized instantaneous jerk. No-human episodes use the maximum spatial contribution. For alignment, aggregation precedes the cosine; a zero-vector cosine contributes zero. Reported normalized jerk is the per-agent RMS third position difference divided by reference scale 10. Here $\odot$ denotes elementwise multiplication, $s_B^{-1}$ entrywise reciprocal scales, and $\mathcal T$ the instruction prompt. Episode AAS is
+\begin{equation}
+\mathrm{AAS}=\cos\!\left(\mathcal W_{\rm eval}[(\bar B-\mu_B)\odot s_B^{-1}],\ R_{\aff}-\mu_R\right),
+\quad R_{\aff}=E_{\rm RoBERTa}(\mathcal T).
+\label{eq:aas}
+\end{equation}
+\begin{algorithm}[!htbp]
+\caption{Executed hierarchical semantic control}\label{alg:glma_loop}
+\begin{algorithmic}[1]
+\State Load frozen embeddings and the training-only evaluation calibration
+\State Mature navigation using training success, speed and actor authority
+\State Freeze the navigation trunk and adapter; optimize paired episodic head PPO
+\State Project head weights onto the training-anchor span
+\For{each evaluation episode}
+\State Infer semantic weights and goal-conditioned velocity
+\State Govern nominal slew; solve the acceleration HO-CBF QP
+\State Track with SE(3); map rotors; integrate RK4
+\State Record collisions, QP failures and tracking violations
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experiments}\label{sec:experiments}
+
+\noindent\textbf{Claims and evidence.}
+\begin{description}\setlength{\itemsep}{0pt}
+\item[C1: Joint performance.] Completion, collision and held-out alignment (Table~\ref{tab:quantitative_benchmark}).
+\item[C2: Module contribution.] Alignment/safety under module and modality removals (Table~\ref{tab:ablation_study}; Figures~\ref{fig:3d_visualization},~\ref{fig:continuous_interp}).
+\item[C3: Operating boundaries.] Stress-tested feasibility and alignment (Table~\ref{tab:robust_efficiency}; Figures~\ref{fig:3d_qualitative_comparison}--\ref{fig:3d_sensitivity_analysis}).
+\item[C4: Measured efficiency.] CPU step/QP time, active parameters, training cost and budget trade-offs (Tables~\ref{tab:quantitative_benchmark}--\ref{tab:robust_efficiency}).
+\end{description}
+\subsection{Protocol and paired inference}\label{sec:cross-modal}
+The complete benchmark has 54 configurations, 21 training jobs, nine method families and 5,750 episodes: five agents, twelve procedural layouts in three domains, and fifty paired seeds (42000--42049, domain counts 17/17/16). Separate lab/gantry cases probe geometry. Main-table prompts 12--14 are held-out hybrids, not anchors 0--2; the twelve-hybrid suite has 600 episodes. Saved runs record macOS 26.5.1 on Apple Silicon (arm64) CPU, PyTorch 2.5.1 and one BLAS/OMP/Torch thread per worker; the supplied interpreter is Python 3.12.16. Training seed is 7.
+
+Local baselines comprise SFM/ORCA/APF \cite{helbing1995social,van_den_berg_2011_orca,khatib1986realtime}, MAPPO, PPO+CBF, VLM-Social-Nav, HEIGHT (interaction-attention MARL) and HCL \cite{chen2026hcl}. HCL's 164,522 trainable parameters implement recurrent intent, generated output weights and CTDE PPO, adapted to unshielded/shielded continuous control rather than official AVC/SMAC reproduction. Observations, RK4, $0.35$\,m goals and action/shield interfaces are shared; classical methods use SE(3) tracking. Learned baselines share the 320-episode task-reward budget and seed 7. Distinct vision/offline regimes motivate this shared-interface comparison; the supplement details adaptations (Section~\ref{sec:boundaries}).
+
+Fifty-seed means/sample SDs accompany two-sided Wilcoxon tests paired by seed/prompt/scene; Holm correction spans 279 available comparison--metric tests. In tables, $\dagger$ marks a significant advantage for GLMA-Full over that row, and $\ddagger$ an advantage for the row over GLMA-Full ($p_{\rm adj}<0.05$). Zero differences use $p=1$; bootstrap intervals use 2,000 seed resamples. Repeated prompts are averaged within seed; interpolation and topology use their recorded single-sequence/run units.
+
+\subsection{Joint performance and cost [C1, C4]}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.95\textwidth]{glma_repro/results/m3_full/figures_final/Generated_image-3.pdf}
+\caption{Real 32-D adapter PCA [C2], annotated with saved topology loss and held-out AAS. Each panel fits its three training anchors; grey points are other cached prompts. Separate axes do not share an embedding scale.}
+\label{fig:3d_visualization}
+\end{figure}
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Complete systems: 50 paired seeds, held-out prompts 12--14, mean $\pm$ SD and global Holm markers. Only GLMA-Full/PPO+CBF/HCL+CBF are shielded; seven rows are unshielded. Years: local bibliography, except HCL's 2026 conference (2027 proceedings). Latency SDs: supplement.}\label{tab:quantitative_benchmark}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrr@{}}\toprule
+Method / condition & SR & CR & AAS & SCS & Step/QP (ms)\\\midrule
+GLMA-Full & $1.000\pm0.000$ & $0.000\pm0.000$ & $0.234\pm0.047$ & $0.970\pm0.012$ & 1.783/0.492 \\
+MAPPO~\cite{yu2022surprisingeffectivenessppocooperative} ('22) & $0.000\pm0.000^{\dagger}$ & $1.000\pm0.000^{\dagger}$ & $0.099\pm0.117^{\dagger}$ & $0.971\pm0.000$ & 1.228/-- \\
+\mbox{PPO+CBF~\cite{safe_emam_2022,xiao2022hocbf} ('22)} & $0.000\pm0.000^{\dagger}$ & $0.000\pm0.000$ & $-0.073\pm0.081^{\dagger}$ & $0.984\pm0.004^{\ddagger}$ & 2.168/0.921 \\
+\mbox{VLM-Social-Nav~\cite{Song2024VLM-Social-Nav:} ('24)} & $0.660\pm0.479^{\dagger}$ & $0.340\pm0.479^{\dagger}$ & $0.206\pm0.057$ & $0.959\pm0.020^{\dagger}$ & 1.228/-- \\
+HCL~\cite{chen2026hcl} ('26) & $0.000\pm0.000^{\dagger}$ & $1.000\pm0.000^{\dagger}$ & $-0.233\pm0.045^{\dagger}$ & $0.981\pm0.001^{\ddagger}$ & 1.229/-- \\
+\mbox{HCL+CBF~\cite{chen2026hcl,xiao2022hocbf} ('26)} & $0.000\pm0.000^{\dagger}$ & $0.000\pm0.000$ & $-0.008\pm0.097^{\dagger}$ & $0.977\pm0.003$ & 2.103/0.882 \\
+HEIGHT (local) & $0.000\pm0.000^{\dagger}$ & $1.000\pm0.000^{\dagger}$ & $0.169\pm0.066^{\dagger}$ & $0.984\pm0.000^{\ddagger}$ & 1.267/-- \\
+ORCA~\cite{van_den_berg_2011_orca} ('11) & $0.840\pm0.370$ & $0.000\pm0.000$ & $-0.140\pm0.087^{\dagger}$ & $0.961\pm0.023^{\dagger}$ & 1.277/-- \\
+SFM~\cite{helbing1995social} ('95) & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.076\pm0.124^{\dagger}$ & $0.969\pm0.014$ & 1.257/-- \\
+APF~\cite{khatib1986realtime} ('86) & $0.280\pm0.454^{\dagger}$ & $0.620\pm0.490^{\dagger}$ & $0.099\pm0.164^{\dagger}$ & $0.965\pm0.016^{\dagger}$ & 1.242/-- \\
+\bottomrule\end{tabular}}
+\end{table}
+
+Table~\ref{tab:quantitative_benchmark} shows positive held-out alignment with full completion and no collisions; SFM ties SR/CR. The AAS difference from unshielded VLM-Social-Nav is not significant after Holm correction ($p_{\rm adj}=1.0$), despite collision rates of $0$ versus $0.34$. The SR difference from ORCA is likewise nonsignificant ($p_{\rm adj}=0.5473$). HCL has SR $0$, CR $1$, AAS $-0.233\pm0.045$; HCL+CBF has SR/CR $0/0$, AAS $-0.008\pm0.097$, 34/50 QP terminations and 458 tracking violations. The other 16 episodes time out. HCL's higher SCS is significant; HCL+CBF's higher mean SCS is not ($p_{\rm adj}=0.422$). GLMA-Full's observed CPU step latency is $1.783\pm0.415$\,ms, including a QP component $0.492\pm0.256$\,ms. 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.95\textwidth]{glma_repro/results/m3_full/figures_final/fig2_3d_comparison.pdf}
+\caption{Fixed-seed (42000) illustrative cluttered-lab trajectory replays [C3]: (a) unshielded APF, (b) shielded MLP, (c) shielded GLMA-Full. Colours identify agents; grey denotes geometry. }
+\label{fig:3d_qualitative_comparison}
+\end{figure}
+
+\subsection{Modules and training budget [C2, C4]}
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Component, modality and training-budget ablations. All values use the same 50 held-out paired seeds and calibration. GLMA-Full reference is Table~\ref{tab:quantitative_benchmark}; 100\% is the full 320-episode budget.}
+\label{tab:ablation_study}\label{tab:modality_ablation}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrr@{\hspace{2pt}}}
+\toprule
+Method / condition & SR & CR & AAS & SCS \\
+\midrule
+Without text & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.240\pm0.040^{\dagger}$ & $0.972\pm0.017$ \\
+w/o $\mathcal{L}_{\mathrm{topo}}$ & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.250\pm0.033^{\dagger}$ & $0.973\pm0.016^{\ddagger}$ \\
+MLP & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.066\pm0.225^{\dagger}$ & $0.971\pm0.012^{\ddagger}$ \\
+Without shield & $0.000\pm0.000^{\dagger}$ & $1.000\pm0.000^{\dagger}$ & $-0.050\pm0.168^{\dagger}$ & $0.982\pm0.004^{\ddagger}$ \\
+Text & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.251\pm0.026^{\dagger}$ & $0.976\pm0.014^{\ddagger}$ \\
+Text + visual & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.255\pm0.027^{\dagger}$ & $0.974\pm0.015^{\ddagger}$ \\
+Text + acoustic & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.047\pm0.229^{\dagger}$ & $0.969\pm0.014$ \\
+5\% episodes & $0.560\pm0.501^{\dagger}$ & $0.000\pm0.000$ & $-0.259\pm0.026^{\dagger}$ & $0.977\pm0.017^{\ddagger}$ \\
+20\% episodes & $0.340\pm0.479^{\dagger}$ & $0.000\pm0.000$ & $-0.256\pm0.028^{\dagger}$ & $0.972\pm0.022$ \\
+50\% episodes & $1.000\pm0.000$ & $0.000\pm0.000$ & $-0.256\pm0.028^{\dagger}$ & $0.973\pm0.019$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The w/o $\mathcal{L}_{\mathrm{topo}}$ ablation yields held-out AAS $-0.250\pm0.033$ ($p_{\mathrm{adj}}=4.96\times10^{-13}$ vs.\ GLMA-Full); the MLP reaches $-0.066\pm0.225$ ($p_{\rm adj}=7.80\times10^{-11}$). Both retain SR $1.000$, separating alignment changes from completion. Removing shielding yields SR $0$, CR $1.000$. All modality-drop, reduced-budget and tested off-default hyperparameter configurations have negative mean held-out AAS. At 5\%/20\%/50\% budgets, SR is $0.56/0.34/1.00$. Small episode budgets end before or shorten semantic optimization; changing distance scale or latent dimension changes geometry relative to the fixed head schedule. Section~\ref{sec:boundaries} discusses identification under the shared schedule.
+
+\subsection{Robustness and operating boundaries [C3]}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.68\textwidth]{glma_repro/results/m3_full/figures_final/robustness_heatmap_clean.pdf}
+\caption{Observed 50-seed density/speed SR: $0.90/0.68/0.36$ at densities $0.1/0.3/0.5$ across speed columns. All nine cells have zero CR, with 2--6 QP terminations per cell.}
+\label{fig:robustness_3d}
+\end{figure}
+
+Table~\ref{tab:robust_efficiency} and Figure~\ref{fig:robustness_3d} show declining completion with density despite zero collisions. QP terminations are 2/2/2, 3/4/4 and 6/6/6 across the three speed multipliers by density. Lab/gantry replays illustrate distinct geometry: APF/ORCA collide in all fifty lab episodes, while ORCA also completes the gantry.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.855\textwidth]{glma_repro/results/m3_full/figures_final/5.6-6.pdf}
+\caption{Fixed-seed (42000) illustrative gantry trajectory replays [C3]: unshielded SFM (left), shielded GLMA-Full (right).}
+\label{fig:3d_volumetric_inference}
+\end{figure}
+Lag preserves completion but reduces alignment (Figure~\ref{fig:temporal_stability_3d}; Table~\ref{tab:robust_efficiency}). Acoustic noise is applied to 16\,kHz waveforms before frozen Wav2Vec encoding. Hybrid and contradictory-prompt results use fifty seed means. All fifty semantic-switch episodes end before the scheduled proposal, leaving trigger acceptance untested.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.855\textwidth]{glma_repro/results/m3_full/figures_final/5.6-5.pdf}
+\caption{Hospital replay with 0.5\,s perception lag [C3]: speed, jerk and minimum barrier $h$. Termination times differ; shielding feedback remains current.}
+\label{fig:temporal_stability_3d}
+\end{figure}
+
+\begin{samepage}
+Figures~\ref{fig:3d_sensitivity_analysis}--\ref{fig:continuous_interp} show the continuous--numeral dichotomy (Section~\ref{sec:insights}): 50 literal levels give nonmonotonic response ($\rho=-0.2478$, span $0.00505$\,m/s); interpolated embeddings probe continuous physical control. Separately, development training-anchor AAS reaches $0.9703$ (last-three range approximately $0.0024$). The supplement contains its convergence curve and full sensitivity/common-shield results.
+\end{samepage}
+
+\begin{figure}[tb]
+\centering\setlength{\abovecaptionskip}{4pt}
+\includegraphics[width=.80\textwidth]{glma_repro/results/m3_full/figures_final/5.6-9_clean.pdf}
+\caption{Numeral response and contradictory weights (uncertainty/SD) [C3].}
+\label{fig:3d_sensitivity_analysis}
+\end{figure}
+\begin{figure}[!htbp]
+\centering\setlength{\abovecaptionskip}{4pt}
+\includegraphics[width=.60\textwidth]{glma_repro/results/m3_full/figures_final/continuous_interpolation.pdf}
+\caption{400-step Care--Urgency interpolation [C2], fixed non-text context: GLMA-Full $\rho=1.000$, span $0.2244$\,m/s; MLP/w/o $\mathcal{L}_{\mathrm{topo}}$: $0.1829/0.0720$\,m/s. Zero QP/tracking violations throughout.}
+\label{fig:continuous_interp}
+\end{figure}
+
+\begingroup\setlength{\intextsep}{5pt}
+\begin{table}[!htbp]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\setlength{\belowcaptionskip}{4pt}
+\caption{Sensitivity, robustness and efficiency [C3, C4]: mean $\pm$ SD; $\dagger$ uses global Holm tests. Default: $\beta=1,d=32$. Interpolation: one sequence; density: speed 1 (all nine cells in supplement). Times: recorded 320-episode budgets.}\label{tab:robust_efficiency}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Sensitivity & SR & Held-out AAS & Interp. $\rho$/span (m/s)\\\midrule
+$\beta=0.5$ & $1.000\pm0.000$ & $-0.169\pm0.168^{\dagger}$ & $1.000/0.2585$ \\
+$\beta=2.0$ & $1.000\pm0.000$ & $-0.011\pm0.191^{\dagger}$ & $1.000/0.2234$ \\
+$d=8$ & $1.000\pm0.000$ & $-0.245\pm0.037^{\dagger}$ & $0.900/0.0605$ \\
+$d=16$ & $1.000\pm0.000$ & $-0.255\pm0.032^{\dagger}$ & $1.000/0.1806$ \\
+$d=64$ & $1.000\pm0.000$ & $-0.176\pm0.171^{\dagger}$ & $1.000/0.1609$ \\
+\bottomrule\end{tabular*}
+\par\vspace{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Stress/generalization & SR & CR & AAS & Boundary\\\midrule
+Density 0.1 & $0.900\pm0.303$ & 0 & $0.012\pm0.235$ & 2 QP stops \\
+Density 0.3 & $0.680\pm0.471$ & 0 & $-0.158\pm0.148$ & 3 QP stops \\
+Density 0.5 & $0.360\pm0.485$ & 0 & $-0.200\pm0.114$ & 6 QP stops \\
+Cluttered lab & $1.000\pm0.000$ & 0 & $-0.231\pm0.050$ & APF/ORCA CR=1 \\
+Gantry & $1.000\pm0.000$ & 0 & $0.266\pm0.023$ & ORCA also SR=1 \\
+Acoustic $-10$\,dB & $1.000\pm0.000$ & 0 & $0.192\pm0.112$ & Waveform noise \\
+Perception lag 0.5\,s & $1.000\pm0.000$ & 0 & $-0.054\pm0.236$ & Alignment drop \\
+Twelve hybrids & $1.000\pm0.000$ & 0 & $0.070\pm0.027$ & Fifty seed means \\
+Contradictory prompts & $1.000\pm0.000$ & 0 & $0.078\pm0.023$ & Prompts 15--16 \\
+\bottomrule\end{tabular*}
+\par\vspace{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrr@{}}\toprule
+Configuration & Active params (S1/S2) & Train (s) & Step/QP (ms)\\\midrule
+GLMA-Full & 82,186/99 & 598.628 & 1.783/0.492 \\
+MLP & 89,130/99 & 598.847 & 1.738/0.472 \\
+w/o $\mathcal{L}_{\mathrm{topo}}$ & 82,186/99 & 746.688 & 1.741/0.473 \\
+\bottomrule\end{tabular*}
+\end{table}
+\endgroup
+
+
+\noindent\begin{minipage}{\linewidth}
+\section{Discussion and Boundaries}\label{sec:limitations}
+\subsection{Mechanisms and Transferable Insights}\label{sec:insights}
+Selective restriction separates three mechanisms: contraction bounds barrier jumps, distance supervision retains distinctions, and projection removes unidentified head directions; the guard checks switching feasibility. Module removals associate topology with stronger held-out alignment and interpolation span, attention with alignment at matched default completion, and shielding with collision avoidance (Tables~\ref{tab:quantitative_benchmark}--\ref{tab:robust_efficiency}). This couples sparse geometry to conditional control. GLMA-Full stores 82,450 policy parameters, including 54,336 adapter parameters; 82,186/99 are eligible in Stage~1/2.
+\end{minipage}\par
+
+\textbf{Two diagnostic findings beyond SOTA.} The \emph{continuous--numeral dichotomy} contrasts smooth embedding interpolation ($\rho=1.000$, span $0.2244$\,m/s) with nonmonotonic numeral response ($\rho=-0.2478$, span $0.00505$\,m/s), consistent with inherited frozen-encoder numeral compression. The \emph{deadlock/crash comfort-proxy illusion} is equally informative: PPO+CBF and HEIGHT reach SCS $0.984$ despite zero success; HEIGHT has unit collision rate (Table~\ref{tab:quantitative_benchmark}). HCL/HCL+CBF likewise have SCS $0.981/0.977$ despite zero completion; HCL+CBF has 34 QP terminations and 458 tracking violations. Comfort proxies need joint completion, collision and feasibility endpoints.
+
+\subsection{Operating Boundaries and Limitations}\label{sec:boundaries}
+\textbf{Statistical and experimental scope.} C1 includes SFM ties on SR/CR and nonsignificant VLM/ORCA contrasts. All learned baselines share the 320-episode single-seed budget. C2 uses one shared schedule; neither two-stage scheduling nor projection was independently ablated. Lower budgets shorten Stage~2, while $\beta,d$ changes shift geometry relative to that schedule; neither mechanism was isolated. Projection removes anchor-null drift algebraically but does not guarantee unseen commands. Separate PCA axes have distinct scales; topology/interpolation probes are single runs/sequences, not fifty replicates. Nonmonotonic budget SR and unequal work from early termination preclude sample-complexity inference. All fifty switch-suite episodes ended before the proposal; one qualitative replay shows rejection, leaving acceptance statistics open. SCS is an unvalidated motion proxy for comfort; failure truncation can affect style/latency means.
+
+\textbf{Physical safety and deployment boundaries.} Highest-density SR is 36\% with zero collisions and six QP terminations per cell; lag/lab AAS is $-0.054/-0.231$. Across 54 configurations, 25 have safety events: 448 collision episodes, 180 QP-failure episodes and 2,038 tracking violations. Theorems~\ref{thm:two}--\ref{thm:three} require continuing feasibility, valid relative degree and continuous enforcement, not certifying sampled tracking, delay or disturbances. Acoustic jump bounds condition on realized feature perturbations, not SNR alone. Cached encoders and procedural RK4 leave online encoder parameters/cost, hardware flight and commercial-simulator transfer unmeasured. Step timings are shared-machine environment/filter averages, not isolated policy latency or worst-case deadlines; incremental HCL timings come from a separate run.
+
+\section{Conclusion}\label{sec:conclusion}
+Contraction-to-barrier coupling bounds switching sensitivity; distance supervision preserves distinctions. Training-anchor projection removes unidentifiable head directions, while ablations associate topology and attention with held-out alignment. Smooth interpolation, weak numeral response and inflated comfort scores on failures motivate multi-endpoint safe-RL evaluation. GLMA connects sparse semantic supervision to constrained execution, with clear next tests in multi-seed training, realized semantic switching and online deployment.
+
+\paragraph{Reproducibility and Artifact Availability.}
+\begingroup\footnotesize
+The anonymous supplementary archive provides code/configs/caches, locked calibration and paired-seed audits:
+\par
+\noindent\texttt{python -u bench/run\_m3.py {-}{-}preset full {-}{-}workers 4 {-}{-}resume}\par
+\noindent\texttt{python -u bench/run\_m12\_hcl2026.py {-}{-}workers 2 {-}{-}resume}\par
+\noindent\texttt{python -u bench/merge\_m12\_stats.py}\par
+\noindent README: setup and encoder IDs (weights excluded; paths redacted). Base-grid estimate: 2--3\,h/four CPU workers; parallel efficiency is unmeasured.\par
+\endgroup
+
+\section*{Use of Generative AI}
+ChatGPT/Codex assisted code, analysis and manuscript preparation. The authors retain responsibility for validating all results, derivations and text.
+\section*{Disclosure of Interests}
+The authors have no competing interests to declare that are relevant to the content of this article.
+% Compact DOI presentation preserves the identifier and hyperlink.
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\bibliographystyle{splncs04}
+\bibliography{GLMA_ECML_PKDD_2027}
+\end{document}

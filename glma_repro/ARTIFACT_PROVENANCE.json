@@ -1,0 +1,120 @@
+{
+  "scope": "Anonymized source and authentic final-results release; no experiments were generated during packaging.",
+  "protected_hashes": {
+    "train/train_ppo.py": "21610a8317122df8acb1c3f6601d23fa07e46e2578c9328155691fdb7b39eb1f",
+    "models/glma_policy.py": "a900b69da25d31e266af382a6a4bffe9189f8e3296bc3e5b08df47dded620ad5",
+    "env/swarm_env.py": "64904b9929288f568ea6cead3dabc07ea25a091e019eed32b7e6c73bf23230cf",
+    "bench/run_m39_pilot.py": "a95cff3e100f7e78863894048a468d5a60a040baee3600ddf8c3f5c8ffaf4cf1",
+    "bench/run_m3.py": "2339dd70370d6273443da23e702db6652bf0ae049724b0f3bce497c0570be8e2",
+    "core/dynamics.py": "630a73b8c09551615c4f3ea67fff6fd2834d47865d700d4b714de0a87a3f1c17",
+    "core/hocbf_qp.py": "e16fe1ce77a730d539695289e8f32b6fcdb27cdc3e988f9bb39ddb19f0de8a25",
+    "results/m36/calibration/aas_calibration.npz": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0"
+  },
+  "hcl_runner_hash_verified": true,
+  "merge_script_sha256": "5096cffcdf236d6393bc478a99ce53ea6cbbbb929dcbc69d845f005c9ffbf212",
+  "merge_script_hash_note": "No historical merge-script hash is recorded by the merged audit; export is an exact source copy.",
+  "redactions": [
+    {
+      "file": "ECML_PKDD_2026_selected_extracts.json",
+      "original_sha256": "963d8139421bc2358b9bb4a8ad5229e926d829cd8a1beac06048c1887accada6",
+      "export_sha256": "ef98eb6c67ac7b98a44733b5c26bd8b37c4867ddfed195ff6c89b410f5ea0485",
+      "reason": "Local source pathname and third-party contact/affiliation lines removed; genuine extract retained."
+    },
+    {
+      "file": "glma_repro/assets/acoustic_awgn_-10.json",
+      "original_sha256": "4b0a3d5f2863e0087b6c925983ab37344d092780914f6f2361d9f84229e2d6b2",
+      "export_sha256": "fb31a322c46dd05358b7c7f3fc7708bc43651fae7d4576bc4074ba3cc45ff949",
+      "reason": "Only local identity/path/contact strings anonymized; numerical values unchanged."
+    },
+    {
+      "file": "glma_repro/assets/clip_direction_features.json",
+      "original_sha256": "2b8a5615a69738a213bd1ca696e4b4c314c0e8140d7bde25fac8cc4f54d63857",
+      "export_sha256": "e3612be3e4a046ba0b3f0d5412a5c60098c9ee849af4c70b222ff8282655e2a5",
+      "reason": "Only local identity/path/contact strings anonymized; numerical values unchanged."
+    },
+    {
+      "file": "glma_repro/assets/encoder_manifest.json",
+      "original_sha256": "6ffa5c95e51659ece899a102f5bb29e94f8ab297378de92c8b3975e1f595f0dd",
+      "export_sha256": "f29e930260223f8589d0bc3a2ae544db4aa36d73e429d4d37a483787c5721055",
+      "reason": "Only local identity/path/contact strings anonymized; numerical values unchanged."
+    },
+    {
+      "file": "glma_repro/assets/encoder_manifest_m36.json",
+      "original_sha256": "61b5a9de98af145b00afcbdf555e658456c02f1eb3af69b58f6b73a63167ca57",
+      "export_sha256": "d6439fdf66d4dfc33d045d0abddc9eaad93905fce3c11615b3b76be9e7dd4522",
+      "reason": "Only local identity/path/contact strings anonymized; numerical values unchanged."
+    },
+    {
+      "file": "glma_repro/results/m333/pilot/REPORT_M39.json",
+      "original_sha256": "24daacff7301769f5d6ba4bc4c5d25262f3506ce3ae484efeacbdd135e8e9fc9",
+      "export_sha256": "25e29f3df95521d7939ab5c14078458b8ade96fc932b99510f31b0b4c698c18d",
+      "reason": "Only local identity/path/contact strings anonymized; numerical values unchanged."
+    },
+    {
+      "file": "glma_repro/results/m333/pilot/full/train_config.json",
+      "original_sha256": "91a394c14ce9e29e300e8e7dfb019e55b1138524e977e570ab8aa32651a5a574",
+      "export_sha256": "4d9ed2b9f1904f31faa4f8c7351d7e7dbe245d23ae9520c2bf02a5aa088dc8be",
+      "reason": "Only local identity/path/contact strings anonymized; numerical values unchanged."
+    },
+    {
+      "file": "glma_repro/results/m333/pilot/mlp/train_config.json",
+      "original_sha256": "21d01bdc3aebe4b26e46bd1963ad0969fcf83e2f26720a638efd239d9587962e",
+      "export_sha256": "fd131337d4686a49c16f7bdc80454eeb6b7cb7525f2b2f1716c78c2c4c7e6598",
+      "reason": "Only local identity/path/contact strings anonymized; numerical values unchanged."
+    },
+    {
+      "file": "glma_repro/results/m333/pilot/no_ltopo/train_config.json",
+      "original_sha256": "0557f3d6f5597433395d990912cbe43cf5024d991961bd57bad4c56455555eca",
+      "export_sha256": "ba44e155c83565ca262b94a7f6222f96097e739e44fcfc389dc875f862cc0146",
+      "reason": "Only local identity/path/contact strings anonymized; numerical values unchanged."
+    },
+    {
+      "file": "glma_repro/results/m3_full/M4A_AUDIT_REPORT.json",
+      "original_sha256": "ab1d993f8ada6ac4a19ddd80091997daafa24f7605aa2b2d4b971de412f889a2",
+      "export_sha256": "9e51c3f58f70a2f3734408230171e832b6c84dc5ab0427e410d7f9df568952bd",
+      "reason": "Only local identity/path/contact strings anonymized; numerical values unchanged."
+    }
+  ],
+  "excluded_development_scripts": [
+    "bench/calibrate_episode_aas.py",
+    "bench/check_m321_orthogonal.py",
+    "bench/check_m322.py",
+    "bench/check_m323_stepsize.py",
+    "bench/check_m324_proof.py",
+    "bench/diagnose.py",
+    "bench/draw_architecture_m10.py",
+    "bench/draw_architecture_m6.py",
+    "bench/draw_architecture_m7.py",
+    "bench/draw_architecture_m8.py",
+    "bench/draw_architecture_m9.py",
+    "bench/estimate.py",
+    "bench/policy_autopsy.py",
+    "bench/rescore_m322.py",
+    "bench/revise_m5.py",
+    "bench/revise_m6.py",
+    "bench/synchronize_manuscripts_m4b.py",
+    "bench/verify_manuscripts_m4b.py"
+  ],
+  "omitted_assets": [
+    "multi-GB pretrained model weights",
+    "intermediate/pilot checkpoints",
+    "raw stdout logs",
+    "per-episode trajectory NPZ files (original summaries/episode JSONs and final checkpoints are retained)"
+  ],
+  "randomness_scope": "PPO exploration, procedural scenes, bootstrap confidence intervals and synthetic unit-test fixtures are authentic algorithm/testing use, not fabricated result generation.",
+  "privacy_scope": "Submission identity/path/contact leaks are forbidden; cited third-party scholarly authors and public pretrained model identifiers remain for attribution.",
+  "release_audit": {
+    "all_marker_or_number_mismatches": [],
+    "episode_hashes_verified": 5750,
+    "hcl_runner_hash_match": true,
+    "protected_hash_matches": 8,
+    "scope": "Displayed Tables 1-3 audited numerically; no claim of independently proving every scientific interpretation.",
+    "statistics_and_global_Holm_tests_verified": 279,
+    "supplement_checked_cells": 219,
+    "table_1_2_mean_SD_and_marker_cells": 80,
+    "table_1_latency_cells": 10,
+    "table_3_efficiency_cells": 9,
+    "table_3_sensitivity_cells": 10,
+    "table_3_stress_mean_SD_cells": 18
+  }
+}

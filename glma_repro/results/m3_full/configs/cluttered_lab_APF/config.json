@@ -1,0 +1,13 @@
+{
+  "checkpoint_config": {},
+  "method": "APF",
+  "name": "cluttered_lab_APF",
+  "protocol_hash": "9ebcd30439880052afc09230ef2f8b575425415d38833da6c321aa5042b7fff4",
+  "shield": "off",
+  "stress": {
+    "scene_id": "cluttered_lab"
+  },
+  "suite": "qualitative",
+  "train": {},
+  "train_key": "cluttered_lab_APF"
+}

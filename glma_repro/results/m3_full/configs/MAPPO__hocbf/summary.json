@@ -1,0 +1,264 @@
+{
+  "complete": true,
+  "config": "MAPPO__hocbf",
+  "domain_breakdown": {
+    "factory_floors": {
+      "AAS": -0.04980195116962608,
+      "CR": 0.0,
+      "SCS": 0.9782745905471003,
+      "SR": 0.0,
+      "n": 17
+    },
+    "hospital_wards": {
+      "AAS": -0.06196912326152898,
+      "CR": 0.0,
+      "SCS": 0.9760431617617887,
+      "SR": 0.0,
+      "n": 17
+    },
+    "urban_plazas": {
+      "AAS": -0.06108349561299084,
+      "CR": 0.0,
+      "SCS": 0.9817791824378843,
+      "SR": 0.0,
+      "n": 16
+    }
+  },
+  "episodes": 50,
+  "expected_episodes": 50,
+  "interp_sweep_QP_failures": 0,
+  "interp_sweep_episodes": [
+    {
+      "AAS": null,
+      "CR": 0.0,
+      "SCS": 0.969255857619574,
+      "SR": 0.0,
+      "a_slew_max": 0.8,
+      "a_track_margin": 0.5,
+      "a_tracking_max": 0.2613368432330579,
+      "a_tracking_mean": 0.036837796722190175,
+      "a_tracking_p95": 0.15041767265026723,
+      "alpha": 0.0,
+      "collision_reason": null,
+      "failure_reason": null,
+      "goal_distance_mean": 8.08446022648224,
+      "h_min": 0.12500898377788738,
+      "max_agent_dist": 8.207456098880167,
+      "mean_speed": 0.35486927040626826,
+      "normalized_jerk": 0.0768603559510651,
+      "per_agent_arrival_rate": 0.0,
+      "prompt_id": 2,
+      "qp_latency_ms": 1.5711738588288426,
+      "return": -20.532528319509318,
+      "scene_id": "hospital_wards_0",
+      "semantic_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shield_failure": false,
+      "shield_space": "acceleration",
+      "step_latency_ms": 3.0641912628198043,
+      "steps": 400,
+      "tracking_bound_violations": 0,
+      "vertical_clearance": 2.66314790529695
+    },
+    {
+      "AAS": null,
+      "CR": 0.0,
+      "SCS": 0.9692561643365706,
+      "SR": 0.0,
+      "a_slew_max": 0.8,
+      "a_track_margin": 0.5,
+      "a_tracking_max": 0.26133684867222073,
+      "a_tracking_mean": 0.03683656138037136,
+      "a_tracking_p95": 0.15014262249305713,
+      "alpha": 0.25,
+      "collision_reason": null,
+      "failure_reason": null,
+      "goal_distance_mean": 8.084370332632423,
+      "h_min": 0.12500897985746873,
+      "max_agent_dist": 8.207358438849251,
+      "mean_speed": 0.3548044903344161,
+      "normalized_jerk": 0.07685958915857367,
+      "per_agent_arrival_rate": 0.0,
+      "prompt_id": 2,
+      "qp_latency_ms": 1.5348378277849406,
+      "return": -20.52983084437567,
+      "scene_id": "hospital_wards_0",
+      "semantic_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shield_failure": false,
+      "shield_space": "acceleration",
+      "step_latency_ms": 2.969435755512677,
+      "steps": 400,
+      "tracking_bound_violations": 0,
+      "vertical_clearance": 2.6631479006812775
+    },
+    {
+      "AAS": null,
+      "CR": 0.0,
+      "SCS": 0.9692566321007254,
+      "SR": 0.0,
+      "a_slew_max": 0.8,
+      "a_track_margin": 0.5,
+      "a_tracking_max": 0.2613368336154425,
+      "a_tracking_mean": 0.036834469677775684,
+      "a_tracking_p95": 0.1497879647247361,
+      "alpha": 0.5,
+      "collision_reason": null,
+      "failure_reason": null,
+      "goal_distance_mean": 8.084254272704374,
+      "h_min": 0.1250089807548882,
+      "max_agent_dist": 8.207232306756707,
+      "mean_speed": 0.35472083330756404,
+      "normalized_jerk": 0.07685841974818552,
+      "per_agent_arrival_rate": 0.0,
+      "prompt_id": 2,
+      "qp_latency_ms": 1.5354183211456984,
+      "return": -20.526348194274398,
+      "scene_id": "hospital_wards_0",
+      "semantic_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shield_failure": false,
+      "shield_space": "acceleration",
+      "step_latency_ms": 2.9590022919001058,
+      "steps": 400,
+      "tracking_bound_violations": 0,
+      "vertical_clearance": 2.663147896648936
+    },
+    {
+      "AAS": null,
+      "CR": 0.0,
+      "SCS": 0.9692570948689774,
+      "SR": 0.0,
+      "a_slew_max": 0.8,
+      "a_track_margin": 0.5,
+      "a_tracking_max": 0.2613367848622021,
+      "a_tracking_mean": 0.036833239721132414,
+      "a_tracking_p95": 0.14935880929953899,
+      "alpha": 0.75,
+      "collision_reason": null,
+      "failure_reason": null,
+      "goal_distance_mean": 8.08411375581947,
+      "h_min": 0.12500898178119257,
+      "max_agent_dist": 8.207079565200285,
+      "mean_speed": 0.3546195004340314,
+      "normalized_jerk": 0.07685726282755685,
+      "per_agent_arrival_rate": 0.0,
+      "prompt_id": 2,
+      "qp_latency_ms": 1.5422951016807929,
+      "return": -20.522131655732426,
+      "scene_id": "hospital_wards_0",
+      "semantic_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shield_failure": false,
+      "shield_space": "acceleration",
+      "step_latency_ms": 2.986886791768484,
+      "steps": 400,
+      "tracking_bound_violations": 0,
+      "vertical_clearance": 2.6631478866645213
+    },
+    {
+      "AAS": null,
+      "CR": 0.0,
+      "SCS": 0.9692574330385001,
+      "SR": 0.0,
+      "a_slew_max": 0.8,
+      "a_track_margin": 0.5,
+      "a_tracking_max": 0.2613367848134307,
+      "a_tracking_mean": 0.03683190750067417,
+      "a_tracking_p95": 0.14950276104146393,
+      "alpha": 1.0,
+      "collision_reason": null,
+      "failure_reason": null,
+      "goal_distance_mean": 8.083951848198481,
+      "h_min": 0.12500897949365175,
+      "max_agent_dist": 8.206903512530172,
+      "mean_speed": 0.35450267753711084,
+      "normalized_jerk": 0.07685641740374922,
+      "per_agent_arrival_rate": 0.0,
+      "prompt_id": 2,
+      "qp_latency_ms": 1.5276529430411756,
+      "return": -20.517273237892617,
+      "scene_id": "hospital_wards_0",
+      "semantic_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shield_failure": false,
+      "shield_space": "acceleration",
+      "step_latency_ms": 2.934967815526761,
+      "steps": 400,
+      "tracking_bound_violations": 0,
+      "vertical_clearance": 2.663147875683306
+    }
+  ],
+  "interp_sweep_rho": -0.9999999999999999,
+  "interp_sweep_speed_span": 0.00036659286915741163,
+  "interp_sweep_tracking_violations": 0,
+  "metrics": {
+    "AAS": {
+      "mean": -0.05754888390274979,
+      "n": 50,
+      "std": 0.07939247373592556
+    },
+    "CR": {
+      "mean": 0.0,
+      "n": 50,
+      "std": 0.0
+    },
+    "CR_percent": {
+      "mean": 0.0,
+      "n": 50,
+      "std": 0.0
+    },
+    "SCS": {
+      "mean": 0.9786373741651451,
+      "n": 50,
+      "std": 0.0026371446275911953
+    },
+    "SR": {
+      "mean": 0.0,
+      "n": 50,
+      "std": 0.0
+    },
+    "goal_distance_mean": {
+      "mean": 8.26654404288466,
+      "n": 50,
+      "std": 0.11638080113898647
+    },
+    "inference_latency_ms": {
+      "mean": 0.08154571722622998,
+      "n": 50,
+      "std": 0.010868109661347347
+    },
+    "normalized_jerk": {
+      "mean": 0.05340656458713699,
+      "n": 50,
+      "std": 0.00659286156897804
+    },
+    "qp_latency_ms": {
+      "mean": 1.5435434388092262,
+      "n": 50,
+      "std": 0.5698941177408545
+    },
+    "step_latency_ms": {
+      "mean": 2.813298121972664,
+      "n": 50,
+      "std": 0.6781980358566133
+    }
+  },
+  "protocol_hash": "9ebcd30439880052afc09230ef2f8b575425415d38833da6c321aa5042b7fff4",
+  "shield_failures": 41
+}

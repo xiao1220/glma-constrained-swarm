@@ -1,0 +1,85 @@
+{
+  "scope": "Concrete provenance, numerical parity and submission-identity audit; not a proof of universal scientific correctness.",
+  "numeric_audit": {
+    "all_marker_or_number_mismatches": [],
+    "episode_hashes_verified": 5750,
+    "hcl_runner_hash_match": true,
+    "protected_hash_matches": 8,
+    "scope": "Displayed Tables 1-3 audited numerically; no claim of independently proving every scientific interpretation.",
+    "statistics_and_global_Holm_tests_verified": 279,
+    "supplement_checked_cells": 219,
+    "table_1_2_mean_SD_and_marker_cells": 80,
+    "table_1_latency_cells": 10,
+    "table_3_efficiency_cells": 9,
+    "table_3_sensitivity_cells": 10,
+    "table_3_stress_mean_SD_cells": 18
+  },
+  "privacy_audit": {
+    "submission_identity_path_email_hits": [],
+    "count": 0,
+    "reviewed_keyword_files": [
+      {
+        "path": "glma_repro/core/manifold.py",
+        "scope": "source comment/docstring; inspected for experimental-result generation"
+      },
+      {
+        "path": "glma_repro/core/metrics.py",
+        "scope": "source comment/docstring; inspected for experimental-result generation"
+      }
+    ],
+    "privacy_scope": "No submission identity, home paths or personal contact strings. Prior-work bibliographic authors and public model IDs are retained, not misclassified as submission PII.",
+    "algorithm_randomness_note": "Real PPO/exploration/bootstrap/unit-test RNG remains; zero fabricated experimental-result generators identified in curated production/audit modules."
+  },
+  "read_only_import_check": {
+    "parsed_python_files": 47,
+    "production_imports": 6,
+    "frozen_cache_sha_verified": true,
+    "stress_cache_hashes_verified": true,
+    "new_training_or_rollouts": 0
+  },
+  "protected_originals_and_export_hash_matches": 8,
+  "frozen_original_data_files_unchanged": 9920,
+  "small_final_checkpoint_files": 21,
+  "build": {
+    "GLMA_ECML_PKDD_2027": {
+      "pages": 16,
+      "fatal_errors": 0,
+      "undefined_refs_citations": 0,
+      "missing_files": 0,
+      "overfull_hbox_gt5pt": 0,
+      "overfull_vbox": 0
+    },
+    "GLMA_ECML_PKDD_2027_supp": {
+      "pages": 15,
+      "fatal_errors": 0,
+      "undefined_refs_citations": 0,
+      "missing_files": 0,
+      "overfull_hbox_gt5pt": 0,
+      "overfull_vbox": 0
+    }
+  },
+  "visual": {
+    "figure1_page": 2,
+    "table1_page": 10,
+    "table3_page": 14,
+    "selected_300dpi_pages": [
+      1,
+      2,
+      10,
+      14,
+      15,
+      16
+    ],
+    "selected_page_bounds_clipping": 0,
+    "review": "Rendered pages visually inspected; tables, CLI and Ref. 11 legible."
+  },
+  "unverified_repository_URL_removed": true,
+  "neutral_URL_status": "Awaiting user-provided real neutral URL; none invented.",
+  "claim_caveats": [
+    "Cited third-party authors/public model identifiers retained as bibliographic attribution, not claimed absent.",
+    "Legitimate PPO/bootstrap/test randomness remains; no fabricated experimental-result generators identified in curated production modules.",
+    "Fresh runs require archiving historical directories because source fingerprint and redacted citation-extract hash change; documented helper preserves evidence.",
+    "Large pretrained weights and historical pilot fixtures omitted; full unit-suite execution requires those fixtures."
+  ],
+  "backup_created": true
+}

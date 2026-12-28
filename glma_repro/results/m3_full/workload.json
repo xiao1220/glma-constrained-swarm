@@ -1,0 +1,46 @@
+{
+  "configs": 51,
+  "convergence_GO": true,
+  "equivalent_full_training_configs": 16.75,
+  "evaluation_episodes": 5600,
+  "method_families": [
+    "APF",
+    "GLMA-Full",
+    "HEIGHT",
+    "MAPPO",
+    "ORCA",
+    "PPO+CBF",
+    "SFM",
+    "VLM-Social-Nav"
+  ],
+  "paired_evaluation_seeds": 50,
+  "runtime_estimate": {
+    "assumptions": "One training seed per config; base Full trained serially for common-control snapshot. Evaluation uses full horizon upper budget; rates from M333 CPU, 4-worker efficiency unmeasured. Other methods/dimensions and stress can differ.",
+    "evaluation_upper_horizon_seconds_at_measured_rate": 14888.353416106665,
+    "hours_workers_at_70_to_100pct_efficiency": [
+      2.0294242721966858,
+      2.899177531709552
+    ],
+    "measured_M333": {
+      "full": {
+        "episodes": 320,
+        "eval_steps_s": 530.6160983157173,
+        "seconds": 720.9102019169368
+      },
+      "mlp": {
+        "episodes": 320,
+        "eval_steps_s": 531.7432299643301,
+        "seconds": 679.9976032078266
+      },
+      "no_ltopo": {
+        "episodes": 320,
+        "eval_steps_s": 534.4933613664903,
+        "seconds": 859.2024162921589
+      }
+    },
+    "training_serial_seconds": 12172.625497774803
+  },
+  "training_physics_steps_upper_budget": 7504000,
+  "training_seed": 7,
+  "unique_training_configs": 19
+}

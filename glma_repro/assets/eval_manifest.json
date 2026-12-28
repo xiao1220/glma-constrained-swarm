@@ -1,0 +1,323 @@
+{
+  "scope": "New reproduction protocol, not recovered manuscript test seeds",
+  "agents": 5,
+  "coordinate_system": "NED",
+  "dt": 0.02,
+  "max_steps": 500,
+  "paired_seed_rule": "Every compared method uses this identical list and same seeded domain randomization.",
+  "success": "All agents within 0.35 m of assigned goal and speed <= 0.25 m/s; no collision or shield failure.",
+  "collision": "Any sampled shape clearance <= body radius 0.12 m, inter-agent distance <= 0.24 m, or world-boundary crossing.",
+  "shield_failure": "Terminate on QPInfeasible; report separately; not a fabricated collision.",
+  "timeout": "Truncate after max_steps without success. Timeout is not success and not automatically collision.",
+  "collision_sampling": "At every 0.02 s RK4 step; no continuous swept-volume collision certificate.",
+  "domain_randomization": {
+    "mass_inertia_drag_fraction": 0.1
+  },
+  "episodes": [
+    {
+      "seed": 42000,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_0",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42001,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_1",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42002,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_2",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42003,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_3",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42004,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_0",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42005,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_1",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42006,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_2",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42007,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_3",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42008,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_0",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42009,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_1",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42010,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_2",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42011,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_3",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42012,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_0",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42013,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_1",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42014,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_2",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42015,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_3",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42016,
+      "domain": "hospital_wards",
+      "scene_id": "hospital_wards_0",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42017,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_0",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42018,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_1",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42019,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_2",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42020,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_3",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42021,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_0",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42022,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_1",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42023,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_2",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42024,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_3",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42025,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_0",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42026,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_1",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42027,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_2",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42028,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_3",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42029,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_0",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42030,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_1",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42031,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_2",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42032,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_3",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42033,
+      "domain": "factory_floors",
+      "scene_id": "factory_floors_0",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42034,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_0",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42035,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_1",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42036,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_2",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42037,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_3",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42038,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_0",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42039,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_1",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42040,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_2",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42041,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_3",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42042,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_0",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42043,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_1",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42044,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_2",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42045,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_3",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42046,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_0",
+      "prompt_id": 12
+    },
+    {
+      "seed": 42047,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_1",
+      "prompt_id": 13
+    },
+    {
+      "seed": 42048,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_2",
+      "prompt_id": 14
+    },
+    {
+      "seed": 42049,
+      "domain": "urban_plazas",
+      "scene_id": "urban_plazas_3",
+      "prompt_id": 12
+    }
+  ],
+  "heldout_geometry": [
+    "cluttered_lab",
+    "nonconvex_gantry"
+  ],
+  "training_seed_start": 1000
+}

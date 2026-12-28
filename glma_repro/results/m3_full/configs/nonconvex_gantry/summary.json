@@ -1,0 +1,69 @@
+{
+  "complete": true,
+  "config": "nonconvex_gantry",
+  "domain_breakdown": {
+    "heldout_geometry": {
+      "AAS": 0.2659776320462155,
+      "CR": 0.0,
+      "SCS": 0.9837488439052797,
+      "SR": 1.0,
+      "n": 50
+    }
+  },
+  "episodes": 50,
+  "expected_episodes": 50,
+  "metrics": {
+    "AAS": {
+      "mean": 0.2659776320462155,
+      "n": 50,
+      "std": 0.022834274661283342
+    },
+    "CR": {
+      "mean": 0.0,
+      "n": 50,
+      "std": 0.0
+    },
+    "CR_percent": {
+      "mean": 0.0,
+      "n": 50,
+      "std": 0.0
+    },
+    "SCS": {
+      "mean": 0.9837488439052797,
+      "n": 50,
+      "std": 0.0011306830046679168
+    },
+    "SR": {
+      "mean": 1.0,
+      "n": 50,
+      "std": 0.0
+    },
+    "goal_distance_mean": {
+      "mean": 0.18022544545622413,
+      "n": 50,
+      "std": 0.01541909823270008
+    },
+    "inference_latency_ms": {
+      "mean": 0.7830744152397348,
+      "n": 50,
+      "std": 0.050222194487973694
+    },
+    "normalized_jerk": {
+      "mean": 0.04062789023680059,
+      "n": 50,
+      "std": 0.0028267075116698067
+    },
+    "qp_latency_ms": {
+      "mean": 0.2940972564278799,
+      "n": 50,
+      "std": 0.012816699794816361
+    },
+    "step_latency_ms": {
+      "mean": 1.4650385144687252,
+      "n": 50,
+      "std": 0.06535338457050997
+    }
+  },
+  "protocol_hash": "9ebcd30439880052afc09230ef2f8b575425415d38833da6c321aa5042b7fff4",
+  "shield_failures": 0
+}

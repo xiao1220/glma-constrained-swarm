@@ -1,0 +1,8 @@
+{
+  "model_id": "openai/clip-vit-base-patch16",
+  "local_path": "[local-path-redacted]",
+  "local_files_only": true,
+  "frozen": true,
+  "executed": true,
+  "sha256": "e1e47a272198dff4b4717381ed1efb7e69e988dd9f3cd266ef31142cfbd77288"
+}

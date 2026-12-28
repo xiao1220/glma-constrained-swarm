@@ -1,0 +1,316 @@
+{
+  "M333_GO": true,
+  "encoder_count_note": "Pretrained encoder weights are not stored in policy checkpoints; no guessed encoder parameter count.",
+  "frozen_pretrained_encoder_count": null,
+  "methods": {
+    "APF": {
+      "config": "APF__off",
+      "inference_latency_ms": null,
+      "inference_note": "Not present in permitted audit/statistics inputs; step time is physics/shield computation, not policy-only inference.",
+      "qp_latency_ms": {
+        "bootstrap_CI95": null,
+        "mean": null,
+        "n": 0,
+        "std": null
+      },
+      "step_latency_ms": {
+        "bootstrap_CI95": [
+          1.1996285770978266,
+          1.2849395713335783
+        ],
+        "mean": 1.2421827321610677,
+        "n": 50,
+        "std": 0.15850182799654927
+      }
+    },
+    "GLMA-Full": {
+      "checkpoint_sha256": "29a44688b20eb65d1551c2e4984fa1978472193d9c94cd30027a0136af6be0f0",
+      "config": "GLMA-Full__hocbf",
+      "episodes_completed": 320,
+      "final_L_topo": 0.0023313690908253193,
+      "inference_latency_ms": null,
+      "inference_note": "Not present in permitted audit/statistics inputs; step time is physics/shield computation, not policy-only inference.",
+      "parameters": {
+        "adapter_parameters": 54336,
+        "counting_note": "Buffers excluded. Total checked against saved parameter_count. Frozen control heads excluded; baseline adapters fixed. Stage1 counts include value networks. Head99 counts all 3x32+3 stored parameters, before rank2 projection.",
+        "optimizer_initialized_moment_parameters": 82186,
+        "parameter_tensors": 49,
+        "policy_parameters_total": 82450,
+        "stage1_fixed_control_parameters": 165,
+        "stage1_fixed_semantic_head_parameters": 99,
+        "stage1_trainable_parameters": 82186,
+        "stage2_frozen_policy_parameters": 82351,
+        "stage2_trainable_head_parameters": 99
+      },
+      "qp_latency_ms": {
+        "bootstrap_CI95": [
+          0.4242169501800544,
+          0.5616189173155313
+        ],
+        "mean": 0.49200690386655316,
+        "n": 50,
+        "std": 0.2563660889516477
+      },
+      "step_latency_ms": {
+        "bootstrap_CI95": [
+          1.6744296044900167,
+          1.896743968822144
+        ],
+        "mean": 1.783341784916659,
+        "n": 50,
+        "std": 0.4151164470793284
+      },
+      "training_wall_seconds": 598.627812624909
+    },
+    "HEIGHT": {
+      "checkpoint_sha256": "d57dccd6dc6a5251f5fb24fc1ce954dca16eca93a617fc492e5ec82fca1082d3",
+      "config": "HEIGHT__off",
+      "episodes_completed": 320,
+      "final_L_topo": null,
+      "inference_latency_ms": null,
+      "inference_note": "Not present in permitted audit/statistics inputs; step time is physics/shield computation, not policy-only inference.",
+      "parameters": {
+        "adapter_parameters": 54336,
+        "counting_note": "Buffers excluded. Total checked against saved parameter_count. Frozen control heads excluded; baseline adapters fixed. Stage1 counts include value networks. Head99 counts all 3x32+3 stored parameters, before rank2 projection.",
+        "optimizer_initialized_moment_parameters": 51111,
+        "parameter_tensors": 29,
+        "policy_parameters_total": 105612,
+        "stage1_fixed_control_parameters": 54501,
+        "stage1_fixed_semantic_head_parameters": 0,
+        "stage1_trainable_parameters": 51111,
+        "stage2_frozen_policy_parameters": null,
+        "stage2_trainable_head_parameters": null
+      },
+      "qp_latency_ms": {
+        "bootstrap_CI95": null,
+        "mean": null,
+        "n": 0,
+        "std": null
+      },
+      "step_latency_ms": {
+        "bootstrap_CI95": [
+          1.2213122836297394,
+          1.3172614590992695
+        ],
+        "mean": 1.2670155719145495,
+        "n": 50,
+        "std": 0.17414839554009656
+      },
+      "training_wall_seconds": 107.21445141686127
+    },
+    "MAPPO": {
+      "checkpoint_sha256": "8e0212e16378960a33a40a0d28012e8914335ec3d25a831d7ae56564f1d9c9e7",
+      "config": "MAPPO__off",
+      "episodes_completed": 320,
+      "final_L_topo": null,
+      "inference_latency_ms": null,
+      "inference_note": "Not present in permitted audit/statistics inputs; step time is physics/shield computation, not policy-only inference.",
+      "parameters": {
+        "adapter_parameters": 54336,
+        "counting_note": "Buffers excluded. Total checked against saved parameter_count. Frozen control heads excluded; baseline adapters fixed. Stage1 counts include value networks. Head99 counts all 3x32+3 stored parameters, before rank2 projection.",
+        "optimizer_initialized_moment_parameters": 60807,
+        "parameter_tensors": 19,
+        "policy_parameters_total": 115308,
+        "stage1_fixed_control_parameters": 54501,
+        "stage1_fixed_semantic_head_parameters": 0,
+        "stage1_trainable_parameters": 60807,
+        "stage2_frozen_policy_parameters": null,
+        "stage2_trainable_head_parameters": null
+      },
+      "qp_latency_ms": {
+        "bootstrap_CI95": null,
+        "mean": null,
+        "n": 0,
+        "std": null
+      },
+      "step_latency_ms": {
+        "bootstrap_CI95": [
+          1.190711605025531,
+          1.266331958817318
+        ],
+        "mean": 1.2279852468325476,
+        "n": 50,
+        "std": 0.14110709475011063
+      },
+      "training_wall_seconds": 72.84463258390315
+    },
+    "MLP": {
+      "checkpoint_sha256": "31c8af916d4bb5a4d27ccbbe8f1f926cb9301b6fc93e7cb44b97e96cbbc95f09",
+      "config": "ablation_mlp",
+      "episodes_completed": 320,
+      "final_L_topo": 0.0024649188853800297,
+      "inference_latency_ms": null,
+      "inference_note": "Not present in permitted audit/statistics inputs; step time is physics/shield computation, not policy-only inference.",
+      "parameters": {
+        "adapter_parameters": 54336,
+        "counting_note": "Buffers excluded. Total checked against saved parameter_count. Frozen control heads excluded; baseline adapters fixed. Stage1 counts include value networks. Head99 counts all 3x32+3 stored parameters, before rank2 projection.",
+        "optimizer_initialized_moment_parameters": 89130,
+        "parameter_tensors": 34,
+        "policy_parameters_total": 89394,
+        "stage1_fixed_control_parameters": 165,
+        "stage1_fixed_semantic_head_parameters": 99,
+        "stage1_trainable_parameters": 89130,
+        "stage2_frozen_policy_parameters": 89295,
+        "stage2_trainable_head_parameters": 99
+      },
+      "qp_latency_ms": {
+        "bootstrap_CI95": [
+          0.40849003866252426,
+          0.5374247458814104
+        ],
+        "mean": 0.47178480339519546,
+        "n": 50,
+        "std": 0.2426698971996218
+      },
+      "step_latency_ms": {
+        "bootstrap_CI95": [
+          1.63400299952008,
+          1.8454114132890158
+        ],
+        "mean": 1.73762075398413,
+        "n": 50,
+        "std": 0.39713200865642034
+      },
+      "training_wall_seconds": 598.8473942501005
+    },
+    "ORCA": {
+      "config": "ORCA__off",
+      "inference_latency_ms": null,
+      "inference_note": "Not present in permitted audit/statistics inputs; step time is physics/shield computation, not policy-only inference.",
+      "qp_latency_ms": {
+        "bootstrap_CI95": null,
+        "mean": null,
+        "n": 0,
+        "std": null
+      },
+      "step_latency_ms": {
+        "bootstrap_CI95": [
+          1.2355201946725927,
+          1.3193016854510604
+        ],
+        "mean": 1.27705186386755,
+        "n": 50,
+        "std": 0.1554981713794528
+      }
+    },
+    "PPO+CBF": {
+      "checkpoint_sha256": "62c5593beaa896a88a1d9a494935b45e30c229a9305be90f1f092579a2260a12",
+      "config": "PPO+CBF__hocbf",
+      "episodes_completed": 320,
+      "final_L_topo": null,
+      "inference_latency_ms": null,
+      "inference_note": "Not present in permitted audit/statistics inputs; step time is physics/shield computation, not policy-only inference.",
+      "parameters": {
+        "adapter_parameters": 54336,
+        "counting_note": "Buffers excluded. Total checked against saved parameter_count. Frozen control heads excluded; baseline adapters fixed. Stage1 counts include value networks. Head99 counts all 3x32+3 stored parameters, before rank2 projection.",
+        "optimizer_initialized_moment_parameters": 28039,
+        "parameter_tensors": 19,
+        "policy_parameters_total": 82540,
+        "stage1_fixed_control_parameters": 54501,
+        "stage1_fixed_semantic_head_parameters": 0,
+        "stage1_trainable_parameters": 28039,
+        "stage2_frozen_policy_parameters": null,
+        "stage2_trainable_head_parameters": null
+      },
+      "qp_latency_ms": {
+        "bootstrap_CI95": [
+          0.7573454045695376,
+          1.0913771496332907
+        ],
+        "mean": 0.9205908651426207,
+        "n": 50,
+        "std": 0.6180853776087203
+      },
+      "step_latency_ms": {
+        "bootstrap_CI95": [
+          1.9692497366713038,
+          2.381743570290499
+        ],
+        "mean": 2.1684945194767926,
+        "n": 50,
+        "std": 0.7548939538239523
+      },
+      "training_wall_seconds": 706.3024793341756
+    },
+    "SFM": {
+      "config": "SFM__off",
+      "inference_latency_ms": null,
+      "inference_note": "Not present in permitted audit/statistics inputs; step time is physics/shield computation, not policy-only inference.",
+      "qp_latency_ms": {
+        "bootstrap_CI95": null,
+        "mean": null,
+        "n": 0,
+        "std": null
+      },
+      "step_latency_ms": {
+        "bootstrap_CI95": [
+          1.216268050927003,
+          1.3011856776850463
+        ],
+        "mean": 1.2571922402857532,
+        "n": 50,
+        "std": 0.15595728133841819
+      }
+    },
+    "VLM-Social-Nav": {
+      "config": "VLM-Social-Nav__off",
+      "inference_latency_ms": null,
+      "inference_note": "Not present in permitted audit/statistics inputs; step time is physics/shield computation, not policy-only inference.",
+      "qp_latency_ms": {
+        "bootstrap_CI95": null,
+        "mean": null,
+        "n": 0,
+        "std": null
+      },
+      "step_latency_ms": {
+        "bootstrap_CI95": [
+          1.1907834413621443,
+          1.2658601729781898
+        ],
+        "mean": 1.2279981602120302,
+        "n": 50,
+        "std": 0.1400277841638853
+      }
+    },
+    "w/o L_topo": {
+      "checkpoint_sha256": "c7fb0bf120ce53caf173a48a670723c82806ddd56ead197eda798c3b866baf5c",
+      "config": "ablation_no_ltopo",
+      "episodes_completed": 320,
+      "final_L_topo": 0.38897544145584106,
+      "inference_latency_ms": null,
+      "inference_note": "Not present in permitted audit/statistics inputs; step time is physics/shield computation, not policy-only inference.",
+      "parameters": {
+        "adapter_parameters": 54336,
+        "counting_note": "Buffers excluded. Total checked against saved parameter_count. Frozen control heads excluded; baseline adapters fixed. Stage1 counts include value networks. Head99 counts all 3x32+3 stored parameters, before rank2 projection.",
+        "optimizer_initialized_moment_parameters": 82186,
+        "parameter_tensors": 49,
+        "policy_parameters_total": 82450,
+        "stage1_fixed_control_parameters": 165,
+        "stage1_fixed_semantic_head_parameters": 99,
+        "stage1_trainable_parameters": 82186,
+        "stage2_frozen_policy_parameters": 82351,
+        "stage2_trainable_head_parameters": 99
+      },
+      "qp_latency_ms": {
+        "bootstrap_CI95": [
+          0.4083826617920918,
+          0.5396859626851805
+        ],
+        "mean": 0.473334389348254,
+        "n": 50,
+        "std": 0.24605057516406822
+      },
+      "step_latency_ms": {
+        "bootstrap_CI95": [
+          1.633619181330752,
+          1.8523833520345896
+        ],
+        "mean": 1.7408448777944683,
+        "n": 50,
+        "std": 0.4067163946498332
+      },
+      "training_wall_seconds": 746.6879616249353
+    }
+  },
+  "source": "Saved checkpoint tensors/optimizer state, audited paired test statistics. No new timing or inference."
+}

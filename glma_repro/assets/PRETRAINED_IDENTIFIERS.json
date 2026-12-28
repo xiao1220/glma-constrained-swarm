@@ -1,0 +1,31 @@
+{
+  "acoustic": {
+    "_name_or_path": "facebook/wav2vec2-base-960h",
+    "model_type": "wav2vec2",
+    "architectures": [
+      "Wav2Vec2ForCTC"
+    ],
+    "hidden_size": 768
+  },
+  "visual": {
+    "model_type": "clip",
+    "architectures": [
+      "CLIPModel"
+    ]
+  },
+  "text": {
+    "_name_or_path": "nreimers/MiniLM-L6-H384-uncased",
+    "model_type": "bert",
+    "architectures": [
+      "BertModel"
+    ],
+    "hidden_size": 384
+  },
+  "eval_text": {
+    "model_type": "roberta",
+    "architectures": [
+      "RobertaForMaskedLM"
+    ],
+    "hidden_size": 768
+  }
+}

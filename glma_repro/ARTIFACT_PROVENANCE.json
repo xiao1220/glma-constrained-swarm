@@ -17,8 +17,8 @@
     {
       "file": "ECML_PKDD_2026_selected_extracts.json",
       "original_sha256": "963d8139421bc2358b9bb4a8ad5229e926d829cd8a1beac06048c1887accada6",
-      "export_sha256": "ef98eb6c67ac7b98a44733b5c26bd8b37c4867ddfed195ff6c89b410f5ea0485",
-      "reason": "Local source pathname and third-party contact/affiliation lines removed; genuine extract retained."
+      "export_sha256": "16000093491dd813e43e3908c9764bde9cee296f9f2618c5fe733c118b218cdd",
+      "reason": "Local source paths and third-party contact, affiliation and personal repository URLs redacted; scholarly author attribution and all numerical content retained."
     },
     {
       "file": "glma_repro/assets/acoustic_awgn_-10.json",

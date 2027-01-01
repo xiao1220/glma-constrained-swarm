@@ -1,0 +1,749 @@
+{
+  "archived_GLMA_Full": {
+    "AAS": {
+      "SD": 0.046861665942035766,
+      "mean": 0.2338737941399341,
+      "n": 50
+    },
+    "CR": {
+      "SD": 0.0,
+      "mean": 0.0,
+      "n": 50
+    },
+    "QP_terminations": 0,
+    "SCS": {
+      "SD": 0.012016615925882112,
+      "mean": 0.9700311733439068,
+      "n": 50
+    },
+    "SR": {
+      "SD": 0.0,
+      "mean": 1.0,
+      "n": 50
+    },
+    "tracking_violations": 0
+  },
+  "experiment": "Matched-budget joint one-phase GLMA ablation; seed7, 320 episodes, original detached navigation/topology and episodic-head PPO objectives.",
+  "integrity": {
+    "archived_result_files_unchanged": 10658,
+    "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+    "manuscript_tex_pdf_supplement_bibliography_unchanged": true,
+    "new_checkpoint_sha256": "8a619194a098bf436772c89b95da38c5cadec5e4fdfbf00c448b58aa13a3bd40",
+    "original_executed_algorithm_and_trainer_byte_identical": true,
+    "protected_core_calibration_SHA256_matches": 8,
+    "saved_solver_history_and_grep_byte_identical": true,
+    "source_archived_Full_checkpoint_sha256": "0f23edfe630c4d74b9b9f3f7af5572ab0784bc135ae5157ee84719e00fd3bf5a"
+  },
+  "joint_1stage": {
+    "AAS": {
+      "SD": 0.027515569396655153,
+      "mean": -0.2556291981885615,
+      "n": 50
+    },
+    "CR": {
+      "SD": 0.0,
+      "mean": 0.0,
+      "n": 50
+    },
+    "QP_terminations": 0,
+    "SCS": {
+      "SD": 0.01635082439299588,
+      "mean": 0.9731504298469882,
+      "n": 50
+    },
+    "SR": {
+      "SD": 0.0,
+      "mean": 1.0,
+      "n": 50
+    },
+    "tracking_violations": 0
+  },
+  "latex_source_grep_saved_not_rerun": {
+    "((": [],
+    "0.2561": [],
+    "2,186": [
+      {
+        "line": 446,
+        "text": "GLMA-Full & 82,186/99 & 598.628 & 1.783/0.492 \\\\"
+      },
+      {
+        "line": 448,
+        "text": "w/o $\\mathcal{L}_{\\mathrm{topo}}$ & 82,186/99 & 746.688 & 1.741/0.473 \\\\"
+      },
+      {
+        "line": 456,
+        "text": "\\looseness=-1 Topology, attention and projection support alignment; shielding supports safety (Tables~\\ref{tab:quantitative_benchmark}--\\ref{tab:robust_efficiency}). GLMA-Full stores 82,450 parameters (54,336 adapter); Stage~1/2 updates 82,186/99."
+      }
+    ],
+    "Early switch": [
+      {
+        "line": 441,
+        "text": "Early switch (2.96\\,s) & $1.000\\pm0.000$ & 0 & $0.234\\pm0.047$ & 50/50 rejected \\\\"
+      }
+    ],
+    "Layer Norm": [],
+    "hc12026": [],
+    "hcl2026": [
+      {
+        "line": 474,
+        "text": "\\noindent\\texttt{python -u bench/run\\_m12\\_hcl2026.py {-}{-}workers 2 {-}{-}resume}\\par"
+      }
+    ]
+  },
+  "paired_Wilcoxon_raw": {
+    "AAS": {
+      "mean_joint_minus_archived": -0.4895029923284956,
+      "n_pairs": 50,
+      "raw_two_sided_p": 1.7763568394002505e-15,
+      "statistic": 0.0,
+      "zero_difference_pairs": 0
+    },
+    "CR": {
+      "mean_joint_minus_archived": 0.0,
+      "n_pairs": 50,
+      "raw_two_sided_p": 1.0,
+      "statistic": 0.0,
+      "zero_difference_pairs": 50
+    },
+    "QP_terminations": {
+      "mean_joint_minus_archived": 0.0,
+      "n_pairs": 50,
+      "raw_two_sided_p": 1.0,
+      "statistic": 0.0,
+      "zero_difference_pairs": 50
+    },
+    "SCS": {
+      "mean_joint_minus_archived": 0.00311925650308108,
+      "n_pairs": 50,
+      "raw_two_sided_p": 1.8759072675678112e-05,
+      "statistic": 215.0,
+      "zero_difference_pairs": 0
+    },
+    "SR": {
+      "mean_joint_minus_archived": 0.0,
+      "n_pairs": 50,
+      "raw_two_sided_p": 1.0,
+      "statistic": 0.0,
+      "zero_difference_pairs": 50
+    },
+    "tracking_violations": {
+      "mean_joint_minus_archived": 0.0,
+      "n_pairs": 50,
+      "raw_two_sided_p": 1.0,
+      "statistic": 0.0,
+      "zero_difference_pairs": 50
+    }
+  },
+  "protocol": {
+    "ablation": "joint_one_phase",
+    "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+    "common_settings": {
+      "a_slew_max": 0.8,
+      "a_track_margin": 0.5,
+      "action_gain": 1.1,
+      "action_repeat": 4,
+      "finite_episode": true,
+      "gae_lambda": 1.0,
+      "gamma": 0.999,
+      "latent_dim": 32,
+      "modality": "full",
+      "pair_adv_scale": 10.0,
+      "semantic_epochs": 6,
+      "semantic_lr": 0.018,
+      "semantic_target_kl": 0.2,
+      "semantic_weight": 16.0,
+      "target_kl": 0.025,
+      "topo_weight": 10.0,
+      "train_curriculum": false
+    },
+    "differences": [
+      "Semantic exploration/head PPO active from the first episode, with original active-age schedules starting at zero.",
+      "All originally trainable navigation/critic/adapter/LayerNorm parameters remain trainable throughout; original fixed margin/actuator remain fixed.",
+      "Navigation PPO uses both rollouts after each pair (4 epochs; batch256), preserving identical-context/old-mean pairing. Semantic PPO uses the original six-pair batch and detached feature records.",
+      "No maturity transition or best-trunk rollback; original training-metric LR damping, navigation exploration target and KL threshold retained.",
+      "Original training-anchor rank2 projection retained at semantic steps; refreshed/applied after each navigation step because the anchor span now moves."
+    ],
+    "heldout_feedback_into_training": false,
+    "interpretation_scope": "One seed, one concrete matched-budget one-phase optimizer schedule; this is not an exhaustive optimization/tuning comparison. Objectives retain original stop-gradient separation (navigation/topology vs episodic head), not a new end-to-end pathwise style-gradient algorithm.",
+    "max_physics_steps": 1400,
+    "source_train_code_sha256": "21610a8317122df8acb1c3f6601d23fa07e46e2578c9328155691fdb7b39eb1f",
+    "source_training_config": "results/m3_full/training/GLMA-Full__hocbf/train_config.json",
+    "source_training_config_sha256": "0514109d720c1695b130c0059fd18daf009c2893f1e47e755f7b9c7286342675",
+    "test_seeds": [
+      42000,
+      42001,
+      42002,
+      42003,
+      42004,
+      42005,
+      42006,
+      42007,
+      42008,
+      42009,
+      42010,
+      42011,
+      42012,
+      42013,
+      42014,
+      42015,
+      42016,
+      42017,
+      42018,
+      42019,
+      42020,
+      42021,
+      42022,
+      42023,
+      42024,
+      42025,
+      42026,
+      42027,
+      42028,
+      42029,
+      42030,
+      42031,
+      42032,
+      42033,
+      42034,
+      42035,
+      42036,
+      42037,
+      42038,
+      42039,
+      42040,
+      42041,
+      42042,
+      42043,
+      42044,
+      42045,
+      42046,
+      42047,
+      42048,
+      42049
+    ],
+    "training_episodes": 320,
+    "training_seed": 7
+  },
+  "resume_provenance": {
+    "algorithm_changes_on_resume": false,
+    "checkpoint_before_resume_sha256": "72efda54781b469bc259877bca245755a47f72f43e85881b8b147d055c042e3f",
+    "diagnostic_scope": "Projection rank set and maximum residual were not serialized before interruption; TRAINING_AUDIT fields projection_ranks and maximum_postprojection_null_Frobenius_norm cover resumed steps only. Other counts reconstructed exactly from saved history.",
+    "generated_run_sha256": "374a980cab586556d85cec1b4e09be57c640b3fdc76475b301cbba78fd75c0f9",
+    "joint_run_script_sha256": "dc2871f83ccf135d218795355f0c4b2659048493dd0edb33ff69e34dcd316daa",
+    "last_completed_episode_before_resume": 85,
+    "pid": 99265,
+    "runtime_inventory": "Native libproc plus sysctl inspected 23 Python processes; zero matching joint-training processes.",
+    "saved_latex_grep_sha256": "fa093a0605e3184270ddbcb5b6fc08a98a7efc182c7e0e1208f79f1fdbeab545",
+    "saved_solver_audit_sha256": "fba9961b6e9fad5a73d6ec82319a0f455287b51faa8777692c9d836bb2b50b58",
+    "started_at": "2026-12-29T15:42:25.635322"
+  },
+  "scope": "One training seed and one specified one-phase schedule; not proof that every tuned joint optimizer fails. Navigation batches update after each stationary antithetic pair, head every12 rollouts; no maturity gate or permanent trunk freeze. No held-out outcomes used in training.",
+  "solver_history_audit_saved_not_rerun": {
+    "V2_mean_AAS_difference": 1.7446440968765797e-05,
+    "V2_mean_AAS_original": 0.2338737941399341,
+    "V2_mean_AAS_small_rejected": 0.23389124058090285,
+    "V2_rejected_history_mutations": 50,
+    "causal_scope": "Measured drift and the state mutation path are verified; contributions of each state variable are not separately isolated.",
+    "mechanism": "guarded_update solves the candidate QP before rejecting the absent continuation certificate; nominal_rate_limit updates previous_reference and successful solve updates previous_a. No transactional rollback occurs. These histories enter future rate/slew bounds and the QP objective; OSQP warm-start state also changes.",
+    "mutated_controller_variables": [
+      "AccelerationHOCBFQP.previous_reference",
+      "AccelerationHOCBFQP.previous_a"
+    ],
+    "source_refs": [
+      {
+        "file": "core/hocbf_qp.py",
+        "line": 207,
+        "source": "    try:solution=solver.solve(states,obstacles,new_delta,u_ref)"
+      },
+      {
+        "file": "core/hocbf_qp.py",
+        "line": 209,
+        "source": "    if continuation_check is None:return reject('Continuing feasibility certificate is required')"
+      },
+      {
+        "file": "core/hocbf_qp.py",
+        "line": 299,
+        "source": "        reference=self.nominal_rate_limit(u_ref)"
+      },
+      {
+        "file": "core/hocbf_qp.py",
+        "line": 301,
+        "source": "        self.previous_a=answer.u.copy();return answer"
+      },
+      {
+        "file": "core/hocbf_qp.py",
+        "line": 310,
+        "source": "        self.previous_reference=out.copy();return out"
+      }
+    ]
+  },
+  "status": "complete",
+  "test_method": {
+    "all_zero_difference_convention": "p=1",
+    "alternative": "two-sided",
+    "method": "auto",
+    "no_adjustment_applied_to_new_tests": true,
+    "original_global_Holm_family_unchanged": 279,
+    "pairing": [
+      "seed",
+      "prompt_id",
+      "scene_id"
+    ],
+    "zero_method": "wilcox"
+  },
+  "training_audit": {
+    "all_parameters_finite": true,
+    "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+    "checkpoint_sha256": "8a619194a098bf436772c89b95da38c5cadec5e4fdfbf00c448b58aa13a3bd40",
+    "final_topology_loss": 0.00016268048784695566,
+    "initial_trainable_names": [
+      "actor.bias",
+      "actor.weight",
+      "adapter.layers.0.bias",
+      "adapter.layers.0.weight",
+      "adapter.layers.1.bias",
+      "adapter.layers.1.weight",
+      "critic.0.bias",
+      "critic.0.weight",
+      "critic.2.bias",
+      "critic.2.weight",
+      "episode_critic.0.bias",
+      "episode_critic.0.weight",
+      "episode_critic.2.bias",
+      "episode_critic.2.weight",
+      "fusion.0.bias",
+      "fusion.0.weight",
+      "goal_actor.weight",
+      "log_std",
+      "proprio.0.bias",
+      "proprio.0.weight",
+      "proprio.1.bias",
+      "proprio.1.weight",
+      "semantic_head.bias",
+      "semantic_head.weight",
+      "voxel.attention.in_proj_bias",
+      "voxel.attention.in_proj_weight",
+      "voxel.attention.out_proj.bias",
+      "voxel.attention.out_proj.weight",
+      "voxel.ff.0.bias",
+      "voxel.ff.0.weight",
+      "voxel.ff.2.bias",
+      "voxel.ff.2.weight",
+      "voxel.neighbor.bias",
+      "voxel.neighbor.weight",
+      "voxel.norm.bias",
+      "voxel.norm.weight",
+      "voxel.norm2.bias",
+      "voxel.norm2.weight",
+      "voxel.output.bias",
+      "voxel.output.weight",
+      "voxel.ray.bias",
+      "voxel.ray.weight",
+      "voxel.token_type",
+      "z_condition.bias",
+      "z_condition.weight"
+    ],
+    "maximum_postprojection_null_Frobenius_norm": 5.5867670073103835e-08,
+    "navigation_pair_updates": 160,
+    "parameter_L2_changes": {
+      "actor.bias": 0.07213573340231924,
+      "actor.weight": 0.38765014414206034,
+      "actuator.weight_head.bias": 0.0,
+      "actuator.weight_head.weight": 0.0,
+      "adapter.layers.0.bias": 0.3820752027793501,
+      "adapter.layers.0.weight": 7.429125625561272,
+      "adapter.layers.1.bias": 0.011883087063767377,
+      "adapter.layers.1.weight": 1.7823523489781217,
+      "critic.0.bias": 1.091763690436003,
+      "critic.0.weight": 9.310855894597845,
+      "critic.2.bias": 0.3184182196855545,
+      "critic.2.weight": 2.467909738364954,
+      "episode_critic.0.bias": 0.0,
+      "episode_critic.0.weight": 0.0,
+      "episode_critic.2.bias": 0.0,
+      "episode_critic.2.weight": 0.0,
+      "exploration_scale": 0.7999994605779648,
+      "fusion.0.bias": 0.18629407699230177,
+      "fusion.0.weight": 4.302810200339159,
+      "goal_actor.weight": 0.7095585466719122,
+      "log_std": 0.2400502085197009,
+      "margin.bias": 0.0,
+      "margin.weight": 0.0,
+      "proprio.0.bias": 0.12888674796642735,
+      "proprio.0.weight": 0.27940585582675176,
+      "proprio.1.bias": 0.13049697939018476,
+      "proprio.1.weight": 1.3534557176648356,
+      "semantic_head.bias": 0.30504499953105674,
+      "semantic_head.weight": 0.3850302472728212,
+      "training_anchor_contexts": 0.0,
+      "voxel.attention.in_proj_bias": 0.45802478474186636,
+      "voxel.attention.in_proj_weight": 3.650462495073412,
+      "voxel.attention.out_proj.bias": 0.10627400840581702,
+      "voxel.attention.out_proj.weight": 1.266207443058887,
+      "voxel.ff.0.bias": 0.202707869478926,
+      "voxel.ff.0.weight": 2.181320234082411,
+      "voxel.ff.2.bias": 0.10349439411685599,
+      "voxel.ff.2.weight": 2.050234054425273,
+      "voxel.neighbor.bias": 0.21481260589846835,
+      "voxel.neighbor.weight": 1.1742174808565053,
+      "voxel.norm.bias": 0.11328273455115541,
+      "voxel.norm.weight": 0.17480434843614415,
+      "voxel.norm2.bias": 0.0834118421485368,
+      "voxel.norm2.weight": 0.1396992852065977,
+      "voxel.output.bias": 0.10100836645936469,
+      "voxel.output.weight": 1.2837110012719288,
+      "voxel.ray.bias": 0.1348816931162869,
+      "voxel.ray.weight": 0.3985584657758452,
+      "voxel.token_type": 0.2536487001774187,
+      "z_condition.bias": 0.004710972477604071,
+      "z_condition.weight": 0.3229717845019984
+    },
+    "projection_calls": 6874,
+    "projection_ranks": [
+      2
+    ],
+    "semantic_updates": [
+      {
+        "collection_age": 11,
+        "epochs": 6,
+        "kl": 0.030098075047135353,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 23,
+        "epochs": 6,
+        "kl": 0.19951610267162323,
+        "step_scales": [
+          1.0,
+          0.5,
+          0.25,
+          0.125,
+          0.125,
+          0.0078125
+        ]
+      },
+      {
+        "collection_age": 35,
+        "epochs": 6,
+        "kl": 0.1989748626947403,
+        "step_scales": [
+          1.0,
+          1.0,
+          0.25,
+          0.0625,
+          0.03125,
+          0.015625
+        ]
+      },
+      {
+        "collection_age": 47,
+        "epochs": 6,
+        "kl": 0.19957590103149414,
+        "step_scales": [
+          1.0,
+          0.5,
+          0.25,
+          0.03125,
+          0.015625,
+          0.0
+        ]
+      },
+      {
+        "collection_age": 59,
+        "epochs": 6,
+        "kl": 0.1996600180864334,
+        "step_scales": [
+          1.0,
+          1.0,
+          0.125,
+          0.0625,
+          0.03125,
+          0.0
+        ]
+      },
+      {
+        "collection_age": 71,
+        "epochs": 6,
+        "kl": 0.1984950304031372,
+        "step_scales": [
+          1.0,
+          0.5,
+          0.25,
+          0.125,
+          0.0625,
+          0.03125
+        ]
+      },
+      {
+        "collection_age": 83,
+        "epochs": 6,
+        "kl": 0.17629198729991913,
+        "step_scales": [
+          1.0,
+          1.0,
+          0.25,
+          0.25,
+          0.5,
+          0.0625
+        ]
+      },
+      {
+        "collection_age": 95,
+        "epochs": 6,
+        "kl": 0.10941895097494125,
+        "step_scales": [
+          1.0,
+          1.0,
+          0.5,
+          0.25,
+          0.125,
+          0.0625
+        ]
+      },
+      {
+        "collection_age": 107,
+        "epochs": 6,
+        "kl": 0.04225355014204979,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          0.0625,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "collection_age": 119,
+        "epochs": 6,
+        "kl": 0.003555257571861148,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 131,
+        "epochs": 6,
+        "kl": 0.0025603973772376776,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 143,
+        "epochs": 6,
+        "kl": 0.0022855347488075495,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 155,
+        "epochs": 6,
+        "kl": 0.0018590142717584968,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 167,
+        "epochs": 6,
+        "kl": 0.0028139979112893343,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 179,
+        "epochs": 6,
+        "kl": 0.0021949929650872946,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 191,
+        "epochs": 6,
+        "kl": 0.0014425171539187431,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 203,
+        "epochs": 6,
+        "kl": 0.0011323891812935472,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 215,
+        "epochs": 6,
+        "kl": 0.001006611273624003,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 227,
+        "epochs": 6,
+        "kl": 0.0015871733194217086,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 239,
+        "epochs": 6,
+        "kl": 0.0006260779337026179,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 251,
+        "epochs": 6,
+        "kl": 0.0005623844335786998,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 263,
+        "epochs": 6,
+        "kl": 0.0018975883722305298,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 275,
+        "epochs": 6,
+        "kl": 0.005349851679056883,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 287,
+        "epochs": 6,
+        "kl": 0.0019564167596399784,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 299,
+        "epochs": 6,
+        "kl": 0.0015930085210129619,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "collection_age": 311,
+        "epochs": 6,
+        "kl": 0.0010221912525594234,
+        "step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "training_episodes": 320,
+    "training_plus_final_dev_wall_seconds": 699.618439333979,
+    "training_wall_seconds_reported": 1006.9547046250664
+  }
+}

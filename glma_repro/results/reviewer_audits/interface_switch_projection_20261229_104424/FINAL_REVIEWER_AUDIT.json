@@ -1,0 +1,624 @@
+{
+  "artifact_root": "results/reviewer_audits/interface_switch_projection_20261229_104424",
+  "early_switch": {
+    "result": {
+      "AAS": {
+        "SD": 0.046861665942035766,
+        "mean": 0.2338737941399341,
+        "n": 50
+      },
+      "AAS_definition": "Canonical complete-episode AAS with locked M36 map and final accepted prompt; no recalibration.",
+      "CR": {
+        "SD": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "QP_terminations": 0,
+      "SCS": {
+        "SD": 0.012016615925882112,
+        "mean": 0.9700311733439068,
+        "n": 50
+      },
+      "SR": {
+        "SD": 0.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "accepted": 0,
+      "action_repeat": 4,
+      "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+      "checkpoint": "results/m3_full/training/GLMA-Full__hocbf/checkpoint.pt",
+      "checkpoint_sha256": "0f23edfe630c4d74b9b9f3f7af5572ab0784bc135ae5157ee84719e00fd3bf5a",
+      "dt": 0.02,
+      "guard_semantics": "Original API and continuation checks unchanged; rejected candidate-QP proposals are not episode QP terminations.",
+      "max_physics_steps": 1400,
+      "rejected": 50,
+      "rejection_reasons": {
+        "Theorem 2 pre-update clearance slack failed": 50
+      },
+      "total_proposals": 50,
+      "tracking_violations": 0,
+      "trigger_step": 148,
+      "triggered_episodes": 50,
+      "wall_seconds": 63.14166525006294
+    },
+    "timing": {
+      "max_steps": 653,
+      "median_episode_seconds": 12.15,
+      "median_episode_steps": 607.5,
+      "min_steps": 541,
+      "n": 50,
+      "new_trigger_seconds": 2.96,
+      "new_trigger_step": 148,
+      "old_trigger_seconds": 14.0,
+      "old_trigger_step": 700,
+      "old_triggered": 0,
+      "rule": "floor to a policy boundary of 25% of the archived 50-episode median; fixed before this test."
+    }
+  },
+  "important_boundaries": [
+    "Early-switch safety is rejection-only: no accepted online switch was demonstrated.",
+    "The default API also requires an explicit continuation-feasibility certificate if earlier guard checks pass; none was fabricated for this experiment.",
+    "Latent-scale measurements are descriptive and do not isolate a causal scale effect."
+  ],
+  "integrity": {
+    "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+    "manuscript_tex_pdf_and_supplement_unchanged": true,
+    "old_result_files_unchanged": 10032,
+    "protected_files_unchanged": 8
+  },
+  "latent_scale": {
+    "beta_0.5": {
+      "SD_raw_norm": 0.041925545781850815,
+      "available": true,
+      "beta": 0.5,
+      "centered_feature_std_max": 0.09565898030996323,
+      "centered_feature_std_min": 0.02479081228375435,
+      "checkpoint_sha256": "2fff7bfe94f7cb1d70da180550458c5e157e29dc981b1bcb3418b314b67dc2ed",
+      "contexts": "Same 50 paired held-out seed/prompt/scene contexts",
+      "latent_dim": 32,
+      "mean_conditioned_norm": 5.512688159942627,
+      "mean_norm_over_sqrt_dim": 0.03613509610295296,
+      "mean_raw_norm": 0.20441097021102905,
+      "mean_raw_norm_ratio_to_default": 0.6216635371525159,
+      "raw_feature_std_max": 0.0469023622572422,
+      "raw_feature_std_min": 0.02567359246313572
+    },
+    "beta_2.0": {
+      "SD_raw_norm": 0.1658949851989746,
+      "available": true,
+      "beta": 2.0,
+      "centered_feature_std_max": 0.22662030160427094,
+      "centered_feature_std_min": 0.09288541972637177,
+      "checkpoint_sha256": "576f2175c131f0a0df0d2db5e98c61d15c27d64bd1f10b1c472f3d1116a0b9cd",
+      "contexts": "Same 50 paired held-out seed/prompt/scene contexts",
+      "latent_dim": 32,
+      "mean_conditioned_norm": 5.73963737487793,
+      "mean_norm_over_sqrt_dim": 0.09233000129461288,
+      "mean_raw_norm": 0.5222973823547363,
+      "mean_raw_norm_ratio_to_default": 1.5884335259743632,
+      "raw_feature_std_max": 0.12827809154987335,
+      "raw_feature_std_min": 0.04700499400496483
+    },
+    "d16": {
+      "SD_raw_norm": 0.07554489374160767,
+      "available": true,
+      "beta": 1.0,
+      "centered_feature_std_max": 0.17505420744419098,
+      "centered_feature_std_min": 0.05965941771864891,
+      "checkpoint_sha256": "e559e23a9c7efce10c9cf500207c4d9dd24ac913aae44721226b8a8ea174f068",
+      "contexts": "Same 50 paired held-out seed/prompt/scene contexts",
+      "latent_dim": 16,
+      "mean_conditioned_norm": 3.794394016265869,
+      "mean_norm_over_sqrt_dim": 0.06544406712055206,
+      "mean_raw_norm": 0.26177626848220825,
+      "mean_raw_norm_ratio_to_default": 0.79612537839447,
+      "raw_feature_std_max": 0.0884891077876091,
+      "raw_feature_std_min": 0.029843388125300407
+    },
+    "d64": {
+      "SD_raw_norm": 0.07010997831821442,
+      "available": true,
+      "beta": 1.0,
+      "centered_feature_std_max": 0.09362293779850006,
+      "centered_feature_std_min": 0.035809338092803955,
+      "checkpoint_sha256": "0745c6e5bfea76c0fc3ca2b786392bd2f9d9e3ff0841f2580859e35029e8a859",
+      "contexts": "Same 50 paired held-out seed/prompt/scene contexts",
+      "latent_dim": 64,
+      "mean_conditioned_norm": 7.812850475311279,
+      "mean_norm_over_sqrt_dim": 0.031712938100099564,
+      "mean_raw_norm": 0.2537035048007965,
+      "mean_raw_norm_ratio_to_default": 0.7715741382159131,
+      "raw_feature_std_max": 0.04118511080741882,
+      "raw_feature_std_min": 0.016699062660336494
+    },
+    "d8": {
+      "SD_raw_norm": 0.09711317718029022,
+      "available": true,
+      "beta": 1.0,
+      "centered_feature_std_max": 0.31162500381469727,
+      "centered_feature_std_min": 0.08394822478294373,
+      "checkpoint_sha256": "25db852c2e15d1a0ecd018d9bc8bf9ca1df10b815cb0c59534e0b0cfd6b7741b",
+      "contexts": "Same 50 paired held-out seed/prompt/scene contexts",
+      "latent_dim": 8,
+      "mean_conditioned_norm": 2.889915704727173,
+      "mean_norm_over_sqrt_dim": 0.11031734198331833,
+      "mean_raw_norm": 0.3120245635509491,
+      "mean_raw_norm_ratio_to_default": 0.9489426798145839,
+      "raw_feature_std_max": 0.14644373953342438,
+      "raw_feature_std_min": 0.04838920384645462
+    },
+    "default_beta1_d32": {
+      "SD_raw_norm": 0.0808539167046547,
+      "available": true,
+      "beta": 1.0,
+      "centered_feature_std_max": 0.1423770934343338,
+      "centered_feature_std_min": 0.04890553653240204,
+      "checkpoint_sha256": "0f23edfe630c4d74b9b9f3f7af5572ab0784bc135ae5157ee84719e00fd3bf5a",
+      "contexts": "Same 50 paired held-out seed/prompt/scene contexts",
+      "latent_dim": 32,
+      "mean_conditioned_norm": 5.642270565032959,
+      "mean_norm_over_sqrt_dim": 0.058126453310251236,
+      "mean_raw_norm": 0.3288128674030304,
+      "mean_raw_norm_ratio_to_default": 1.0,
+      "raw_feature_std_max": 0.07556842267513275,
+      "raw_feature_std_min": 0.034335095435380936
+    }
+  },
+  "margin_interface": {
+    "LayerNorm_in_margin_path": false,
+    "initial_code_file_line": "core/hocbf_qp.py:241-242",
+    "input": "PRE-LayerNorm z_aff = F(s)",
+    "policy_normalization_file_line": "models/glma_policy.py:42-47",
+    "proposal_code_file_line": "core/hocbf_qp.py:256-257",
+    "std_diagnostic": {
+      "max": 0.09387313574552536,
+      "min": 0.0325891487300396,
+      "nontraining_cached_contexts": 896,
+      "scope": "Empirical feature std only; no LayerNorm multiplier is required for the implemented barrier interface."
+    }
+  },
+  "projection_ablation": {
+    "archived_Full": {
+      "AAS": {
+        "SD": 0.046861665942035766,
+        "mean": 0.2338737941399341,
+        "n": 50
+      },
+      "CR": {
+        "SD": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "QP_terminations": 0,
+      "SCS": {
+        "SD": 0.012016615925882112,
+        "mean": 0.9700311733439068,
+        "n": 50
+      },
+      "SR": {
+        "SD": 0.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "accepted": 0,
+      "rejected": 0,
+      "rejection_reasons": {},
+      "total_proposals": 0,
+      "tracking_violations": 0,
+      "triggered_episodes": 0
+    },
+    "design": "Both new arms share the actual frozen Stage1 trunk, neutral head, seed-7 Stage2 initialization, original 190-active-episode schedule and original PPO updater. Only the head projection callback differs. Original boundary RNG was unavailable, so comparisons to the archived Full additionally include a new matched projected control.",
+    "inference_scope": "One frozen trunk and one new Stage2 seed. Fifty paired evaluation seeds do not represent fifty training seeds. Raw p-values requested; separate four-endpoint Holm corrections also saved, without modifying the original 279-test family.",
+    "matched_projected": {
+      "evaluation": {
+        "AAS": {
+          "SD": 0.15578620306805685,
+          "mean": 0.14510783530118265,
+          "n": 50
+        },
+        "AAS_definition": "Canonical complete-episode AAS with locked M36 map and final accepted prompt; no recalibration.",
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 50
+        },
+        "QP_terminations": 0,
+        "SCS": {
+          "SD": 0.01260020550018816,
+          "mean": 0.9693440082106008,
+          "n": 50
+        },
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 50
+        },
+        "accepted": 0,
+        "action_repeat": 4,
+        "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+        "checkpoint": "results/reviewer_audits/interface_switch_projection_20261229_104424/B_projected_seed7/checkpoint.pt",
+        "checkpoint_sha256": "b4e3a27c494d3ca81f7024ce1b7598e1f5423c345e1209009f0be05f7942e86d",
+        "dt": 0.02,
+        "guard_semantics": "Original API and continuation checks unchanged; rejected candidate-QP proposals are not episode QP terminations.",
+        "max_physics_steps": 1400,
+        "rejected": 0,
+        "rejection_reasons": {},
+        "total_proposals": 0,
+        "tracking_violations": 0,
+        "trigger_step": null,
+        "triggered_episodes": 0,
+        "wall_seconds": 63.131889291107655
+      },
+      "training": {
+        "checkpoint_sha256": "b4e3a27c494d3ca81f7024ce1b7598e1f5423c345e1209009f0be05f7942e86d",
+        "fresh_stage2_wall_seconds": 306.79589966707863,
+        "frozen_nonhead_tensors_verified": 49,
+        "head_null_space_Frobenius_norm": 5.771276526388316e-08,
+        "head_weight_Frobenius_norm": 0.8000900244134896,
+        "new_training_episodes": 190,
+        "projection_rank": 2,
+        "reused_stage1_episodes": 130,
+        "semantic_updates": [
+          {
+            "age": 11,
+            "epochs": 6,
+            "kl": 0.19940976798534393,
+            "projection_enabled": true
+          },
+          {
+            "age": 23,
+            "epochs": 6,
+            "kl": 0.19937407970428467,
+            "projection_enabled": true
+          },
+          {
+            "age": 35,
+            "epochs": 6,
+            "kl": 0.19981856644153595,
+            "projection_enabled": true
+          },
+          {
+            "age": 47,
+            "epochs": 6,
+            "kl": 0.1999696046113968,
+            "projection_enabled": true
+          },
+          {
+            "age": 59,
+            "epochs": 6,
+            "kl": 0.1981545090675354,
+            "projection_enabled": true
+          },
+          {
+            "age": 71,
+            "epochs": 6,
+            "kl": 0.19940465688705444,
+            "projection_enabled": true
+          },
+          {
+            "age": 83,
+            "epochs": 6,
+            "kl": 0.17633377015590668,
+            "projection_enabled": true
+          },
+          {
+            "age": 95,
+            "epochs": 6,
+            "kl": 0.1108434870839119,
+            "projection_enabled": true
+          },
+          {
+            "age": 107,
+            "epochs": 6,
+            "kl": 0.04228667542338371,
+            "projection_enabled": true
+          },
+          {
+            "age": 119,
+            "epochs": 6,
+            "kl": 0.0003034987021237612,
+            "projection_enabled": true
+          },
+          {
+            "age": 131,
+            "epochs": 6,
+            "kl": 0.0009430919890291989,
+            "projection_enabled": true
+          },
+          {
+            "age": 143,
+            "epochs": 6,
+            "kl": 0.0008371242438443005,
+            "projection_enabled": true
+          },
+          {
+            "age": 155,
+            "epochs": 6,
+            "kl": 0.0006502041360363364,
+            "projection_enabled": true
+          },
+          {
+            "age": 167,
+            "epochs": 6,
+            "kl": 0.00036834890488535166,
+            "projection_enabled": true
+          },
+          {
+            "age": 179,
+            "epochs": 6,
+            "kl": 0.00040989115950651467,
+            "projection_enabled": true
+          }
+        ]
+      }
+    },
+    "paired_tests": {
+      "matched_projected_vs_archived_Full": {
+        "AAS": {
+          "mean_left_minus_right": -0.08876595883875145,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 0.0003908873525233503,
+          "p_two_sided_raw": 0.0001302957841744501
+        },
+        "CR": {
+          "mean_left_minus_right": 0.0,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 1.0,
+          "p_two_sided_raw": 1.0
+        },
+        "SCS": {
+          "mean_left_minus_right": -0.0006871651333062734,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 1.197761889670801e-10,
+          "p_two_sided_raw": 2.994404724177002e-11
+        },
+        "SR": {
+          "mean_left_minus_right": 0.0,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 1.0,
+          "p_two_sided_raw": 1.0
+        }
+      },
+      "without_vs_archived_Full": {
+        "AAS": {
+          "mean_left_minus_right": -0.3033720161085261,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 4.769567851781176e-09,
+          "p_two_sided_raw": 1.192391962945294e-09
+        },
+        "CR": {
+          "mean_left_minus_right": 0.0,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 1.0,
+          "p_two_sided_raw": 1.0
+        },
+        "SCS": {
+          "mean_left_minus_right": -0.00018141408482824417,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 1.0,
+          "p_two_sided_raw": 0.4547879869752496
+        },
+        "SR": {
+          "mean_left_minus_right": 0.0,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 1.0,
+          "p_two_sided_raw": 1.0
+        }
+      },
+      "without_vs_matched_projected": {
+        "AAS": {
+          "mean_left_minus_right": -0.2146060572697747,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 4.769567851781176e-09,
+          "p_two_sided_raw": 1.192391962945294e-09
+        },
+        "CR": {
+          "mean_left_minus_right": 0.0,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 1.0,
+          "p_two_sided_raw": 1.0
+        },
+        "SCS": {
+          "mean_left_minus_right": 0.0005057510484780292,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 0.06036193090368869,
+          "p_two_sided_raw": 0.020120643634562896
+        },
+        "SR": {
+          "mean_left_minus_right": 0.0,
+          "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+          "n": 50,
+          "p_Holm_four_endpoints": 1.0,
+          "p_two_sided_raw": 1.0
+        }
+      }
+    },
+    "projection_code_file_line": "train/train_ppo.py:287-291; callback at 299",
+    "without_projection": {
+      "evaluation": {
+        "AAS": {
+          "SD": 0.24715861036027445,
+          "mean": -0.06949822196859204,
+          "n": 50
+        },
+        "AAS_definition": "Canonical complete-episode AAS with locked M36 map and final accepted prompt; no recalibration.",
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 50
+        },
+        "QP_terminations": 0,
+        "SCS": {
+          "SD": 0.013946756641801051,
+          "mean": 0.9698497592590788,
+          "n": 50
+        },
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 50
+        },
+        "accepted": 0,
+        "action_repeat": 4,
+        "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+        "checkpoint": "results/reviewer_audits/interface_switch_projection_20261229_104424/B_without_projection_seed7/checkpoint.pt",
+        "checkpoint_sha256": "994e5c8513ef815521f19a8144c3ae396ee2b90461407b403eecb0abcf390a3b",
+        "dt": 0.02,
+        "guard_semantics": "Original API and continuation checks unchanged; rejected candidate-QP proposals are not episode QP terminations.",
+        "max_physics_steps": 1400,
+        "rejected": 0,
+        "rejection_reasons": {},
+        "total_proposals": 0,
+        "tracking_violations": 0,
+        "trigger_step": null,
+        "triggered_episodes": 0,
+        "wall_seconds": 66.5354227500502
+      },
+      "training": {
+        "checkpoint_sha256": "994e5c8513ef815521f19a8144c3ae396ee2b90461407b403eecb0abcf390a3b",
+        "fresh_stage2_wall_seconds": 303.6580111659132,
+        "frozen_nonhead_tensors_verified": 49,
+        "head_null_space_Frobenius_norm": 0.3324625175854769,
+        "head_weight_Frobenius_norm": 0.7227550177971923,
+        "new_training_episodes": 190,
+        "projection_rank": 2,
+        "reused_stage1_episodes": 130,
+        "semantic_updates": [
+          {
+            "age": 11,
+            "epochs": 6,
+            "kl": 0.19993191957473755,
+            "projection_enabled": false
+          },
+          {
+            "age": 23,
+            "epochs": 6,
+            "kl": 0.1998056024312973,
+            "projection_enabled": false
+          },
+          {
+            "age": 35,
+            "epochs": 6,
+            "kl": 0.1993618607521057,
+            "projection_enabled": false
+          },
+          {
+            "age": 47,
+            "epochs": 6,
+            "kl": 0.19973741471767426,
+            "projection_enabled": false
+          },
+          {
+            "age": 59,
+            "epochs": 6,
+            "kl": 0.1994631141424179,
+            "projection_enabled": false
+          },
+          {
+            "age": 71,
+            "epochs": 6,
+            "kl": 0.19976741075515747,
+            "projection_enabled": false
+          },
+          {
+            "age": 83,
+            "epochs": 6,
+            "kl": 0.17586632072925568,
+            "projection_enabled": false
+          },
+          {
+            "age": 95,
+            "epochs": 6,
+            "kl": 0.11108414083719254,
+            "projection_enabled": false
+          },
+          {
+            "age": 107,
+            "epochs": 6,
+            "kl": 0.04191881790757179,
+            "projection_enabled": false
+          },
+          {
+            "age": 119,
+            "epochs": 6,
+            "kl": 0.00020826426043640822,
+            "projection_enabled": false
+          },
+          {
+            "age": 131,
+            "epochs": 6,
+            "kl": 0.0005881239776499569,
+            "projection_enabled": false
+          },
+          {
+            "age": 143,
+            "epochs": 6,
+            "kl": 0.0012353180209174752,
+            "projection_enabled": false
+          },
+          {
+            "age": 155,
+            "epochs": 6,
+            "kl": 0.0010944381356239319,
+            "projection_enabled": false
+          },
+          {
+            "age": 167,
+            "epochs": 6,
+            "kl": 0.001988145988434553,
+            "projection_enabled": false
+          },
+          {
+            "age": 179,
+            "epochs": 6,
+            "kl": 0.0018364951247349381,
+            "projection_enabled": false
+          }
+        ]
+      }
+    }
+  },
+  "status": "complete",
+  "switch_vs_archived": {
+    "AAS": {
+      "mean_left_minus_right": 0.0,
+      "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+      "n": 50,
+      "p_Holm_four_endpoints": 1.0,
+      "p_two_sided_raw": 1.0
+    },
+    "CR": {
+      "mean_left_minus_right": 0.0,
+      "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+      "n": 50,
+      "p_Holm_four_endpoints": 1.0,
+      "p_two_sided_raw": 1.0
+    },
+    "SCS": {
+      "mean_left_minus_right": 0.0,
+      "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+      "n": 50,
+      "p_Holm_four_endpoints": 1.0,
+      "p_two_sided_raw": 1.0
+    },
+    "SR": {
+      "mean_left_minus_right": 0.0,
+      "method": "paired Wilcoxon signed-rank, scipy auto, zero_method wilcox; all-zero p=1",
+      "n": 50,
+      "p_Holm_four_endpoints": 1.0,
+      "p_two_sided_raw": 1.0
+    }
+  }
+}

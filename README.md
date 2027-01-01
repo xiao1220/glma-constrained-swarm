@@ -58,10 +58,30 @@ Run them in order. **Between the first and second commands**, generate the new b
 
 ## Cached encoders and omitted artifacts
 
-The verified cache files permit the production benchmark to run offline without executing external encoders. Public encoder identifiers recorded in the metadata include MiniLM (`nreimers/MiniLM-L6-H384-uncased`), wav2vec 2.0 (`facebook/wav2vec2-base-960h`), CLIP (`openai/clip-vit-base-patch16`), and RoBERTa-base (evaluation encoder). Lightweight original configs/tokenizer files and `assets/PRETRAINED_IDENTIFIERS.json` are supplied. Large pretrained weight files are not supplied. Re-extracting embeddings or running encoder-loading tests requires separately obtaining the exact original weights; no random/fallback embeddings are substituted. Some historical pilot/checkpoint unit tests also require omitted milestone fixtures and therefore cannot be claimed to pass in this minimal release without those fixtures. The no-rollout release verifier above requires neither those fixtures nor pretrained weights.
+The verified cache files permit the production benchmark to run offline without executing external encoders. Frozen encoder IDs recorded in `assets/encoder_manifest_m36.json` are `sentence-transformers/all-MiniLM-L6-v2`, `facebook/wav2vec2-base-960h`, `openai/clip-vit-base-patch16`, and `FacebookAI/roberta-base` (evaluation only). The text encoder's underlying configuration identifies `nreimers/MiniLM-L6-H384-uncased`; this is distinct from its full encoder identifier. Lightweight original configs/tokenizer files and `assets/PRETRAINED_IDENTIFIERS.json` are supplied. Large pretrained weight files are not supplied. Re-extracting embeddings or running encoder-loading tests requires separately obtaining the exact original weights; no random/fallback embeddings are substituted. Some historical pilot/checkpoint unit tests also require omitted milestone fixtures and therefore cannot be claimed to pass in this minimal release without those fixtures. The no-rollout release verifier above requires neither those fixtures nor pretrained weights.
 
 `ARTIFACT_PROVENANCE.json` lists omitted development scripts. Historical synthetic optimizer projections and obsolete manuscript-rewrite scripts are excluded; PPO sampling, procedural scenes, bootstrap resampling, and synthetic **unit-test fixtures** remain legitimate algorithm/test code. A static review cannot establish universal absence of all possible scientific defects; the release audit certifies the concrete hash, data, numerical and provenance checks it executes.
 
 ## Anonymous URL
 
-The manuscript currently uses supplementary-archive wording. A real neutral anonymous repository URL has not been supplied for this phase; no URL is invented and no old personal-initial URL is retained.
+Anonymous review URL: https://anonymous.4open.science/r/glma-constrained-swarm-2D1C . This local audit does not verify the remotely published snapshot.
+
+## Follow-up audit scripts and recorded findings
+
+The authentic scripts and all six final reviewer-audit JSON records are now packaged below. They are exact byte copies of the saved local sources and records; no experiment was run and no numerical observation was changed during packaging. These audits remain separate from the original main grid and its 279-test global Holm family. The main-grid seed-7 statement above does not describe the additional training seeds in these follow-up records.
+
+All paths in this table are relative to `glma_repro/results/reviewer_audits/`. Within a row, script basenames share the displayed directory prefix.
+
+| Audit | Exact script paths | Exact final record path |
+|---|---|---|
+| Original interface, early switching and seed-7 projection | `interface_switch_projection_20261229_104424/source_snapshots/run_m13_early_switch_executed.py`; `interface_switch_projection_20261229_104424/source_snapshots/run_m13_projection_ablation_executed.py` | `interface_switch_projection_20261229_104424/FINAL_REVIEWER_AUDIT.json` |
+| Three-seed frozen-trunk projection, guard and modality audits | `final_3traps_v2/scripts/run_stage2_seed.py`, `guard_and_modalities.py`, `summarize_v2.py`, `recover_completed_summaries.py`; `final_3traps_v2/source_snapshots/run_stage2_seed_executed.py` | `final_3traps_v2/FINAL_REVIEWER_AUDIT_V2.json` |
+| Matched one-phase joint ablation | `final_joint_ablation_v3/scripts/run_joint.py`, `joint_run_generated.py`, `resume_joint.py`, `finalize_v3.py` | `final_joint_ablation_v3/FINAL_REVIEWER_AUDIT_V3.json` |
+| Independent end-to-end seeds and saved-log physical diagnostics | `final_e2e_seeds_v4/scripts/run_seed.py`, `audit_saved_logs.py`, `finalize_v4.py` | `final_e2e_seeds_v4/FINAL_REVIEWER_AUDIT_V4.json` |
+| Saved-checkpoint mechanistic and interpolation diagnostics | `final_diag_v5/run_diagnostics.py` | `final_diag_v5/FINAL_REVIEWER_AUDIT_V5.json` |
+| Matched frozen-bundle swap and operational one-step switching | `final_causal_switch_v6/common.py`, `collect_archived.py`, `run_training.py`, `run_switching.py`, `validate_transaction.py`, `finalize_v6.py` | `final_causal_switch_v6/FINAL_REVIEWER_AUDIT_V6.json` |
+
+Shared entry points and helpers are `glma_repro/bench/run_m13_early_switch.py`, `glma_repro/bench/run_m13_projection_ablation.py`, and `glma_repro/bench/summarize_m13_reviewer_audits.py`. Source snapshots record the executed versions and are retained for provenance, not advertised as standalone entry points. Use the scripts' existing CLI arguments and the original repository layout, with `PYTHONPATH` set as in Setup.
+
+This lightweight follow-up package contains scripts and final JSON audit records only. Follow-up model weights, training continuation state, large intermediate logs and auxiliary per-episode audit files are excluded. Scripts that train, resume, collect checkpoint diagnostics or finalize intermediate outputs require the corresponding authentic prerequisites; the final JSON records can be inspected without executing them. Fresh reruns regenerate their own prerequisites and outputs. Do not overwrite archived observations or treat a historical resume/finalizer script as an automatic fresh-run launcher. No claim is made that the lightweight records alone permit every checkpoint-dependent follow-up to execute immediately.
+

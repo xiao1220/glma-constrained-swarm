@@ -1,0 +1,2472 @@
+{
+  "calibration_center_speed_m_s": 0.5888251901979505,
+  "continuous_modulation_400step": {
+    "11": {
+      "checkpoint_sha256": "bac5c98c769f5477c2f4dedad0ab2fcc6c73495a481ae6541587e447cca1d21a",
+      "elapsed_seconds": 4.995518999872729,
+      "interp_sweep_QP_failures": 0,
+      "interp_sweep_episodes": [
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.988002396701368,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.1280871682064398,
+          "a_tracking_mean": 0.01903110064743703,
+          "a_tracking_p95": 0.10773595092338023,
+          "alpha": 0.0,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 4.047414051752657,
+          "h_min": 0.35000000493533046,
+          "max_agent_dist": 4.100564461065112,
+          "mean_speed": 0.43300329841699664,
+          "normalized_jerk": 0.024345956673454128,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.724307902273722,
+          "return": 97.32940606943909,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.036443248799470994,
+            0.2513827547604111,
+            0.598604964106045
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.2299992555053905,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4741401431393673
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9862407779056628,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.12870151723821013,
+          "a_tracking_mean": 0.020394032122948776,
+          "a_tracking_p95": 0.11086070669012447,
+          "alpha": 0.25,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 3.903703176523833,
+          "h_min": 0.3500000049353922,
+          "max_agent_dist": 4.009792312099261,
+          "mean_speed": 0.450828377175481,
+          "normalized_jerk": 0.025424350085712484,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.6973565794760361,
+          "return": 101.41165199083807,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.059801236564584505,
+            0.17558997518098887,
+            0.5412489513038995
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.114262950490229,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4572531083915696
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9797548271411386,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.12947843666420517,
+          "a_tracking_mean": 0.024448508974300728,
+          "a_tracking_p95": 0.11765405903781878,
+          "alpha": 0.5,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 3.5251920803516867,
+          "h_min": 0.35000000493528116,
+          "max_agent_dist": 3.787106929744753,
+          "mean_speed": 0.49855955877740915,
+          "normalized_jerk": 0.02852733908962899,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.7589061051839963,
+          "return": 112.17202388696377,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.13234951275362394,
+            0.11091118489666614,
+            0.4282356601641849
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.1425783657468855,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4448334867799324
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.966892977462656,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.13122774565122206,
+          "a_tracking_mean": 0.032865320600849825,
+          "a_tracking_p95": 0.12501576934733663,
+          "alpha": 0.75,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 2.7863141266415754,
+          "h_min": 0.28584189894873385,
+          "max_agent_dist": 3.2587942364493903,
+          "mean_speed": 0.5923338773997695,
+          "normalized_jerk": 0.03461749483067129,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.7997734419768676,
+          "return": 133.22114218096112,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.30268563859030323,
+            0.07690178110154894,
+            0.2903360965716293
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.2254435333888978,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4450710590201903
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9627603875144073,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.13268892247208208,
+          "a_tracking_mean": 0.04042457458648897,
+          "a_tracking_p95": 0.12746203066998968,
+          "alpha": 1.0,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 2.031809116388077,
+          "h_min": 0.32551343584764386,
+          "max_agent_dist": 2.6052560129203943,
+          "mean_speed": 0.6876691802889704,
+          "normalized_jerk": 0.040444783540411436,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.8380825316999108,
+          "return": 154.79819237430726,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.49851155720747686,
+            0.06665307490878053,
+            0.19528595627503578
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.2113516804529354,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4530183883725725
+        }
+      ],
+      "interp_sweep_rho": 0.9999999999999999,
+      "interp_sweep_speed_span": 0.25466588187197375,
+      "interp_sweep_tracking_violations": 0,
+      "max_speed_m_s": 0.6876691802889704,
+      "min_speed_m_s": 0.43300329841699664,
+      "provenance": "new inference only; unchanged bench.run_m3.interpolation_sweep"
+    },
+    "19": {
+      "checkpoint_sha256": "d4663f817db9726a057abcb8ab55be45072484714009a8d4345c38bb3a81bc82",
+      "elapsed_seconds": 5.694699250161648,
+      "interp_sweep_QP_failures": 0,
+      "interp_sweep_episodes": [
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9869579425072234,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.12871225594691463,
+          "a_tracking_mean": 0.022793901367061407,
+          "a_tracking_p95": 0.11501335733938339,
+          "alpha": 0.0,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 4.087112413150533,
+          "h_min": 0.35000000493535,
+          "max_agent_dist": 4.15942118406702,
+          "mean_speed": 0.42903553244080656,
+          "normalized_jerk": 0.026673161785207733,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.7339809340192005,
+          "return": 96.2026529813963,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.8018612892717091,
+            0.2949657895209589,
+            0.06291312459391318
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.1876913751475513,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.483928209791422
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9861038924808528,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.1287907457652754,
+          "a_tracking_mean": 0.023249457342071008,
+          "a_tracking_p95": 0.11492673772365569,
+          "alpha": 0.25,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 4.007208263113458,
+          "h_min": 0.3500000049352723,
+          "max_agent_dist": 4.065346434692443,
+          "mean_speed": 0.43873292595661134,
+          "normalized_jerk": 0.027181935147263626,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.8846116624772549,
+          "return": 98.47182449043395,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.7484031650175348,
+            0.24006725033982054,
+            0.08103917073543035
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.6619472820311785,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4716322919390783
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9860711410419273,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.1289431401443661,
+          "a_tracking_mean": 0.022869919040222467,
+          "a_tracking_p95": 0.11558895825349222,
+          "alpha": 0.5,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 3.9924864390398183,
+          "h_min": 0.3500000049353815,
+          "max_agent_dist": 4.051868322186836,
+          "mean_speed": 0.4402410538080327,
+          "normalized_jerk": 0.0271552485705012,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.831418780144304,
+          "return": 98.88995171218608,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.6120787136704112,
+            0.18159894975963348,
+            0.12971435420888952
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.4939515633741394,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4583673228300764
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9886129984871816,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.12841104293939828,
+          "a_tracking_mean": 0.020079607744425347,
+          "a_tracking_p95": 0.1104850040232093,
+          "alpha": 0.75,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 4.215335566895531,
+          "h_min": 0.35000000493535444,
+          "max_agent_dist": 4.256874898241718,
+          "mean_speed": 0.41205014592906436,
+          "normalized_jerk": 0.0250720961378407,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.9487213514512405,
+          "return": 92.56220672118675,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.3941587104883262,
+            0.14120576467093598,
+            0.23114187983110762
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.957755497773178,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.448168736016848
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9904742398878367,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.12749053881116154,
+          "a_tracking_mean": 0.01737330692114074,
+          "a_tracking_p95": 0.10115975042460455,
+          "alpha": 1.0,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 4.50381876440242,
+          "h_min": 0.35000000493536376,
+          "max_agent_dist": 4.5315504063535474,
+          "mean_speed": 0.37568809845666334,
+          "normalized_jerk": 0.02286066724231997,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.6816948135383427,
+          "return": 84.37553519403151,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.2273000362131239,
+            0.12414767694802722,
+            0.35596900375321044
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.129902297165245,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4433438704209454
+        }
+      ],
+      "interp_sweep_rho": -0.6,
+      "interp_sweep_speed_span": 0.06455295535136935,
+      "interp_sweep_tracking_violations": 0,
+      "max_speed_m_s": 0.4402410538080327,
+      "min_speed_m_s": 0.37568809845666334,
+      "provenance": "new inference only; unchanged bench.run_m3.interpolation_sweep"
+    },
+    "7": {
+      "checkpoint_sha256": "0f23edfe630c4d74b9b9f3f7af5572ab0784bc135ae5157ee84719e00fd3bf5a",
+      "interp_sweep_QP_failures": 0,
+      "interp_sweep_episodes": [
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9821129596156084,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.12945958235985533,
+          "a_tracking_mean": 0.02351918150723674,
+          "a_tracking_p95": 0.11963605044501047,
+          "alpha": 0.0,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 3.7277940652070223,
+          "h_min": 0.3500000049353278,
+          "max_agent_dist": 3.921697724732531,
+          "mean_speed": 0.4736118090662878,
+          "normalized_jerk": 0.028493954328514638,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.7652871549362317,
+          "return": 106.41098893791568,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.02281362501816074,
+            0.15656078140549284,
+            0.20207104658706249
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.252059779711999,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4536329242562924
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9795977250047179,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.13004252686863765,
+          "a_tracking_mean": 0.02494517781526803,
+          "a_tracking_p95": 0.1212215357898222,
+          "alpha": 0.25,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 3.605650802955747,
+          "h_min": 0.35000000493525985,
+          "max_agent_dist": 3.8656544160106936,
+          "mean_speed": 0.488960613074401,
+          "normalized_jerk": 0.02969873703734547,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.8689812355441973,
+          "return": 109.88384516597011,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.03517699724172919,
+            0.10339270753257242,
+            0.11451780364422678
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.5208282499806955,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4424200933377025
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9738551597259391,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.13053584521728379,
+          "a_tracking_mean": 0.027961845579316972,
+          "a_tracking_p95": 0.12445903800393167,
+          "alpha": 0.5,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 3.3302602236765466,
+          "h_min": 0.3071589637284511,
+          "max_agent_dist": 3.7229165180710546,
+          "mean_speed": 0.5238170757788102,
+          "normalized_jerk": 0.03194196744530568,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.8405631210189313,
+          "return": 117.71955294346922,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.09810362235409684,
+            0.06961783829861522,
+            0.06169881370088955
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.3127456288784742,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4371396404657468
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9638183748861027,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.13230522574077444,
+          "a_tracking_mean": 0.035524715890272306,
+          "a_tracking_p95": 0.12728877225664983,
+          "alpha": 0.75,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 2.6363184677713187,
+          "h_min": 0.26095681701491014,
+          "max_agent_dist": 3.200048786981139,
+          "mean_speed": 0.6114934668704926,
+          "normalized_jerk": 0.037417270764977445,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.8169201971031725,
+          "return": 137.50398808667376,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.2863324522029768,
+            0.06570950180308216,
+            0.050753333486300255
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.276643844670616,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.444414699095713
+        },
+        {
+          "AAS": null,
+          "CR": 0.0,
+          "SCS": 0.9615779524303132,
+          "SR": 0.0,
+          "a_slew_max": 0.8,
+          "a_track_margin": 0.5,
+          "a_tracking_max": 0.13274651032601684,
+          "a_tracking_mean": 0.04204940110066363,
+          "a_tracking_p95": 0.12853224108553582,
+          "alpha": 1.0,
+          "collision_reason": null,
+          "failure_reason": null,
+          "goal_distance_mean": 1.948481283469254,
+          "h_min": 0.3043995302581906,
+          "max_agent_dist": 2.5454648262388067,
+          "mean_speed": 0.69800534095629,
+          "normalized_jerk": 0.04196959514200806,
+          "per_agent_arrival_rate": 0.0,
+          "prompt_id": 2,
+          "qp_latency_ms": 0.8763258496765047,
+          "return": 157.18743507515146,
+          "scene_id": "hospital_wards_0",
+          "semantic_weights": [
+            0.487271228529671,
+            0.07576937599619185,
+            0.05686009106007896
+          ],
+          "shield_failure": false,
+          "shield_space": "acceleration",
+          "step_latency_ms": 2.3400298145134,
+          "steps": 400,
+          "tracking_bound_violations": 0,
+          "vertical_clearance": 1.4546534687787274
+        }
+      ],
+      "interp_sweep_rho": 0.9999999999999999,
+      "interp_sweep_speed_span": 0.22439353189000216,
+      "interp_sweep_tracking_violations": 0,
+      "max_speed_m_s": 0.69800534095629,
+      "min_speed_m_s": 0.4736118090662878,
+      "provenance": "archived GLMA-Full__hocbf summary, not rerun"
+    }
+  },
+  "heldout_physical_descriptors": {
+    "11": {
+      "max_minus_min_prompt_mean": {
+        "RMS_position_difference_jerk_m_s3": 0.09501284321281706,
+        "height_m": 0.04079772945664173,
+        "speed_m_s": 0.0752136862776136
+      },
+      "n": 50,
+      "overall": {
+        "AAS": {
+          "SD": 0.1705189432594015,
+          "max": 0.2898327834401457,
+          "mean": 0.1733033029132936,
+          "min": -0.28668183848819107,
+          "n": 50
+        },
+        "RMS_position_difference_jerk_m_s3": {
+          "SD": 0.05026955351260084,
+          "max": 0.5176377759296945,
+          "mean": 0.4198617706309083,
+          "min": 0.34814527096130915,
+          "n": 50
+        },
+        "height_m": {
+          "SD": 0.021693128070830216,
+          "max": 1.5350795658982952,
+          "mean": 1.5020007357126561,
+          "min": 1.4625510231974668,
+          "n": 50
+        },
+        "speed_m_s": {
+          "SD": 0.039694255891143705,
+          "max": 0.71964643145065,
+          "mean": 0.636847203287804,
+          "min": 0.5967578283650883,
+          "n": 50
+        }
+      },
+      "overall_speed_minus_calibration_center_m_s": 0.04802201308985343,
+      "per_prompt": {
+        "12": {
+          "RMS_position_difference_jerk_m_s3": {
+            "SD": 0.024559094839573754,
+            "max": 0.5176377759296945,
+            "mean": 0.4773200583421877,
+            "min": 0.4590417463292371,
+            "n": 18
+          },
+          "height_m": {
+            "SD": 0.013046639539674517,
+            "max": 1.4934445061611563,
+            "mean": 1.4803928204271213,
+            "min": 1.4625510231974668,
+            "n": 18
+          },
+          "speed_m_s": {
+            "SD": 0.03375255934939372,
+            "max": 0.71964643145065,
+            "mean": 0.6798445876923486,
+            "min": 0.6274674639671015,
+            "n": 18
+          }
+        },
+        "13": {
+          "RMS_position_difference_jerk_m_s3": {
+            "SD": 0.023359194160081094,
+            "max": 0.42636139145526525,
+            "mean": 0.3921599561438514,
+            "min": 0.36918762336586447,
+            "n": 17
+          },
+          "height_m": {
+            "SD": 0.014066870718189895,
+            "max": 1.5350795658982952,
+            "mean": 1.521190549883763,
+            "min": 1.5029265303431336,
+            "n": 17
+          },
+          "speed_m_s": {
+            "SD": 0.014765321072989286,
+            "max": 0.6391456839064946,
+            "mean": 0.6197467096886413,
+            "min": 0.6073391372578073,
+            "n": 17
+          }
+        },
+        "14": {
+          "RMS_position_difference_jerk_m_s3": {
+            "SD": 0.028301199501693755,
+            "max": 0.41661354719321575,
+            "mean": 0.38230721512937066,
+            "min": 0.34814527096130915,
+            "n": 15
+          },
+          "height_m": {
+            "SD": 0.012167380155603461,
+            "max": 1.5170015874275051,
+            "mean": 1.5061817779947095,
+            "min": 1.4895239827063342,
+            "n": 15
+          },
+          "speed_m_s": {
+            "SD": 0.006171762078231641,
+            "max": 0.6127299843574447,
+            "mean": 0.604630901414735,
+            "min": 0.5967578283650883,
+            "n": 15
+          }
+        }
+      },
+      "per_prompt_ordering_low_to_high": {
+        "RMS_position_difference_jerk_m_s3": [
+          14,
+          13,
+          12
+        ],
+        "height_m": [
+          12,
+          14,
+          13
+        ],
+        "speed_m_s": [
+          14,
+          13,
+          12
+        ]
+      },
+      "per_prompt_speed_minus_calibration_center_m_s": {
+        "12": 0.09101939749439802,
+        "13": 0.030921519490690774,
+        "14": 0.015805711216784424
+      }
+    },
+    "19": {
+      "max_minus_min_prompt_mean": {
+        "RMS_position_difference_jerk_m_s3": 0.011929159553595664,
+        "height_m": 0.04091648537249992,
+        "speed_m_s": 0.020981075718077835
+      },
+      "n": 50,
+      "overall": {
+        "AAS": {
+          "SD": 0.02975865732520336,
+          "max": -0.2242789419824684,
+          "mean": -0.25197515056798236,
+          "min": -0.29695532454490414,
+          "n": 50
+        },
+        "RMS_position_difference_jerk_m_s3": {
+          "SD": 0.006406876469090208,
+          "max": 0.15723117578468065,
+          "mean": 0.14468333833022615,
+          "min": 0.13462960852919503,
+          "n": 50
+        },
+        "height_m": {
+          "SD": 0.018915882866019383,
+          "max": 1.527599898787678,
+          "mean": 1.499768060921164,
+          "min": 1.4722987294355783,
+          "n": 50
+        },
+        "speed_m_s": {
+          "SD": 0.013134972177273599,
+          "max": 0.3643003458361196,
+          "mean": 0.3424546420574732,
+          "min": 0.3223069468184194,
+          "n": 50
+        }
+      },
+      "overall_speed_minus_calibration_center_m_s": -0.24637054814047732,
+      "per_prompt": {
+        "12": {
+          "RMS_position_difference_jerk_m_s3": {
+            "SD": 0.004357731008163063,
+            "max": 0.14527746510071576,
+            "mean": 0.13876803712845054,
+            "min": 0.13462960852919503,
+            "n": 18
+          },
+          "height_m": {
+            "SD": 0.004005170435550857,
+            "max": 1.4824493049207692,
+            "mean": 1.4773878286962034,
+            "min": 1.4722987294355783,
+            "n": 18
+          },
+          "speed_m_s": {
+            "SD": 0.006433694788937934,
+            "max": 0.33762227977047227,
+            "mean": 0.3305190560906238,
+            "min": 0.3223069468184194,
+            "n": 18
+          }
+        },
+        "13": {
+          "RMS_position_difference_jerk_m_s3": {
+            "SD": 0.0037220013897035047,
+            "max": 0.15210803281530264,
+            "mean": 0.14564025282167672,
+            "min": 0.14294344331615777,
+            "n": 17
+          },
+          "height_m": {
+            "SD": 0.008435030899102823,
+            "max": 1.527599898787678,
+            "mean": 1.5183043140687034,
+            "min": 1.5081011503666193,
+            "n": 17
+          },
+          "speed_m_s": {
+            "SD": 0.010464596247331351,
+            "max": 0.3581960451045969,
+            "mean": 0.34711100683011237,
+            "min": 0.33417740661369427,
+            "n": 17
+          }
+        },
+        "14": {
+          "RMS_position_difference_jerk_m_s3": {
+            "SD": 0.004463961823037224,
+            "max": 0.15723117578468065,
+            "mean": 0.1506971966820462,
+            "min": 0.145998807599108,
+            "n": 15
+          },
+          "height_m": {
+            "SD": 0.007327640774889029,
+            "max": 1.5134721762854249,
+            "mean": 1.5056165860239055,
+            "min": 1.4962454664270337,
+            "n": 15
+          },
+          "speed_m_s": {
+            "SD": 0.011457689169668148,
+            "max": 0.3643003458361196,
+            "mean": 0.35150013180870165,
+            "min": 0.33713023474391396,
+            "n": 15
+          }
+        }
+      },
+      "per_prompt_ordering_low_to_high": {
+        "RMS_position_difference_jerk_m_s3": [
+          12,
+          13,
+          14
+        ],
+        "height_m": [
+          12,
+          14,
+          13
+        ],
+        "speed_m_s": [
+          12,
+          13,
+          14
+        ]
+      },
+      "per_prompt_speed_minus_calibration_center_m_s": {
+        "12": -0.2583061341073267,
+        "13": -0.24171418336783818,
+        "14": -0.2373250583892489
+      }
+    },
+    "7": {
+      "max_minus_min_prompt_mean": {
+        "RMS_position_difference_jerk_m_s3": 0.07792347045069131,
+        "height_m": 0.04001956468856105,
+        "speed_m_s": 0.05458648076082706
+      },
+      "n": 50,
+      "overall": {
+        "AAS": {
+          "SD": 0.046861665942035766,
+          "max": 0.29553817119617654,
+          "mean": 0.2338737941399341,
+          "min": 0.14356987423114626,
+          "n": 50
+        },
+        "RMS_position_difference_jerk_m_s3": {
+          "SD": 0.04101345650101562,
+          "max": 0.4926175150504364,
+          "mean": 0.4136084979791417,
+          "min": 0.36003016900687135,
+          "n": 50
+        },
+        "height_m": {
+          "SD": 0.025071660995575912,
+          "max": 1.5439563203115823,
+          "mean": 1.5082261004227735,
+          "min": 1.4657584281862417,
+          "n": 50
+        },
+        "speed_m_s": {
+          "SD": 0.03501233252115901,
+          "max": 0.7134022351797971,
+          "mean": 0.6377657906358257,
+          "min": 0.5931416706837483,
+          "n": 50
+        }
+      },
+      "overall_speed_minus_calibration_center_m_s": 0.04894060043787518,
+      "per_prompt": {
+        "12": {
+          "RMS_position_difference_jerk_m_s3": {
+            "SD": 0.021170409908302882,
+            "max": 0.4926175150504364,
+            "mean": 0.4593982443915057,
+            "min": 0.4404578136416676,
+            "n": 18
+          },
+          "height_m": {
+            "SD": 0.018915434477557933,
+            "max": 1.511398848286517,
+            "mean": 1.4888425726680945,
+            "min": 1.4657584281862417,
+            "n": 18
+          },
+          "speed_m_s": {
+            "SD": 0.03320926225776445,
+            "max": 0.7134022351797971,
+            "mean": 0.67175709338633,
+            "min": 0.6241155926498657,
+            "n": 18
+          }
+        },
+        "13": {
+          "RMS_position_difference_jerk_m_s3": {
+            "SD": 0.021040064811818856,
+            "max": 0.4120017952496001,
+            "mean": 0.38147477394081436,
+            "min": 0.36003016900687135,
+            "n": 17
+          },
+          "height_m": {
+            "SD": 0.019503186568716212,
+            "max": 1.5439563203115823,
+            "mean": 1.5288621373566555,
+            "min": 1.5030902444409844,
+            "n": 17
+          },
+          "speed_m_s": {
+            "SD": 0.018391621115946683,
+            "max": 0.6391879246078741,
+            "mean": 0.617170612625503,
+            "min": 0.5931416706837483,
+            "n": 17
+          }
+        },
+        "14": {
+          "RMS_position_difference_jerk_m_s3": {
+            "SD": 0.02279791384804063,
+            "max": 0.4240466350159788,
+            "mean": 0.39507902286107577,
+            "min": 0.3694314437385612,
+            "n": 15
+          },
+          "height_m": {
+            "SD": 0.01818502964375661,
+            "max": 1.5267692938295243,
+            "mean": 1.5080988252033225,
+            "min": 1.484376562173927,
+            "n": 15
+          },
+          "speed_m_s": {
+            "SD": 0.015427167252702783,
+            "max": 0.6371693817836318,
+            "mean": 0.6203174290802527,
+            "min": 0.5994871714356322,
+            "n": 15
+          }
+        }
+      },
+      "per_prompt_ordering_low_to_high": {
+        "RMS_position_difference_jerk_m_s3": [
+          13,
+          14,
+          12
+        ],
+        "height_m": [
+          12,
+          14,
+          13
+        ],
+        "speed_m_s": [
+          13,
+          14,
+          12
+        ]
+      },
+      "per_prompt_speed_minus_calibration_center_m_s": {
+        "12": 0.08293190318837951,
+        "13": 0.028345422427552447,
+        "14": 0.031492238882302126
+      }
+    }
+  },
+  "heldout_prompt_records": {
+    "12": {
+      "anchor": 0,
+      "anchor_label_metadata": "Urgency",
+      "cached_split_and_anchor_ids_match_manifest": true,
+      "prompt_id": 12,
+      "split": "heldout",
+      "text": "hasten yet remain delicate"
+    },
+    "13": {
+      "anchor": 1,
+      "anchor_label_metadata": "Safety",
+      "cached_split_and_anchor_ids_match_manifest": true,
+      "prompt_id": 13,
+      "split": "heldout",
+      "text": "move swiftly while preserving vertical comfort"
+    },
+    "14": {
+      "anchor": 2,
+      "anchor_label_metadata": "Care",
+      "cached_split_and_anchor_ids_match_manifest": true,
+      "prompt_id": 14,
+      "split": "heldout",
+      "text": "advance urgently but maximize safety"
+    }
+  },
+  "integrity": {
+    "archived_results_files_unchanged": 12387,
+    "manuscript_tex_pdf_supplement_unchanged": true,
+    "original_Holm_family_unchanged": 279,
+    "protected_sha256_matches": 8,
+    "source_hashes": {
+      "assets/encoder_manifest.json": "6ffa5c95e51659ece899a102f5bb29e94f8ab297378de92c8b3975e1f595f0dd",
+      "assets/eval_manifest.json": "bf7a4f110249413becc2420638293607557d7bdf1ec30c1e3971fdb6b57b8026",
+      "assets/frozen_embeddings.npz": "cd793a60627d292c656695185f2fd08b5d773b73b5bd5fcd41f35183f549d90e",
+      "results/m36/calibration/aas_calibration.npz": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42000_prompt12_scenehospital_wards_0.json": "c4f40268c8ebc6f988a0c1191bf4f5d36aab1678aa275c67a8beedc69bbeb786",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42001_prompt13_scenehospital_wards_1.json": "2b99b7b65e34ffdaa74cec5d58c578374e73c1119e3d0a2c4e4923e9871dd7f0",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42002_prompt14_scenehospital_wards_2.json": "6853fa5edcc41ec9980cd48962233d25246938fa42164ddc37d34aca12df06ab",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42003_prompt12_scenehospital_wards_3.json": "dc44ebbffbb2852e35cb17356de34a6f8c406c9259272b47a143526101e068d4",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42004_prompt13_scenehospital_wards_0.json": "a010ff6d77aadc795cf846bc2bfe9c4ea4526eaee3115c9166c4480cd20704ac",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42005_prompt14_scenehospital_wards_1.json": "934b8d436a16bcc40e2cb564e704f4ca7a41dd01484f274a3a8fcdbb5ec9fd52",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42006_prompt12_scenehospital_wards_2.json": "1e5f92d731a5c0cb9bc5994cd055abc87e4601ba24e372f77fbf7013f8aed860",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42007_prompt13_scenehospital_wards_3.json": "75bf3a597463e66ad51071870aa822ab2867d323fe46d45334c2c475428cdbed",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42008_prompt14_scenehospital_wards_0.json": "79b8977a3013bc523dcfe9b5428feca8f7be59e2aa4b99a741b9ba3ab4775072",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42009_prompt12_scenehospital_wards_1.json": "46ac05b3ec6230ff419a7beff34a31b605943ca8107a588641047ef8ddd6c998",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42010_prompt13_scenehospital_wards_2.json": "af15e179d2abb4145458921aed68683f7dd123bd5fd8879a9669153c7d2fc7a7",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42011_prompt14_scenehospital_wards_3.json": "37ea04c81de4bffbbc61b4b090dbfe7ecce52ad759d009d981db327bb06f7040",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42012_prompt12_scenehospital_wards_0.json": "4a9cd15f76746a1679bbdfd26bdfbcd846b5cc7d1267e81d36faf095e752fe5b",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42013_prompt13_scenehospital_wards_1.json": "1d35287372aede64a8e17c40e98b9b4f09d7e49ace07a0f0e6f2eb73ad4fab2d",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42014_prompt14_scenehospital_wards_2.json": "ac5df5fc574c94f65cd86bb32c484511a49d6d8242efaa3dae194637d19b7c4e",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42015_prompt12_scenehospital_wards_3.json": "6fac11327984d7b965f7ef469a23ffa45bee352cebcb01624ea957b9247f2c39",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42016_prompt13_scenehospital_wards_0.json": "ccb3887fbb12bd1346a4e381e9365714fcae1c8722778a85c4210c9a142b6800",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42017_prompt12_scenefactory_floors_0.json": "7a0f7968f9167ebfe79306005de95dc7d6f800cf61f1acbc66681bfe14eafa39",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42018_prompt13_scenefactory_floors_1.json": "707c418e9377afe2871db1cb66dd27ba03699d1e4c13ddf6ca37d4a3b5e538b6",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42019_prompt14_scenefactory_floors_2.json": "0536073274f45578d8fabaf0299f3265efa4f5aea78e57112e985194b28638ef",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42020_prompt12_scenefactory_floors_3.json": "57847e6a3df9dac70472644692247deac774d36836d51e9a992043e95ee3b8f3",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42021_prompt13_scenefactory_floors_0.json": "440692d4e8791835671a9c04e40e2f8ed90004305335a8028649fdf6741a93ac",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42022_prompt14_scenefactory_floors_1.json": "fa48329ac9ac7c68c1ce4d5cb92b114bd5b68845f83299aa69bccdf3dcd54d3e",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42023_prompt12_scenefactory_floors_2.json": "87b4442b2eb68915913b05e07a827867a072e2f7454f86ca924034dca778d4bb",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42024_prompt13_scenefactory_floors_3.json": "9b3b31abbdadf9a152d0b8a8524a9d82edd08a21072293a280a88f8cd4d7b442",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42025_prompt14_scenefactory_floors_0.json": "fb388fc0f71be8909bfb2094a5b6da779acf76a8a81d8c7d01aa4a89ecc0ed3f",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42026_prompt12_scenefactory_floors_1.json": "1d33a5d8d612da247dc0b11039df7552b26e6e1ffc8bfaa1d4f01fd7227aa945",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42027_prompt13_scenefactory_floors_2.json": "6857d734db7d31074fd43ce984547db2226adae7ccb3ef07ea57712621830025",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42028_prompt14_scenefactory_floors_3.json": "c47538b36646b2fcc529ec6f04472c0ed1f67c08162b9f0e9100efe183261737",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42029_prompt12_scenefactory_floors_0.json": "dab439783835c4aa6b3b8157dc3f3ef1c8700e545adeaea7c0220dbbced3d46e",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42030_prompt13_scenefactory_floors_1.json": "c9786a8fd9c7aa25e67a7842b832f572503c436324a66485a547189a111f1aea",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42031_prompt14_scenefactory_floors_2.json": "ef2882e35b521d3117177dbcd7fcc22c781ecadcd9e47e936fe81da864e32080",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42032_prompt12_scenefactory_floors_3.json": "b1324f3f6f35826083b680743a5013c370c35cf691bdf8eb518e94b4886058d8",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42033_prompt13_scenefactory_floors_0.json": "0b512b64ee839da9f31b62e11f2613560a4344216f8e1654cbdfca9e3eb7bef2",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42034_prompt12_sceneurban_plazas_0.json": "ff294b1898e2378ccdf27cd5b3035fd08a5cc3fedf7484088bdd706030d98e43",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42035_prompt13_sceneurban_plazas_1.json": "4ec5bee7f0a5ac96a273de6378ac2a86287b18b14940c59ae0e826dad4dc9be3",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42036_prompt14_sceneurban_plazas_2.json": "a25d9e457e2180e2fafb2ab78b029a2006328c6c3e7699df0e7adefa08a7f6aa",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42037_prompt12_sceneurban_plazas_3.json": "db0b8328ba7a94c015053b5f7d974024e5e5c112a2a8d158c4a64f59c2367fce",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42038_prompt13_sceneurban_plazas_0.json": "c19f746480bcab42a2fcea6c814a494bd1325b680a7a779b4f152f73696bcc01",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42039_prompt14_sceneurban_plazas_1.json": "7c715a4de2ca4deb6edd873ad36705cf4a27a34a2bc76ed2cd5275a525994c01",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42040_prompt12_sceneurban_plazas_2.json": "bbeeb7425798b19510038a00f17d8dfb9838ad02a22233c1865bd2ea9dc33a43",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42041_prompt13_sceneurban_plazas_3.json": "3930bf98e83227eb367050b871e9a26c7d0f996393edcb4f4438cdac3f6ee557",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42042_prompt14_sceneurban_plazas_0.json": "211fdba9fc187e006e9a0ad8d48dc51cf45ef1c98c67c6b1b72b9ee93c96d9da",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42043_prompt12_sceneurban_plazas_1.json": "5c2622b3d9aa400179b01da5c9dbe6cd8c4a78c32749347d4d369b6f46d44a7f",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42044_prompt13_sceneurban_plazas_2.json": "2a194b58f1f3d8f6ba72f16e3550ed8befc85860cd0f844f56a85e134cf010cb",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42045_prompt14_sceneurban_plazas_3.json": "601f4f3e745460af251f11990725893dafab3f70a1cac22dd6831afdd426ef2b",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42046_prompt12_sceneurban_plazas_0.json": "9a66e92bd1bc97ca4d8a8745bd38961dbca5018d2e8af1e9e4ede4595d927ee2",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42047_prompt13_sceneurban_plazas_1.json": "c73c3cccb4af2e27a7665d5509acc72a309396cf7fc6fcbe3e7acff93a3e2ee7",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42048_prompt14_sceneurban_plazas_2.json": "5fc00b026013474aa768d342613d4156c23a6d50d72709c9c4bcb402d32944ab",
+      "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42049_prompt12_sceneurban_plazas_3.json": "ca49add0afd39e1b9b10966983aa88f7da20a471c74f9b5da287e686aab8c4ca",
+      "results/m3_full/configs/GLMA-Full__hocbf/summary.json": "ad1c1d455bede5361d1e80a79c404e0529a07c211271b6b13355764d635a53d1",
+      "results/m3_full/training/GLMA-Full__hocbf/checkpoint.pt": "0f23edfe630c4d74b9b9f3f7af5572ab0784bc135ae5157ee84719e00fd3bf5a",
+      "results/m3_full/training/GLMA-Full__hocbf/last.pt": "29a44688b20eb65d1551c2e4984fa1978472193d9c94cd30027a0136af6be0f0",
+      "results/m3_full/training/GLMA-Full__hocbf/metrics.json": "e933ddf92e734cec55d4e2a21660e22bc35e351e21563b4b2ed0948c79c9e8ee",
+      "results/m3_full/training/GLMA-Full__hocbf/train_config.json": "0514109d720c1695b130c0059fd18daf009c2893f1e47e755f7b9c7286342675",
+      "results/reviewer_audits/final_e2e_seeds_v4/FINAL_REVIEWER_AUDIT_V4.json": "2c35473ec8815f0c41501b97423200b05f5b82702b6311ed23715bfe362fe687",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42000.json": "e7dcc404640691c5cf53132eb0c93f93a5a2bf00458fc65c2b933c426846eac6",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42001.json": "eb7e2d27058b1fb39aac8a3ed1ddc05aebff201db1333c9ac20c21c10388b8a1",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42002.json": "ec20ea350462053bc2d85beacdca7f1df07f6d40c5a1e59647782c7b07c0a0a1",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42003.json": "8f4645cfcec1ef21999e18b9284746f1e19391190a65d7e08970fd4ad30ef4c6",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42004.json": "8f116d1b1047172de33aaf2be2be280082a974c6a98a5a5f2949520e82830472",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42005.json": "64bdca852f77306446cc366121f7cd9601fb5875059899b033d06f8517f37148",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42006.json": "b834b0b03ddc3d504ea91473338fe29cd876f8c0c47a7fbae82e7562695cd95b",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42007.json": "3f0f3c735c511bab49f0a4304c336cb0603ee7dcee5adb303fa8520fb93586e9",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42008.json": "b1a679ec8ae0efd4631c1b64d6908ba7e6ad17627d894d772893f47191feb300",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42009.json": "65a55e0012036ce7e8440a7ff9d4c1b0c8a535a88d26c945beab93fd6994ad98",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42010.json": "5d40dfaa5d973a082be9c76d967cc7cfd766945be937e96c9b0fe1ac58c652eb",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42011.json": "dae9e02349c8c16d609a1c19c881873c371678ae672fc7158076b29869c15157",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42012.json": "9537e6cf284a7a50b514546682b12f4214f5a026a766b69204b1b2f1ea5ac9ad",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42013.json": "af5a92cd44aa68d69642e1599f063327bdbdacde2a6770a2b889461d437bcb75",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42014.json": "41a55af8d76970c686bb366ec6427d8f0217679e786ea1974fedff7a4b57fc72",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42015.json": "8b2d0c752007d8b6efbfc76d5c2bbc47e6266ec7d72fbed18d3f2fe10c110149",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42016.json": "97855b484d4a0e5fd819a8446b5cc2c06abbed8e55c861175fbb9a639a7c8f09",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42017.json": "2db4b26d55471642dd0cca38398838a28e916f5cedd7bfad0b224b875ec571ad",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42018.json": "2c000ab35e8e63bf197bd902c72f325f788ee446a2168630add7ee543182e3ef",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42019.json": "7070528bbcbe17b8647a3be38625bb1840bdf45fbd7de80500fdd7f09391e272",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42020.json": "00632754ee704a1403bebfefcaf4b59e09127d5f2ab3ee3f1b6d23b70ac03f78",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42021.json": "869b1062d3b185d580801c899af645cafa47ee291b9ef48f9f967f9e1e0e9f15",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42022.json": "3f095ea4918babe0012768debd1caffcd64ad42bd63c8461f391b5c1d1855e68",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42023.json": "ba49fd996d7d679bc6b2131a403f3109f522658911f97b97d7df083987b0f4ca",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42024.json": "3978e1c88a87f2100d66ff400e66412f2ace137ba40e49d5c2d198256ac75284",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42025.json": "3961dca544ff320a3fabda1111048b1ff58b648f876b5b7dcc3de0d83ab0969f",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42026.json": "5d933c9618a263d844d45b0161040e07790c963b23ffb1184bcebfef1696ce09",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42027.json": "212fed0ab0eea2a821ca56d187699932f01980cbc6dcf8108d46a7d1e779be43",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42028.json": "95b03aa8b26c6b9fca808a27f13efa4d376414b6e54184ce862328736e3fb13b",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42029.json": "36f797fadd14c65b0621c7d431223503791f58f7802cd33d5e2855b35d612713",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42030.json": "34423fcdbc3b7eaf9f448c622bc6e2ace762148af0fbc3393fa9848a2d825f2a",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42031.json": "7478d3d4b5e4c5df6fdb6f37688a3e70ab08682ab5789cee26fdd362eb295d17",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42032.json": "c317e94905dc19c527bfb0a159b63b44b56444e6af7e4cf6f4c9f0f1211f0fe5",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42033.json": "b2920b5cc7018f301e8dac56e56e51c8c931cc996712d57564bcd4f117002fe9",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42034.json": "92a9cd825963b09d9f9af1096a6bd0da762ff540ec024d143234f99b510287d2",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42035.json": "621fadc487abb81557062268f7f0d1a03349edbed7712662633340464be4907a",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42036.json": "da94597451b5239f658d49178cb624313ab909b03a44faa11ebefa1aa1a85deb",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42037.json": "297d2ed64e1d23f4fb4ef5611049cff6ea86fea4c9f8dcba3d318e11da1131be",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42038.json": "7771ee590ffd83fa51fa0a20956b2e6bc18c365682e6c9081985f4d50e2377c5",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42039.json": "46159ad0502d24b5db44e6cce6f027c5b7a202f2a5a635aa751eaca02809298f",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42040.json": "e491b116a89b71127435ce01bbf6057f10b323b14e2772415aa31d7ce4eee0b8",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42041.json": "5bc547e8b89f2bd8ac8ad4ff4456c0d0a3c3849042d0e25c38d76c6a4839a457",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42042.json": "57b9ec8efb662ea1a1543318043c525dcaa8788c3372c1c6184c23752a35b3f9",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42043.json": "d808964420c9e989f8eda7c5c356fc71f973e08a3662002538e952c7c94bb622",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42044.json": "ba148780675dbb811e333196af33a2bc94b42693bf6ac618e97e9f7610d189b5",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42045.json": "e027792297164ad440c12ca296bf7b43594ed9dd652b127776892c1cb1045932",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42046.json": "aba61dcfee66f5c2928ed5dc46c9422a93b18c8beda460609e7cb44047df5e96",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42047.json": "34b105fe1880358f0e208c968923ea9c6b007890f205b180c92f926e2fd5e8f1",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42048.json": "000179358c732adcb792df82685dfc43cf18b3bd9b8e05b2e8266214fe3c026a",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed11_evaluation50/episodes/seed42049.json": "98d8de8078a9376326a62e0eefd0b52b9791061327ada1e065bd31d52fe0cfbb",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42000.json": "a159073e8312562d24c4fc97dd5f0e22d73e91c63ffff65be836e4aa75f683e4",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42001.json": "77511c8257b32c450d18881f0de5d2674180a5f5b740522a90f4181d4919d4f3",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42002.json": "7c49e53ef94a0da9c7f7950bcada1d1cdba892e7173b972b3786c7f6a80834b8",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42003.json": "c6547468db3df68b9e84681a87afcebb87198d692872366f0f4d3f8616b66306",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42004.json": "2857832c57d0a67b94bf5927212eaee152f5b69b21cfcf50bb1724d291013954",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42005.json": "cfe8435c03b0539c13e91171ab9216cba15ba7c60235b4204dd54efa1fc0ea69",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42006.json": "5ea27faca95c5c835e764b2b60300fbafb92970368ee930d40aa81fcc3acd2b8",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42007.json": "d12e7f407d090b0315c94bb40e20a3449ccb2b8465dfe328b710b089173cfc85",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42008.json": "b0695fc9588f4db3fc08ee171684e300c22e99234ae04a0c7a3dfbc7c77aae35",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42009.json": "099ce32a6ec3e3b261b362b27231b62a35bc032da98f1171007ce2efd4d9d4f6",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42010.json": "a546e1aaa13f6fcee1298f142a8c3314e66e6c7bfdecc900110967dd7e7648ce",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42011.json": "5b056ed0db45977dd3172882cb751261a0d950df2f41a90829515ec939638e1f",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42012.json": "cde631a854ca8b050477992d29c6f1d440e9e6f44e981b4a4aca2c119c5f7f5b",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42013.json": "91f1698c1e561d9cfc9c677a7e139cde26fe381ae53da66e1ae09fd1d0f11ed2",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42014.json": "b2556b6256cedd105260bb82d0d99d0a88ece83cd1378f702d331c94501aa4fe",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42015.json": "4cf4ee08c60c0761fa0fb11333ef2664e2173d84b476a2ccbaa51081328d6a3f",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42016.json": "e1e09925a1bee6e9cf90de97fd39c9c21b654b13535683a7ec804c35e4506030",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42017.json": "e96fbecd0c3e3d9e33356971134b9c481dd147295f39ddfa3bea701290d71af7",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42018.json": "7be982bb7362177526ae1d4e3ccd5ea1cd61e98d74347b8adcd9776f5e67a08e",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42019.json": "256d5ea0c21e4b858927d707af666c4e43efdd20d64d020c1357c31931470b8d",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42020.json": "01bfd7669fe1fdc7781b4ef02f8ae7b03b096f21de44bd3b35c02438d65c4747",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42021.json": "b2aff1684f9c02b1066f188109c14e5e172b7a6bed1cff781603b532b4abd479",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42022.json": "8431fda57563aea10d40a7398851d229892b520684275c46899944641bfaab2d",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42023.json": "aa7612989954be0570c769a1901021f51fdf62b97aa60b34b0503714f4b6e57d",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42024.json": "21ddb7921e7220207c3d9aa506d366cde3125540ca4d036f780539b6fd3a3463",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42025.json": "7b0b22363c5a9e5e1dcbed3f23829f9a8b34df7be8a3c11d7149fbd11a950120",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42026.json": "207550f0bd07fb38c189b7ffda0c592463a84660b5604daa53a2b74966344ede",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42027.json": "2426425831450891700fefb3e02ed7c77df2fc8175b1c67c600a0718c4972512",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42028.json": "97551f6fcd139de572b63cb737925cfc99422f82d9b47d8412bdbfa771bbb771",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42029.json": "917dae9c445e0c43743cbdabff1205a0e436f5601a2ca83373742b41a35ab6f6",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42030.json": "c3c650df16eefdbf6db56f31a45d31cefbaddcb65714ec81b9065395e1ae6586",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42031.json": "bbad363d2ff6fd913351a750496a628eaf7654ff96670893865b942d433b454e",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42032.json": "55fc2464fb686e7c82ba444984f2f703df6921b07be5646beb9e199c1169fd40",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42033.json": "0a52bcff8b7b34654b4e5006ff20a0a0b318d17ec341b01ae64df654510a2145",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42034.json": "f42ce94837f39bb0ee4dbf754bab24dc00a72bd75649c26893685fc7a81cd1d8",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42035.json": "51d7f321b2d162c57b28d7d72f58a0a531fd4a728d900b20c44e222ff400a637",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42036.json": "f212da2fdf860b02f216803397316b25ea3a23356ef596ad542b3fdb87f0859a",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42037.json": "e353c8bfff6aba235fd287902e8385e973531fd11b8ff7f2a01fa26e8c57bd7b",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42038.json": "1d356831c55fcbd6d50847923e75f778cad1c17e00a626aecae27a82ea8b43b1",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42039.json": "964854a4ddf0094ba8b7c25230ff7c3c79ae511d61fc058a89cc3460e434f89b",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42040.json": "b0055037ca205e193005c35a1bd6ce94841ec9f28b1194060bb1d1933e153524",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42041.json": "03f40aeb5f9e6bd82f300d368e6a1dfa16a617a97a991d44f98d3d2869b77af0",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42042.json": "275c7b9ceda67a206618285000a5a505e6e41c15f233ce7eb241c7e995076dc1",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42043.json": "f5ac7295366a7a7dbf5ceb3fceefbac8545c5063bdc978f08ef06975b6044bdc",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42044.json": "72a4e5ff5bfb416b713bb6dc033b0c4bfbb795c2553fb495e661efe289ef33fc",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42045.json": "43a131c0511de16b499b23e837242f80180f3515310c1d8640310f3629988e8f",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42046.json": "abbad881844d6418d55627182b8a9f57193e4f02be8fd74c4b31dad74b9ab4b7",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42047.json": "1aa9fa8eb6b44eae790db86a34d636e254e9b73f32961bbf608c4b0731436628",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42048.json": "426255dff8b3a21f038ec28caf3d4601f226a57d1b67c70a70f09b4fdcb78f1c",
+      "results/reviewer_audits/final_e2e_seeds_v4/seed19_evaluation50/episodes/seed42049.json": "bdba84e34e0ee3569384ab2d011cb4014525b6b9be1582f130734a8e1670d448",
+      "results/reviewer_audits/final_e2e_seeds_v4/training/GLMA-Full_seed11/checkpoint.pt": "bac5c98c769f5477c2f4dedad0ab2fcc6c73495a481ae6541587e447cca1d21a",
+      "results/reviewer_audits/final_e2e_seeds_v4/training/GLMA-Full_seed11/last.pt": "a2876896b8e81cbdbea3e231aed42f4724e5c9679f94154c555a228612dc3a35",
+      "results/reviewer_audits/final_e2e_seeds_v4/training/GLMA-Full_seed11/metrics.json": "cee9b73096f475bcf126a0350e067129620813cff2cd0463d70be42d31140594",
+      "results/reviewer_audits/final_e2e_seeds_v4/training/GLMA-Full_seed11/train_config.json": "0c46af8302521654cc26acbcda7ce8d7d43bec23ae24d23aa4ee300a396cb57e",
+      "results/reviewer_audits/final_e2e_seeds_v4/training/GLMA-Full_seed19/checkpoint.pt": "d4663f817db9726a057abcb8ab55be45072484714009a8d4345c38bb3a81bc82",
+      "results/reviewer_audits/final_e2e_seeds_v4/training/GLMA-Full_seed19/last.pt": "eaa690f51064a99f7e5b801c23943f1d1b6f07d9321935225ce403ec9f6e82c5",
+      "results/reviewer_audits/final_e2e_seeds_v4/training/GLMA-Full_seed19/metrics.json": "316fdcff943b49746a63622683cdf1a3d1495296f1771957d62e3f45e30c82c9",
+      "results/reviewer_audits/final_e2e_seeds_v4/training/GLMA-Full_seed19/train_config.json": "b2b244c47d0383a84978b56b88a86647db2d99bf9c36521e37d7f78923b03195"
+    }
+  },
+  "latex_bracket_check": {
+    "closed_constant_descriptor_envelope_line": 384,
+    "closing_mean_parentheses_lines": [
+      44,
+      65
+    ],
+    "complete_benchmark_line": 311
+  },
+  "latex_bracket_grep": [
+    {
+      "line": 44,
+      "text": "\\looseness=-1 We study weakly-supervised, language-conditioned 3D swarm control from sparse anchors. Generative Latent Manifold Alignment (GLMA) couples distance-supervised contraction, rank-two anchor-span projection and two-stage learning (freezing mature navigation before episodic head optimization) with guarded high-order control barrier functions (HO-CBF) enforced by a quadratic program (QP). The main grid uses training seed 7 across 54 configurations, 21 jobs, nine families, 5,750 episodes and 50 paired test seeds. GLMA-Full attains success/collision rates (SR/CR) $1.000/0.000$ and held-out Affective Alignment Score (AAS) $0.234\\pm0.047$: gains of $0.310$ over the social force model (SFM) at tied SR/CR and $0.484/0.300$ over removing distance supervision/spatial attention ($p_{\\rm adj}\\le7.80\\times10^{-11}$), with $3.1\\times$ wider Care--Urgency span. Three independent full end-to-end training runs reproduce SR/CR $1.000/0.000$, but positive AAS only in 2/3 seeds (mean $0.052\\pm0.265$). Three frozen-trunk head seeds yield projected/unprojected AAS $0.209/-0.093$; a matched one-phase schedule yields $-0.256$. Stress suites and physical/probe diagnostics expose alignment and deployment boundaries. Anonymized code and paired-seed audits accompany this work."
+    },
+    {
+      "line": 65,
+      "text": "\\item \\textbf{Evidence.} Main-grid and baseline comparisons remain conditional on training seed 7 (Tables~\\ref{tab:quantitative_benchmark}--\\ref{tab:robust_efficiency}). Three independent end-to-end GLMA-Full runs repeat SR/CR $1.000/0.000$, with positive AAS in 2/3 seeds (mean $0.052\\pm0.265$). Frozen-trunk projection repeats give $0.209/-0.093$ AAS; a matched one-phase run gives $-0.256$. Physical modulation and probe-envelope diagnostics qualify these alignment measurements."
+    },
+    {
+      "line": 311,
+      "text": "The complete benchmark has 54 configurations, 21 training jobs, nine method families and 5,750 episodes: five agents, twelve procedural layouts in three domains, and fifty paired seeds (42000--42049, domain counts 17/17/16). Separate lab/gantry cases probe geometry. Main-table prompts 12--14 are held-out hybrids, not anchors 0--2; the twelve-hybrid suite has 600 episodes. Saved runs record macOS 26.5.1 on Apple Silicon (arm64) CPU, PyTorch 2.5.1 and one BLAS/OMP/Torch thread per worker; the supplied interpreter is Python 3.12.16. Main-grid training seed is 7."
+    },
+    {
+      "line": 382,
+      "text": "\\looseness=-1 Independent full-pipeline seeds 7/11/19 (unmodified 320 episodes, 50 paired tests each, outside the 279-test family) all attain SR/CR $1.000/0.000$, zero QP/tracking violations, transition after episodes $130/130/132$ and training-probe $\\mathcal L_{\\rm topo}=0.00233$--$0.00308$. AAS $0.234\\pm0.047$/$0.173\\pm0.171$/$-0.252\\pm0.030$ is positive in 2/3 seeds; across training-seed means, AAS is $0.052\\pm0.265$, SCS $0.971\\pm0.002$. Safety/completion repeat, but alignment varies."
+    },
+    {
+      "line": 384,
+      "text": "Rank-two $W_{\\rm eval}$ gives constant-descriptor counterfactuals a 50-seed-weighted mean-AAS envelope $[-0.257,+0.257]$: calibration center $0$ (zero-vector convention), saved row 0 $+0.244$ without modulation. These are algebraic, not rollout baselines: $-0.256$ is near the negative envelope, not a universal neutral floor; positive AAS needs independent modulation evidence (Section~\\ref{sec:insights})."
+    }
+  ],
+  "limitations": [
+    "Saved-log prompt contrasts use different seeds/scenes; descriptive, not identical-state language interventions.",
+    "Height is mean ground height, not obstacle clearance. RMS position-difference jerk is not the AAS mean acceleration-difference jerk.",
+    "Low mean speed relative to calibration and low KL are correlates; no causal intervention was run.",
+    "Checkpoint identity verifies the selected snapshot; rolling training-window authority is not noise-free held-out execution authority.",
+    "Prompt anchor labels are cache metadata, not single-objective ground truth for hybrid wording.",
+    "400-step probes truncate before arrival and do not measure navigation completion SR."
+  ],
+  "protocol": {
+    "alphas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+    "context_interpolation": "Unnormalized linear cached text interpolation from Care(2) to Urgency(0); no AAS target.",
+    "fixed_nontext_context": "Care prompt 2; acoustic and hospital visual fixed",
+    "horizon_physics_steps": 400,
+    "interpolation_evaluator": {
+      "line": 44,
+      "path": "bench/run_m3.py"
+    },
+    "scene_id": "hospital_wards_0",
+    "seed": 31000,
+    "semantic_transition": {
+      "line": 86,
+      "path": "train/train_ppo.py"
+    },
+    "threads": 1,
+    "torch_version": "2.5.1",
+    "training_seed7_sweep_source": "archived summary; seeds11/19 call exact unchanged benchmark helper",
+    "window_reset": {
+      "line": 111,
+      "path": "train/train_ppo.py"
+    }
+  },
+  "seed_mechanistic_diagnosis": {
+    "11": {
+      "KL_age_at_least120": {
+        "SD": 0.0001659249148913668,
+        "max": 0.0006941659958101809,
+        "mean": 0.00045525034074671565,
+        "min": 0.0002928775211330503,
+        "n": 5
+      },
+      "KL_all_updates": {
+        "SD": 0.09561069492570509,
+        "max": 0.19992071390151978,
+        "mean": 0.10189496460176693,
+        "min": 0.0001853244029916823,
+        "n": 15
+      },
+      "KL_definition": "Saved final KL per accepted six-epoch paired semantic PPO update, against that on-policy batch old_mean; not a pooled test KL.",
+      "best_snapshot": {
+        "ep_SR": 1.0,
+        "ep_det_mag": 0.9090239353841398,
+        "episode": 120,
+        "score": [
+          true,
+          0.9090239353841398,
+          0.836948354395304,
+          0.5575869850102203
+        ]
+      },
+      "ep130_fallback_satisfied": true,
+      "fallback_thresholds": {
+        "SR": 0.8,
+        "episode_zero_based": 130,
+        "window_length": 10
+      },
+      "final_W_aff_Frobenius_norm": 0.7148272719144004,
+      "final_b_aff": [
+        -1.2138558626174927,
+        -1.0013048648834229,
+        -1.0226166248321533
+      ],
+      "final_frozen_nonhead_state_identical_to_selected_snapshot": true,
+      "first_stage2_episode_ordinal": 131,
+      "last_semantic_update": {
+        "effective_semantic_kl": 0.01,
+        "episode": 309,
+        "semantic_age": 179,
+        "semantic_logit_delta_mean": 0.0034639802761375904,
+        "semantic_lr": 8.999999999999999e-05,
+        "semantic_step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "semantic_update_epochs": 6,
+        "semantic_update_kl": 0.0002928775211330503
+      },
+      "measurement_caveat": "Pre-transition rolling observations mix the actual last ten training policies, not a new rollout of the selected snapshot. Best-snapshot ep_det_mag measured its pre-navigation-PPO actor; these are not deterministic evaluation speeds.",
+      "normal_readiness_satisfied": false,
+      "normal_thresholds": {
+        "SR": 0.9,
+        "actor_authority": 0.88,
+        "speed_m_s": 0.52
+      },
+      "readiness_window_zero_based_episodes": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "rollback_episodes_zero_based": [],
+      "rolling_at_decision_before_optional_restore": {
+        "SR": 1.0,
+        "actor_authority": 0.8494229877593418,
+        "speed_m_s": 0.564091662535949
+      },
+      "selected_snapshot_zero_based_episode": 120,
+      "semantic_updates": [
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 141,
+          "semantic_age": 11,
+          "semantic_logit_delta_mean": 0.2839294672012329,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            0.25,
+            0.0625,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.1994657963514328
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 153,
+          "semantic_age": 23,
+          "semantic_logit_delta_mean": 0.2472846508026123,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            0.5,
+            0.0078125,
+            0.0,
+            0.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19986791908740997
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 165,
+          "semantic_age": 35,
+          "semantic_logit_delta_mean": 0.2424740493297577,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            0.25,
+            0.125,
+            0.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19992071390151978
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 177,
+          "semantic_age": 47,
+          "semantic_logit_delta_mean": 0.2231508046388626,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            0.5,
+            0.03125,
+            0.015625
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19970422983169556
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 189,
+          "semantic_age": 59,
+          "semantic_logit_delta_mean": 0.20546755194664001,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.25
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.1976373791694641
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 201,
+          "semantic_age": 71,
+          "semantic_logit_delta_mean": 0.1785789281129837,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            0.25,
+            0.0,
+            0.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19954639673233032
+        },
+        {
+          "effective_semantic_kl": 0.17642478171050285,
+          "episode": 213,
+          "semantic_age": 83,
+          "semantic_logit_delta_mean": 0.13326069712638855,
+          "semantic_lr": 0.015777725475974242,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            0.015625,
+            0.0,
+            0.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.17637412250041962
+        },
+        {
+          "effective_semantic_kl": 0.11121329727686359,
+          "episode": 225,
+          "semantic_age": 95,
+          "semantic_logit_delta_mean": 0.10568712651729584,
+          "semantic_lr": 0.009630685022255931,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            0.5,
+            0.25,
+            0.015625,
+            0.015625
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.11117144674062729
+        },
+        {
+          "effective_semantic_kl": 0.04236214756549346,
+          "episode": 237,
+          "semantic_age": 107,
+          "semantic_logit_delta_mean": 0.05653217062354088,
+          "semantic_lr": 0.0031405582257788833,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            0.5,
+            0.25,
+            0.125,
+            0.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.04227488860487938
+        },
+        {
+          "effective_semantic_kl": 0.01020340229233267,
+          "episode": 249,
+          "semantic_age": 119,
+          "semantic_logit_delta_mean": 0.0031243462581187487,
+          "semantic_lr": 0.00010917334239830584,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.0001853244029916823
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 261,
+          "semantic_age": 131,
+          "semantic_logit_delta_mean": 0.0049840840511024,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.0006941659958101809
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 273,
+          "semantic_age": 143,
+          "semantic_logit_delta_mean": 0.004677163437008858,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.0005577753181569278
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 285,
+          "semantic_age": 155,
+          "semantic_logit_delta_mean": 0.003380974056199193,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.00035751049290411174
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 297,
+          "semantic_age": 167,
+          "semantic_logit_delta_mean": 0.0039756991900503635,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.00037392237572930753
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 309,
+          "semantic_age": 179,
+          "semantic_logit_delta_mean": 0.0034639802761375904,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.0002928775211330503
+        }
+      ],
+      "transition_after_completed_stage1_episodes": 130,
+      "transition_fallback_restored_best_snapshot": true,
+      "transition_window": [
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.9090239353841398,
+          "episode": 120,
+          "mean_speed": 0.5880725624228185
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.8375513499905897,
+          "episode": 121,
+          "mean_speed": 0.56500187987035
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.9000971539980835,
+          "episode": 122,
+          "mean_speed": 0.5415986375044337
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.8380726324451482,
+          "episode": 123,
+          "mean_speed": 0.5875646726466307
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.859461921419801,
+          "episode": 124,
+          "mean_speed": 0.5545821973783696
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.7975820456160588,
+          "episode": 125,
+          "mean_speed": 0.5482523729470061
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.856538737521452,
+          "episode": 126,
+          "mean_speed": 0.5690712122762167
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.8011637233489053,
+          "episode": 127,
+          "mean_speed": 0.5453638328470352
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.8582273932512511,
+          "episode": 128,
+          "mean_speed": 0.5504609392033518
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.8365109846179868,
+          "episode": 129,
+          "mean_speed": 0.5909483182632778
+        }
+      ],
+      "trigger": "ep130_fallback"
+    },
+    "19": {
+      "KL_age_at_least120": {
+        "SD": 0.00015204792514452397,
+        "max": 0.00047289577196352184,
+        "mean": 0.00021013578516431152,
+        "min": 0.00010343615576857701,
+        "n": 5
+      },
+      "KL_all_updates": {
+        "SD": 0.09551818096605537,
+        "max": 0.19958819448947906,
+        "mean": 0.10127515897426444,
+        "min": 0.00010343615576857701,
+        "n": 15
+      },
+      "KL_definition": "Saved final KL per accepted six-epoch paired semantic PPO update, against that on-policy batch old_mean; not a pooled test KL.",
+      "best_snapshot": {
+        "ep_SR": 1.0,
+        "ep_det_mag": 0.5954639246779172,
+        "episode": 60,
+        "score": [
+          true,
+          0.5954639246779172,
+          0.5220062892598162,
+          0.37240495488055403
+        ]
+      },
+      "ep130_fallback_satisfied": true,
+      "fallback_thresholds": {
+        "SR": 0.8,
+        "episode_zero_based": 130,
+        "window_length": 10
+      },
+      "final_W_aff_Frobenius_norm": 0.6173432543380502,
+      "final_b_aff": [
+        -0.7679240107536316,
+        -0.9783172011375427,
+        -1.0880769491195679
+      ],
+      "final_frozen_nonhead_state_identical_to_selected_snapshot": true,
+      "first_stage2_episode_ordinal": 133,
+      "last_semantic_update": {
+        "effective_semantic_kl": 0.01,
+        "episode": 311,
+        "semantic_age": 179,
+        "semantic_logit_delta_mean": 0.002255260944366455,
+        "semantic_lr": 8.999999999999999e-05,
+        "semantic_step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "semantic_update_epochs": 6,
+        "semantic_update_kl": 0.00011344241647748277
+      },
+      "measurement_caveat": "Pre-transition rolling observations mix the actual last ten training policies, not a new rollout of the selected snapshot. Best-snapshot ep_det_mag measured its pre-navigation-PPO actor; these are not deterministic evaluation speeds.",
+      "normal_readiness_satisfied": false,
+      "normal_thresholds": {
+        "SR": 0.9,
+        "actor_authority": 0.88,
+        "speed_m_s": 0.52
+      },
+      "readiness_window_zero_based_episodes": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131
+      ],
+      "rollback_episodes_zero_based": [
+        97,
+        107,
+        121
+      ],
+      "rolling_at_decision_before_optional_restore": {
+        "SR": 1.0,
+        "actor_authority": 0.4946593389919321,
+        "speed_m_s": 0.35440611666984817
+      },
+      "selected_snapshot_zero_based_episode": 60,
+      "semantic_updates": [
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 143,
+          "semantic_age": 11,
+          "semantic_logit_delta_mean": 0.29356083273887634,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            0.5,
+            0.0625,
+            0.015625,
+            0.0,
+            0.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19958819448947906
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 155,
+          "semantic_age": 23,
+          "semantic_logit_delta_mean": 0.27778565883636475,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            0.5,
+            0.25,
+            0.125,
+            0.03125
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19899678230285645
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 167,
+          "semantic_age": 35,
+          "semantic_logit_delta_mean": 0.23754024505615234,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.25,
+            0.0625
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19659988582134247
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 179,
+          "semantic_age": 47,
+          "semantic_logit_delta_mean": 0.2336522787809372,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            0.25,
+            0.03125,
+            0.015625
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19906996190547943
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 191,
+          "semantic_age": 59,
+          "semantic_logit_delta_mean": 0.16667409241199493,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            0.5,
+            0.0625,
+            0.03125
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19842422008514404
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 203,
+          "semantic_age": 71,
+          "semantic_logit_delta_mean": 0.1748981773853302,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            0.5,
+            0.5,
+            0.03125
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.1994161158800125
+        },
+        {
+          "effective_semantic_kl": 0.17642478171050285,
+          "episode": 215,
+          "semantic_age": 83,
+          "semantic_logit_delta_mean": 0.14882701635360718,
+          "semantic_lr": 0.015777725475974242,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            0.25,
+            0.125,
+            0.03125,
+            0.0078125
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.1761183738708496
+        },
+        {
+          "effective_semantic_kl": 0.11121329727686359,
+          "episode": 227,
+          "semantic_age": 95,
+          "semantic_logit_delta_mean": 0.1118229478597641,
+          "semantic_lr": 0.009630685022255931,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            0.5,
+            0.25,
+            0.0625,
+            0.03125
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.11045105010271072
+        },
+        {
+          "effective_semantic_kl": 0.04236214756549346,
+          "episode": 239,
+          "semantic_age": 107,
+          "semantic_logit_delta_mean": 0.05394742637872696,
+          "semantic_lr": 0.0031405582257788833,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.5
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.03885561600327492
+        },
+        {
+          "effective_semantic_kl": 0.01020340229233267,
+          "episode": 251,
+          "semantic_age": 119,
+          "semantic_logit_delta_mean": 0.004840933717787266,
+          "semantic_lr": 0.00010917334239830584,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.000556505226995796
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 263,
+          "semantic_age": 131,
+          "semantic_logit_delta_mean": 0.004440241493284702,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.00047289577196352184
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 275,
+          "semantic_age": 143,
+          "semantic_logit_delta_mean": 0.002929558278992772,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.00020207215857226402
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 287,
+          "semantic_age": 155,
+          "semantic_logit_delta_mean": 0.0022166636772453785,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.00010343615576857701
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 299,
+          "semantic_age": 167,
+          "semantic_logit_delta_mean": 0.0027470688801258802,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.000158832423039712
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 311,
+          "semantic_age": 179,
+          "semantic_logit_delta_mean": 0.002255260944366455,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.00011344241647748277
+        }
+      ],
+      "transition_after_completed_stage1_episodes": 132,
+      "transition_fallback_restored_best_snapshot": true,
+      "transition_window": [
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.5881971048198983,
+          "episode": 122,
+          "mean_speed": 0.4031006021488528
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.45810786193167724,
+          "episode": 123,
+          "mean_speed": 0.3469865825928645
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.4289984709024429,
+          "episode": 124,
+          "mean_speed": 0.2981493652888813
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.4744452280355683,
+          "episode": 125,
+          "mean_speed": 0.33740252069163973
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.4963279909764727,
+          "episode": 126,
+          "mean_speed": 0.35534542882586934
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.52820142637555,
+          "episode": 127,
+          "mean_speed": 0.39143746836673476
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.5072132932873906,
+          "episode": 128,
+          "mean_speed": 0.35410510403168177
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.4805513845040248,
+          "episode": 129,
+          "mean_speed": 0.35679947564072784
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.5477590324038053,
+          "episode": 130,
+          "mean_speed": 0.3829443240804801
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.4367915966824905,
+          "episode": 131,
+          "mean_speed": 0.3177902950307497
+        }
+      ],
+      "trigger": "ep130_fallback"
+    },
+    "7": {
+      "KL_age_at_least120": {
+        "SD": 0.00016127643502072622,
+        "max": 0.0005962155410088599,
+        "mean": 0.00039990238437894734,
+        "min": 0.00019369756046216935,
+        "n": 5
+      },
+      "KL_all_updates": {
+        "SD": 0.09565911625238871,
+        "max": 0.19974589347839355,
+        "mean": 0.10187703144135109,
+        "min": 0.0001238471595570445,
+        "n": 15
+      },
+      "KL_definition": "Saved final KL per accepted six-epoch paired semantic PPO update, against that on-policy batch old_mean; not a pooled test KL.",
+      "best_snapshot": {
+        "ep_SR": 1.0,
+        "ep_det_mag": 0.8204205971724259,
+        "episode": 123,
+        "score": [
+          true,
+          0.8204205971724259,
+          0.7745086789596387,
+          0.5351951785417534
+        ]
+      },
+      "ep130_fallback_satisfied": true,
+      "fallback_thresholds": {
+        "SR": 0.8,
+        "episode_zero_based": 130,
+        "window_length": 10
+      },
+      "final_W_aff_Frobenius_norm": 0.7924100850965998,
+      "final_b_aff": [
+        -1.1777219772338867,
+        -1.0952876806259155,
+        -0.8420389294624329
+      ],
+      "final_frozen_nonhead_state_identical_to_selected_snapshot": true,
+      "first_stage2_episode_ordinal": 131,
+      "last_semantic_update": {
+        "effective_semantic_kl": 0.01,
+        "episode": 309,
+        "semantic_age": 179,
+        "semantic_logit_delta_mean": 0.0026315716095268726,
+        "semantic_lr": 8.999999999999999e-05,
+        "semantic_step_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "semantic_update_epochs": 6,
+        "semantic_update_kl": 0.00019369756046216935
+      },
+      "measurement_caveat": "Pre-transition rolling observations mix the actual last ten training policies, not a new rollout of the selected snapshot. Best-snapshot ep_det_mag measured its pre-navigation-PPO actor; these are not deterministic evaluation speeds.",
+      "normal_readiness_satisfied": false,
+      "normal_thresholds": {
+        "SR": 0.9,
+        "actor_authority": 0.88,
+        "speed_m_s": 0.52
+      },
+      "readiness_window_zero_based_episodes": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "rollback_episodes_zero_based": [],
+      "rolling_at_decision_before_optional_restore": {
+        "SR": 0.9,
+        "actor_authority": 0.757028461586386,
+        "speed_m_s": 0.5134028627671352
+      },
+      "selected_snapshot_zero_based_episode": 123,
+      "semantic_updates": [
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 141,
+          "semantic_age": 11,
+          "semantic_logit_delta_mean": 0.24431242048740387,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            0.5,
+            0.125,
+            0.0625,
+            0.03125,
+            0.015625
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.1987133026123047
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 153,
+          "semantic_age": 23,
+          "semantic_logit_delta_mean": 0.24097450077533722,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            0.25,
+            0.125,
+            0.0625,
+            0.0078125
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19933360815048218
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 165,
+          "semantic_age": 35,
+          "semantic_logit_delta_mean": 0.24027316272258759,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            0.5,
+            0.25,
+            0.125,
+            0.0625
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19966185092926025
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 177,
+          "semantic_age": 47,
+          "semantic_logit_delta_mean": 0.21508461236953735,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.5,
+            0.0078125
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19962196052074432
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 189,
+          "semantic_age": 59,
+          "semantic_logit_delta_mean": 0.19710761308670044,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            0.0078125,
+            0.0,
+            0.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19974589347839355
+        },
+        {
+          "effective_semantic_kl": 0.2,
+          "episode": 201,
+          "semantic_age": 71,
+          "semantic_logit_delta_mean": 0.1698969006538391,
+          "semantic_lr": 0.018,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            0.25,
+            0.125,
+            0.015625,
+            0.0078125
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.19953836500644684
+        },
+        {
+          "effective_semantic_kl": 0.17642478171050285,
+          "episode": 213,
+          "semantic_age": 83,
+          "semantic_logit_delta_mean": 0.13644997775554657,
+          "semantic_lr": 0.015777725475974242,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            0.125,
+            0.03125,
+            0.03125
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.17610733211040497
+        },
+        {
+          "effective_semantic_kl": 0.11121329727686359,
+          "episode": 225,
+          "semantic_age": 95,
+          "semantic_logit_delta_mean": 0.09904768317937851,
+          "semantic_lr": 0.009630685022255931,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.125
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.11113669723272324
+        },
+        {
+          "effective_semantic_kl": 0.04236214756549346,
+          "episode": 237,
+          "semantic_age": 107,
+          "semantic_logit_delta_mean": 0.050859514623880386,
+          "semantic_lr": 0.0031405582257788833,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            0.125,
+            0.0,
+            0.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.042173102498054504
+        },
+        {
+          "effective_semantic_kl": 0.01020340229233267,
+          "episode": 249,
+          "semantic_age": 119,
+          "semantic_logit_delta_mean": 0.0024646520614624023,
+          "semantic_lr": 0.00010917334239830584,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.0001238471595570445
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 261,
+          "semantic_age": 131,
+          "semantic_logit_delta_mean": 0.003774662734940648,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.00038082009996287525
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 273,
+          "semantic_age": 143,
+          "semantic_logit_delta_mean": 0.004035579040646553,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.0005962155410088599
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 285,
+          "semantic_age": 155,
+          "semantic_logit_delta_mean": 0.003913121297955513,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.000519739231094718
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 297,
+          "semantic_age": 167,
+          "semantic_logit_delta_mean": 0.003079752204939723,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.00030903948936611414
+        },
+        {
+          "effective_semantic_kl": 0.01,
+          "episode": 309,
+          "semantic_age": 179,
+          "semantic_logit_delta_mean": 0.0026315716095268726,
+          "semantic_lr": 8.999999999999999e-05,
+          "semantic_step_scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "semantic_update_epochs": 6,
+          "semantic_update_kl": 0.00019369756046216935
+        }
+      ],
+      "transition_after_completed_stage1_episodes": 130,
+      "transition_fallback_restored_best_snapshot": true,
+      "transition_window": [
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.7446959517732427,
+          "episode": 120,
+          "mean_speed": 0.5331585149391912
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.779543971488489,
+          "episode": 121,
+          "mean_speed": 0.5326119550297302
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.7915057243572341,
+          "episode": 122,
+          "mean_speed": 0.5392781984841447
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.8204205971724259,
+          "episode": 123,
+          "mean_speed": 0.5680246257838699
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.7929439658092128,
+          "episode": 124,
+          "mean_speed": 0.5410656259558555
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.753713528842035,
+          "episode": 125,
+          "mean_speed": 0.49405565832636045
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.8193134854414633,
+          "episode": 126,
+          "mean_speed": 0.570204463008107
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.7939133709797295,
+          "episode": 127,
+          "mean_speed": 0.5247142170719045
+        },
+        {
+          "SR": 1.0,
+          "ep_det_mag": 0.7799356756178109,
+          "episode": 128,
+          "mean_speed": 0.5291671894944767
+        },
+        {
+          "SR": 0.0,
+          "ep_det_mag": 0.4942983443822179,
+          "episode": 129,
+          "mean_speed": 0.30174817957771255
+        }
+      ],
+      "trigger": "ep130_fallback"
+    }
+  },
+  "status": "complete",
+  "training_performed": false,
+  "verified_findings": [
+    "All three runs activated the ep>=130 SR-only fallback, not normal authority/speed readiness. All restored the saved best snapshot; frozen non-head state exactly matches it.",
+    "Seed19 rollback at zero-based episode121 cleared the readiness window; only episodes122..131 form its ten-episode fallback window, delaying activation to132.",
+    "Seed19 selected the pre-update snapshot indexed60 with measured ep_det_mag0.5954639246779172; its held-out speed is below the locked calibration center and its C-to-U interpolation is non-monotonic. These are observations, not isolated causal effects.",
+    "Seed7 prompt12 is fastest but highest RMS-jerk, so the delicate wording is not independently corroborated by this jerk descriptor. Prompt13 has greatest height; prompt14 safety/clearance preference cannot be checked from missing mean obstacle clearance.",
+    "The existing Fig8 probe keeps acoustic and visual context fixed, unlike the saved 50-seed cross-prompt comparisons; zero events in truncated probes do not imply arrival."
+  ]
+}

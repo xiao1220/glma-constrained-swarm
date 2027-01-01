@@ -1,0 +1,532 @@
+{
+  "Trap1": {
+    "aggregate_across_three_Stage2_seeds": {
+      "with_projection": {
+        "AAS": {
+          "SD": 0.05588006900025775,
+          "mean": 0.20850712877252042,
+          "n": 3
+        },
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 3
+        },
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 3
+        },
+        "aggregation_unit": "Three Stage2 training-seed means; SD across those three means, not 150 independent training observations.",
+        "null_space_Frobenius_norm": {
+          "SD": 6.840516886338792e-09,
+          "mean": 6.47082238872943e-08,
+          "n": 3
+        },
+        "pooled_150_AAS_descriptive_only": {
+          "SD": 0.10573976773553545,
+          "mean": 0.2085071287725204,
+          "n": 150
+        }
+      },
+      "without_projection": {
+        "AAS": {
+          "SD": 0.0371881147445197,
+          "mean": -0.09322681098971458,
+          "n": 3
+        },
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 3
+        },
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 3
+        },
+        "aggregation_unit": "Three Stage2 training-seed means; SD across those three means, not 150 independent training observations.",
+        "null_space_Frobenius_norm": {
+          "SD": 0.04800038454247403,
+          "mean": 0.36713428308152807,
+          "n": 3
+        },
+        "pooled_150_AAS_descriptive_only": {
+          "SD": 0.22528510519732214,
+          "mean": -0.0932268109897146,
+          "n": 150
+        }
+      }
+    },
+    "comparison_method": "Two-sided scipy Wilcoxon signed-rank, auto, zero_method=wilcox; all-zero differences p=1. Per-seed tests pair seed/prompt/scene. No modification to the original 279-test family.",
+    "per_Stage2_seed": {
+      "11": {
+        "paired_tests": {
+          "AAS": {
+            "mean_projected_minus_without": 0.30391187208591275,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 4.218847493575595e-12
+          },
+          "CR": {
+            "mean_projected_minus_without": 0.0,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 1.0
+          },
+          "SCS": {
+            "mean_projected_minus_without": -0.001602767149179929,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 2.3080204414327454e-11
+          },
+          "SR": {
+            "mean_projected_minus_without": 0.0,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 1.0
+          }
+        },
+        "with_projection": {
+          "AAS": {
+            "SD": 0.05185424005429103,
+            "mean": 0.22981546654468737,
+            "n": 50
+          },
+          "CR": {
+            "SD": 0.0,
+            "mean": 0.0,
+            "n": 50
+          },
+          "QP_terminations": 0,
+          "SR": {
+            "SD": 0.0,
+            "mean": 1.0,
+            "n": 50
+          },
+          "checkpoint_sha256": "407d0d8a00cbc8d03dac4a4c02ecf1c49be351781c171fe1ec6928199d454460",
+          "frozen_nonhead_tensors_verified": 49,
+          "new_Stage2_episodes": 190,
+          "null_space_Frobenius_norm": 6.5029423605498e-08,
+          "source_result_sha256": "66ea1ba8b163633817f6614b867642d93af896fce87230400adcaf141611af91",
+          "tracking_violations": 0
+        },
+        "without_projection": {
+          "AAS": {
+            "SD": 0.2378480338912221,
+            "mean": -0.07409640554122543,
+            "n": 50
+          },
+          "CR": {
+            "SD": 0.0,
+            "mean": 0.0,
+            "n": 50
+          },
+          "QP_terminations": 0,
+          "SR": {
+            "SD": 0.0,
+            "mean": 1.0,
+            "n": 50
+          },
+          "checkpoint_sha256": "5470f3c7813d9f3744f9dd8846c1ca3cde7da93167f8a5f6b06113bda560303f",
+          "frozen_nonhead_tensors_verified": 49,
+          "new_Stage2_episodes": 190,
+          "null_space_Frobenius_norm": 0.34702102132309653,
+          "source_result_sha256": "4f8eee77b86186b1380f483cbdee6106de3ab5faf381628dbfa1890c79700c04",
+          "tracking_violations": 0
+        }
+      },
+      "19": {
+        "paired_tests": {
+          "AAS": {
+            "mean_projected_minus_without": 0.38668388993101765,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 1.7763568394002505e-15
+          },
+          "CR": {
+            "mean_projected_minus_without": 0.0,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 1.0
+          },
+          "SCS": {
+            "mean_projected_minus_without": -0.0007026960198171927,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 0.040940454006349825
+          },
+          "SR": {
+            "mean_projected_minus_without": 0.0,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 1.0
+          }
+        },
+        "with_projection": {
+          "AAS": {
+            "SD": 0.02585031554147675,
+            "mean": 0.2505980844716913,
+            "n": 50
+          },
+          "CR": {
+            "SD": 0.0,
+            "mean": 0.0,
+            "n": 50
+          },
+          "QP_terminations": 0,
+          "SR": {
+            "SD": 0.0,
+            "mean": 1.0,
+            "n": 50
+          },
+          "checkpoint_sha256": "379d8aae43e3ed04f1c825a0a3672f4295285ef23cd3a106f44a275ba1a24a9d",
+          "frozen_nonhead_tensors_verified": 49,
+          "new_Stage2_episodes": 190,
+          "null_space_Frobenius_norm": 7.138248279250175e-08,
+          "source_result_sha256": "e31c712777837244c0472e1f1b002eb636aae66f5d62e1e5fc4283fc40617e17",
+          "tracking_violations": 0
+        },
+        "without_projection": {
+          "AAS": {
+            "SD": 0.18398444909664466,
+            "mean": -0.13608580545932628,
+            "n": 50
+          },
+          "CR": {
+            "SD": 0.0,
+            "mean": 0.0,
+            "n": 50
+          },
+          "QP_terminations": 0,
+          "SR": {
+            "SD": 0.0,
+            "mean": 1.0,
+            "n": 50
+          },
+          "checkpoint_sha256": "8d8ab77785eeb5b4657bc3a7c4a21b60eb8777294d11e6adb48246404aeb3103",
+          "frozen_nonhead_tensors_verified": 49,
+          "new_Stage2_episodes": 190,
+          "null_space_Frobenius_norm": 0.42191931033601077,
+          "source_result_sha256": "8b728481ff6520f995a0652e542bb55419ec93b4ffb877fa3eb0264ed4c2e269",
+          "tracking_violations": 0
+        }
+      },
+      "7": {
+        "paired_tests": {
+          "AAS": {
+            "mean_projected_minus_without": 0.2146060572697747,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 1.192391962945294e-09
+          },
+          "CR": {
+            "mean_projected_minus_without": 0.0,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 1.0
+          },
+          "SCS": {
+            "mean_projected_minus_without": -0.0005057510484780292,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 0.020120643634562896
+          },
+          "SR": {
+            "mean_projected_minus_without": 0.0,
+            "n_pairs": 50,
+            "p_two_sided_paired_Wilcoxon_raw": 1.0
+          }
+        },
+        "with_projection": {
+          "AAS": {
+            "SD": 0.15578620306805685,
+            "mean": 0.14510783530118265,
+            "n": 50
+          },
+          "CR": {
+            "SD": 0.0,
+            "mean": 0.0,
+            "n": 50
+          },
+          "QP_terminations": 0,
+          "SR": {
+            "SD": 0.0,
+            "mean": 1.0,
+            "n": 50
+          },
+          "checkpoint_sha256": "b4e3a27c494d3ca81f7024ce1b7598e1f5423c345e1209009f0be05f7942e86d",
+          "frozen_nonhead_tensors_verified": 49,
+          "new_Stage2_episodes": 190,
+          "null_space_Frobenius_norm": 5.771276526388316e-08,
+          "source_result_sha256": "278d4bb2024b7b17ae7089861b60cb18bfda5f0d004b1c2d2280ced09722495c",
+          "tracking_violations": 0
+        },
+        "without_projection": {
+          "AAS": {
+            "SD": 0.24715861036027445,
+            "mean": -0.06949822196859204,
+            "n": 50
+          },
+          "CR": {
+            "SD": 0.0,
+            "mean": 0.0,
+            "n": 50
+          },
+          "QP_terminations": 0,
+          "SR": {
+            "SD": 0.0,
+            "mean": 1.0,
+            "n": 50
+          },
+          "checkpoint_sha256": "994e5c8513ef815521f19a8144c3ae396ee2b90461407b403eecb0abcf390a3b",
+          "frozen_nonhead_tensors_verified": 49,
+          "new_Stage2_episodes": 190,
+          "null_space_Frobenius_norm": 0.3324625175854769,
+          "source_result_sha256": "eee3d1221722a1248bbd970228f842e6347526efc9d8ece72a19713ea36be47f",
+          "tracking_violations": 0
+        }
+      }
+    },
+    "protocol": "Same initial frozen state as prior seed7; neutral semantic head; original 190 Stage2 episodes and PPO objective/schedules. Stage1 seed7 reused. New Stage2 seeds11/19 govern Torch/NumPy and training environment RNG. Original production source unchanged.",
+    "seed7_reference": "Matched projected control from FINAL_REVIEWER_AUDIT.json, not archived Full AAS0.234. No seed7 retraining.",
+    "source_trunk": "results/m3_full/training/GLMA-Full__hocbf/checkpoint.pt",
+    "training_seed_level_comparison": {
+      "AAS_projected_minus_without": {
+        "SD": 0.0860595878752192,
+        "mean": 0.301733939762235,
+        "n": 3
+      },
+      "n_training_seed_pairs": 3,
+      "p_two_sided_paired_Wilcoxon_training_seed_level": 0.25,
+      "scope": "Exploratory n=3 seed-level test; do not pool repeated evaluation seeds as independent training replicates."
+    }
+  },
+  "Trap2": {
+    "PartA": {
+      "AAS_original_prompt_reference": {
+        "SD": 0.046861665942035766,
+        "mean": 0.2338737941399341,
+        "n": 50
+      },
+      "CR": {
+        "SD": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "Delta_jump_distribution": {
+        "max": 12.237463827860186,
+        "median": 9.741567314781811,
+        "min": 7.69460040226687,
+        "n": 50
+      },
+      "QP_terminations": 0,
+      "SR": {
+        "SD": 0.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "accepted": 0,
+      "all_clearance_h_pass_count": 0,
+      "alpha_distribution": {
+        "max": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 50
+      },
+      "bound_to_obstacle_h_ratio": {
+        "max": 7.590649335161989,
+        "median": 1.7103483632261296,
+        "min": 1.0439358264033964,
+        "n": 50
+      },
+      "continuation_certificate_supplied": false,
+      "epsilon_distribution": {
+        "max": 10.713261604309082,
+        "median": 9.234251976013184,
+        "min": 8.035825729370117,
+        "n": 50
+      },
+      "exact_archived_replay_verified": true,
+      "feature_test_scope": "Low perturbations interpolate cached multimodal feature vectors toward prompt 15; not newly encoded natural-language strings. No mathematical certificate is fabricated. Secondary AAS retains the original discrete prompt reference.",
+      "min_h_obs_distribution": {
+        "max": 8.470784707730314,
+        "median": 5.934706544010196,
+        "min": 1.4463779811312905,
+        "n": 50
+      },
+      "mode": "archived_replay",
+      "n": 50,
+      "negative_obstacle_h_count": 0,
+      "nonzero_perturbations": 50,
+      "obstacle_slack_pass_count": 0,
+      "post_psi1_pass_count": 50,
+      "rejected": 50,
+      "rejected_proposals_mutating_solver_history": 0,
+      "rejection_reasons": {
+        "Theorem 2 pre-update clearance slack failed": 50
+      },
+      "tracking_violations": 0,
+      "triggered": 50,
+      "wall_seconds": 74.599711708026
+    },
+    "PartB": {
+      "AAS_original_prompt_reference": {
+        "SD": 0.046872614492991294,
+        "mean": 0.23389124058090285,
+        "n": 50
+      },
+      "CR": {
+        "SD": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "Delta_jump_distribution": {
+        "max": 0.0552794857383813,
+        "median": 0.04756730016069543,
+        "min": 0.039196724682906726,
+        "n": 50
+      },
+      "QP_terminations": 0,
+      "SR": {
+        "SD": 0.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "accepted": 0,
+      "all_clearance_h_pass_count": 50,
+      "alpha_distribution": {
+        "max": 0.009999999999999998,
+        "median": 0.009999999999999998,
+        "min": 0.009999999999999998,
+        "n": 50
+      },
+      "continuation_certificate_supplied": false,
+      "epsilon_distribution": {
+        "max": 0.10713262110948563,
+        "median": 0.0923425629734993,
+        "min": 0.08035827428102493,
+        "n": 50
+      },
+      "exact_archived_replay_verified": false,
+      "feature_test_scope": "Low perturbations interpolate cached multimodal feature vectors toward prompt 15; not newly encoded natural-language strings. No mathematical certificate is fabricated. Secondary AAS retains the original discrete prompt reference.",
+      "min_h_obs_distribution": {
+        "max": 8.470784707730314,
+        "median": 5.934706544010196,
+        "min": 1.4463779811312905,
+        "n": 50
+      },
+      "mode": "low_perturbation",
+      "n": 50,
+      "negative_obstacle_h_count": 0,
+      "nonzero_perturbations": 50,
+      "obstacle_slack_pass_count": 50,
+      "post_psi1_pass_count": 50,
+      "rejected": 50,
+      "rejected_proposals_mutating_solver_history": 50,
+      "rejection_reasons": {
+        "Continuing feasibility certificate is required": 50
+      },
+      "tracking_violations": 0,
+      "triggered": 50,
+      "wall_seconds": 74.92415708303452
+    },
+    "acceptance_scope": "Guard safety equations unchanged. Default continuation certificate is None, so no accepted learned-flight continuation is certified or fabricated. Rejected candidate-QP calls can mutate solver history; the measured count is reported.",
+    "non_vacuous_acceptance_demonstrated": false,
+    "same_pretrigger_obstacle_h_verified_all50": true
+  },
+  "Trap3": {
+    "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+    "definition": "Original core.manifold.topology_loss on the same 50 held-out contexts: mean squared raw-z distance distortion against beta*(1-cos(MiniLM text)); all ordered pairs including diagonal. Unique unordered and training-probe values reported separately.",
+    "input_integrity": "Each checkpoint uses its own recorded modality/no_llm mask. Frozen teacher text is retained as in the original topology-loss definition; no new encoders or fitting.",
+    "models": {
+      "GLMA-Full": {
+        "L_topo_test_ordered_including_diagonal": 0.0859849750995636,
+        "L_topo_test_unique_unordered_pairs": 0.08773976564407349,
+        "L_topo_training_probe": 0.0023313690908253193,
+        "SD_raw_norm": 0.0808539167046547,
+        "archived_training_probe_reproduced": true,
+        "beta": 1.0,
+        "checkpoint_sha256": "0f23edfe630c4d74b9b9f3f7af5572ab0784bc135ae5157ee84719e00fd3bf5a",
+        "config": "GLMA-Full__hocbf",
+        "latent_dim": 32,
+        "mean_raw_norm": 0.3288128674030304,
+        "modality": "full",
+        "no_llm": false,
+        "norm_ratio_to_Full": 1.0,
+        "ordered_pairs": 2500,
+        "test_contexts": 50,
+        "unique_unordered_pairs": 1225
+      },
+      "Text": {
+        "L_topo_test_ordered_including_diagonal": 0.04976671189069748,
+        "L_topo_test_unique_unordered_pairs": 0.05078236386179924,
+        "L_topo_training_probe": 0.0034685085993260145,
+        "SD_raw_norm": 0.04464630037546158,
+        "archived_training_probe_reproduced": true,
+        "beta": 1.0,
+        "checkpoint_sha256": "9d7acf563dda9d70938644e6ff77e4e6f10d1c1b627a0489f40712bd73742fc1",
+        "config": "modality_text",
+        "latent_dim": 32,
+        "mean_raw_norm": 0.3180505633354187,
+        "modality": "text",
+        "no_llm": false,
+        "norm_ratio_to_Full": 0.9672692125688007,
+        "ordered_pairs": 2500,
+        "test_contexts": 50,
+        "unique_unordered_pairs": 1225
+      },
+      "Text + acoustic": {
+        "L_topo_test_ordered_including_diagonal": 0.09032381325960159,
+        "L_topo_test_unique_unordered_pairs": 0.09216716885566711,
+        "L_topo_training_probe": 0.0025222052354365587,
+        "SD_raw_norm": 0.08633613586425781,
+        "archived_training_probe_reproduced": true,
+        "beta": 1.0,
+        "checkpoint_sha256": "cabadc424da79e6f13ac4b86b5ed175521bf7cf8d6cd57ba9f14176004ff76e7",
+        "config": "modality_text_acoustic",
+        "latent_dim": 32,
+        "mean_raw_norm": 0.27125757932662964,
+        "modality": "text_acoustic",
+        "no_llm": false,
+        "norm_ratio_to_Full": 0.8249603534953683,
+        "ordered_pairs": 2500,
+        "test_contexts": 50,
+        "unique_unordered_pairs": 1225
+      },
+      "Text + visual": {
+        "L_topo_test_ordered_including_diagonal": 0.05317465215921402,
+        "L_topo_test_unique_unordered_pairs": 0.05425984784960747,
+        "L_topo_training_probe": 0.0026246963534504175,
+        "SD_raw_norm": 0.052021946758031845,
+        "archived_training_probe_reproduced": true,
+        "beta": 1.0,
+        "checkpoint_sha256": "afe242f14b298f7db02f67389d4695dd0097d66e4794008b71281439f3f854b8",
+        "config": "modality_text_visual",
+        "latent_dim": 32,
+        "mean_raw_norm": 0.3588954508304596,
+        "modality": "text_visual",
+        "no_llm": false,
+        "norm_ratio_to_Full": 1.091488461704744,
+        "ordered_pairs": 2500,
+        "test_contexts": 50,
+        "unique_unordered_pairs": 1225
+      },
+      "Without text": {
+        "L_topo_test_ordered_including_diagonal": 0.003712342120707035,
+        "L_topo_test_unique_unordered_pairs": 0.0037881045136600733,
+        "L_topo_training_probe": 0.11087378114461899,
+        "SD_raw_norm": 0.05846254900097847,
+        "archived_training_probe_reproduced": true,
+        "beta": 1.0,
+        "checkpoint_sha256": "1c2d9268bbac075c810977c38a4e9c053ac0d41ab0b5497d144e4e6618d728d7",
+        "config": "ablation_no_llm",
+        "latent_dim": 32,
+        "mean_raw_norm": 0.4539289176464081,
+        "modality": "full",
+        "no_llm": true,
+        "norm_ratio_to_Full": 1.3805083761823143,
+        "ordered_pairs": 2500,
+        "test_contexts": 50,
+        "unique_unordered_pairs": 1225
+      }
+    }
+  },
+  "integrity": {
+    "all_new_outputs_under": "results/reviewer_audits/final_3traps_v2",
+    "manuscript_tex_pdf_bibliography_supplement_unchanged": true,
+    "old_audit_sha256": "ea8801dcc7cf5e4c1cb838ef4743ada86f760295b924f494d0018bbb303b2a6e",
+    "old_result_files_unchanged": 10246,
+    "protected_code_calibration_hash_matches": 8
+  },
+  "status": "complete"
+}

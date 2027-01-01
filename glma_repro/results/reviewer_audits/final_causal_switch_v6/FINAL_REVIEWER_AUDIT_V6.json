@@ -1,0 +1,439 @@
+{
+  "ExperimentA": {
+    "additional_control_user_approved": true,
+    "archived_V4_trunk19_result_not_used_as_matched_cell": "V4 had188 Stage2 episodes with continued post-Stage1 RNG, rather than a fresh190-episode arm.",
+    "causal_scope": "Controlled whole frozen-checkpoint-bundle swaps at two Stage2 RNG settings. The bundle includes navigation, adapter, normalization and safety/control maps; this does NOT isolate actor authority alone, and is not a multi-Stage1-seed causal population estimate.",
+    "match_definition": "All190 episodes, original projected paired PPO, neutral head, fresh Stage2 Torch/NumPy/env RNG and V2 episode clock130..319, same50 paired tests and locked calibration. Trunk19 really completed132 Stage1 episodes and froze snapshot index60; bookkeeping clock is rebased explicitly.",
+    "matched_2x2_cells": [
+      {
+        "AAS": {
+          "SD": 0.15578620306805685,
+          "mean": 0.14510783530118265,
+          "n": 50
+        },
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 50
+        },
+        "QP_terminations": 0,
+        "SCS": {
+          "SD": 0.01260020550018816,
+          "mean": 0.9693440082106008,
+          "n": 50
+        },
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 50
+        },
+        "Stage2_RNG_seed": 7,
+        "checkpoint_sha256": "b4e3a27c494d3ca81f7024ce1b7598e1f5423c345e1209009f0be05f7942e86d",
+        "interp_QP_terminations": 0,
+        "interp_max_speed_m_s": 0.7492960222246302,
+        "interp_min_speed_m_s": 0.4212636186511876,
+        "interp_rho": 0.9999999999999999,
+        "interp_speed_span_m_s": 0.3280324035734426,
+        "interp_tracking_violations": 0,
+        "new_Stage2_episodes": 190,
+        "tracking_violations": 0,
+        "training_reused_archived_V2_cell": true,
+        "trunk_training_seed": 7
+      },
+      {
+        "AAS": {
+          "SD": 0.02585031554147675,
+          "mean": 0.2505980844716913,
+          "n": 50
+        },
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 50
+        },
+        "QP_terminations": 0,
+        "SCS": {
+          "SD": 0.011960015450449326,
+          "mean": 0.9695259961649438,
+          "n": 50
+        },
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 50
+        },
+        "Stage2_RNG_seed": 19,
+        "checkpoint_sha256": "379d8aae43e3ed04f1c825a0a3672f4295285ef23cd3a106f44a275ba1a24a9d",
+        "interp_QP_terminations": 0,
+        "interp_max_speed_m_s": 0.7266823569208092,
+        "interp_min_speed_m_s": 0.44315606807310676,
+        "interp_rho": 0.9999999999999999,
+        "interp_speed_span_m_s": 0.2835262888477024,
+        "interp_tracking_violations": 0,
+        "new_Stage2_episodes": 190,
+        "tracking_violations": 0,
+        "training_reused_archived_V2_cell": true,
+        "trunk_training_seed": 7
+      },
+      {
+        "AAS": {
+          "SD": 0.029731154969948926,
+          "mean": -0.2533274795031184,
+          "n": 50
+        },
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 50
+        },
+        "QP_terminations": 0,
+        "SCS": {
+          "SD": 0.018613446247532372,
+          "mean": 0.9715406737019464,
+          "n": 50
+        },
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 50
+        },
+        "Stage2_RNG_seed": 7,
+        "checkpoint_sha256": "916f962406ce2b049a335941b08eab8942e331128ca859b96d4d0b9528671a0f",
+        "interp_QP_terminations": 0,
+        "interp_max_speed_m_s": 0.3280088670472541,
+        "interp_min_speed_m_s": 0.2900744162208487,
+        "interp_rho": 0.8999999999999998,
+        "interp_speed_span_m_s": 0.03793445082640545,
+        "interp_tracking_violations": 0,
+        "new_Stage2_episodes": 190,
+        "tracking_violations": 0,
+        "training_reused_archived_V2_cell": false,
+        "trunk_training_seed": 19
+      },
+      {
+        "AAS": {
+          "SD": 0.027930126807908462,
+          "mean": -0.2591790492060617,
+          "n": 50
+        },
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 50
+        },
+        "QP_terminations": 0,
+        "SCS": {
+          "SD": 0.0166405042808764,
+          "mean": 0.9747550249836887,
+          "n": 50
+        },
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 50
+        },
+        "Stage2_RNG_seed": 19,
+        "checkpoint_sha256": "31a5060134217af0380c14fd1610b9b2d57767fe9528c8aa66fa0c6b40ff9e69",
+        "interp_QP_terminations": 0,
+        "interp_max_speed_m_s": 0.4286841960995774,
+        "interp_min_speed_m_s": 0.37512613621291735,
+        "interp_rho": 0.8999999999999998,
+        "interp_speed_span_m_s": 0.05355805988666007,
+        "interp_tracking_violations": 0,
+        "new_Stage2_episodes": 190,
+        "tracking_violations": 0,
+        "training_reused_archived_V2_cell": false,
+        "trunk_training_seed": 19
+      }
+    ],
+    "trunk19_minus_trunk7_at_fixed_S2_RNG": {
+      "19": {
+        "AAS": -0.509777133677753,
+        "CR": 0.0,
+        "SCS": 0.005229028818744874,
+        "SR": 0.0
+      },
+      "7": {
+        "AAS": -0.39843531480430106,
+        "CR": 0.0,
+        "SCS": 0.002196665491345562,
+        "SR": 0.0
+      }
+    }
+  },
+  "ExperimentB": {
+    "curve": {
+      "0.01": {
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 50
+        },
+        "QP_terminations": 0,
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 50
+        },
+        "accepted": 50,
+        "accepted_only_post_height_delta_m": {
+          "SD": 0.00012534314174865503,
+          "mean": -0.00010539491481418307,
+          "n": 50
+        },
+        "accepted_only_post_speed_delta_m_s": {
+          "SD": 0.0008171839803524613,
+          "mean": 0.0008835447589373734,
+          "n": 50
+        },
+        "alpha": 0.01,
+        "formal_infinite_horizon_certificate": false,
+        "operational_callback": true,
+        "post_height_delta_m": {
+          "SD": 0.00012534314174865503,
+          "mean": -0.00010539491481418307,
+          "n": 50
+        },
+        "post_speed_delta_m_s": {
+          "SD": 0.0008171839803524613,
+          "mean": 0.0008835447589373734,
+          "n": 50
+        },
+        "rejected": 0,
+        "rejected_replay_max_metric_difference": 0.0,
+        "rejected_solver_mutation_count": 0,
+        "rejection_reasons": {},
+        "tracking_violations": 0,
+        "triggered": 50,
+        "zero_post_samples_episodes": 0
+      },
+      "0.1": {
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 50
+        },
+        "QP_terminations": 0,
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 50
+        },
+        "accepted": 50,
+        "accepted_only_post_height_delta_m": {
+          "SD": 0.0013312163334371343,
+          "mean": -0.0013327870452132507,
+          "n": 50
+        },
+        "accepted_only_post_speed_delta_m_s": {
+          "SD": 0.00660847086162966,
+          "mean": 0.007668779916322474,
+          "n": 50
+        },
+        "alpha": 0.1,
+        "formal_infinite_horizon_certificate": false,
+        "operational_callback": true,
+        "post_height_delta_m": {
+          "SD": 0.0013312163334371343,
+          "mean": -0.0013327870452132507,
+          "n": 50
+        },
+        "post_speed_delta_m_s": {
+          "SD": 0.00660847086162966,
+          "mean": 0.007668779916322474,
+          "n": 50
+        },
+        "rejected": 0,
+        "rejected_replay_max_metric_difference": 0.0,
+        "rejected_solver_mutation_count": 0,
+        "rejection_reasons": {},
+        "tracking_violations": 0,
+        "triggered": 50,
+        "zero_post_samples_episodes": 0
+      },
+      "0.25": {
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 50
+        },
+        "QP_terminations": 0,
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 50
+        },
+        "accepted": 44,
+        "accepted_only_post_height_delta_m": {
+          "SD": 0.003147586750787081,
+          "mean": -0.0027508436263006353,
+          "n": 44
+        },
+        "accepted_only_post_speed_delta_m_s": {
+          "SD": 0.014604408635959834,
+          "mean": 0.01540034643668251,
+          "n": 44
+        },
+        "alpha": 0.25,
+        "formal_infinite_horizon_certificate": false,
+        "operational_callback": true,
+        "post_height_delta_m": {
+          "SD": 0.0030837576596729472,
+          "mean": -0.0024207423911445326,
+          "n": 50
+        },
+        "post_speed_delta_m_s": {
+          "SD": 0.01458520179498061,
+          "mean": 0.013552304864280612,
+          "n": 50
+        },
+        "rejected": 6,
+        "rejected_replay_max_metric_difference": 0.0,
+        "rejected_solver_mutation_count": 0,
+        "rejection_reasons": {
+          "Theorem 2 pre-update clearance slack failed": 6
+        },
+        "tracking_violations": 0,
+        "triggered": 50,
+        "zero_post_samples_episodes": 0
+      },
+      "0.5": {
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 50
+        },
+        "QP_terminations": 0,
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 50
+        },
+        "accepted": 33,
+        "accepted_only_post_height_delta_m": {
+          "SD": 0.006354973662984986,
+          "mean": -0.00625325588817209,
+          "n": 33
+        },
+        "accepted_only_post_speed_delta_m_s": {
+          "SD": 0.01645627343391816,
+          "mean": 0.022150743427180528,
+          "n": 33
+        },
+        "alpha": 0.5,
+        "formal_infinite_horizon_certificate": false,
+        "operational_callback": true,
+        "post_height_delta_m": {
+          "SD": 0.005943750096871019,
+          "mean": -0.004127148886193557,
+          "n": 50
+        },
+        "post_speed_delta_m_s": {
+          "SD": 0.017006025285371273,
+          "mean": 0.014619490661939148,
+          "n": 50
+        },
+        "rejected": 17,
+        "rejected_replay_max_metric_difference": 0.0,
+        "rejected_solver_mutation_count": 0,
+        "rejection_reasons": {
+          "Theorem 2 pre-update clearance slack failed": 17
+        },
+        "tracking_violations": 0,
+        "triggered": 50,
+        "zero_post_samples_episodes": 0
+      },
+      "1.0": {
+        "CR": {
+          "SD": 0.0,
+          "mean": 0.0,
+          "n": 50
+        },
+        "QP_terminations": 0,
+        "SR": {
+          "SD": 0.0,
+          "mean": 1.0,
+          "n": 50
+        },
+        "accepted": 0,
+        "accepted_only_post_height_delta_m": null,
+        "accepted_only_post_speed_delta_m_s": null,
+        "alpha": 1.0,
+        "formal_infinite_horizon_certificate": false,
+        "operational_callback": true,
+        "post_height_delta_m": {
+          "SD": 2.496075165340831e-16,
+          "mean": 8.881784197001253e-18,
+          "n": 50
+        },
+        "post_speed_delta_m_s": {
+          "SD": 1.2130819000722163e-16,
+          "mean": -1.1102230246251566e-17,
+          "n": 50
+        },
+        "rejected": 50,
+        "rejected_replay_max_metric_difference": 0.0,
+        "rejected_solver_mutation_count": 0,
+        "rejection_reasons": {
+          "Theorem 2 pre-update clearance slack failed": 50
+        },
+        "tracking_violations": 0,
+        "triggered": 50,
+        "zero_post_samples_episodes": 0
+      }
+    },
+    "protocol": {
+      "AAS_note": "Feature-interpolated candidates have no exact discrete prompt target. Secondary logged AAS retains original prompt and is not interpreted as switched alignment.",
+      "alphas": [
+        0.01,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+      "callback": "Return True after the validated candidate one-step QP succeeds. Empirical operational gate ONLY; NOT an infinite-horizon Theorem3 certificate.",
+      "candidate": "s_old + alpha * (cached_context15 - s_old), all modalities as V2 PartB",
+      "checkpoint_sha256": "0f23edfe630c4d74b9b9f3f7af5572ab0784bc135ae5157ee84719e00fd3bf5a",
+      "delta_scope": "Per-episode post-window endpoints differ if termination times differ. Accepted-only and all50 contrasts both reported; not a fixed-time causal effect.",
+      "guard_math": "Unchanged core.hocbf_qp.SemanticZOH.propose and guarded_update.",
+      "post_delta_definition": "For each seed, new post-step148 mean minus archived unswitched post-step148 mean. Archived post mean = (archived whole-episode mean*steps - identical replayed prefix sum)/(steps-148). No inferred trajectories or extra baseline fitting.",
+      "reference": "Unchanged V2 PartB / SwarmEnv.propose_semantics zero Nx3 action reference.",
+      "target_prompt_id": 15,
+      "transaction": "Candidate solve on isolated solver copy with fresh OSQP; accepted solver/context committed. Rejected previous_a/previous_reference and semantic tick restored; original live OSQP untouched.",
+      "trigger_seconds": 2.96,
+      "trigger_step": 148
+    },
+    "status": "complete",
+    "wall_seconds": 334.1793381248135
+  },
+  "grep": {
+    "actual_abstract_source": {
+      "line": 50,
+      "text": "\\looseness=-1 We study weakly-supervised, language-conditioned 3D swarm control from sparse anchors. Generative Latent Manifold Alignment (GLMA) couples distance-supervised contraction, rank-two anchor-span projection and two-stage learning (mature-trunk freezing before episodic head optimization) with guarded high-order control barrier functions (HO-CBF) enforced by a quadratic program (QP). The seed-7 main grid covers 54 configurations, 21 jobs, nine families, 5,750 episodes and 50 paired test seeds. GLMA-Full attains success/collision rates (SR/CR) $1.000/0.000$, held-out Affective Alignment Score (AAS) $0.234\\pm0.047$: gains $0.310$ over the social force model (SFM) and $0.484/0.300$ over removing distance supervision/spatial attention ($p_{\\rm adj}\\le7.80\\times10^{-11}$), with $3.1\\times$ wider Care--Urgency span. Three end-to-end seeds repeat SR/CR $1.000/0.000$; 2/3 reproduce positive AAS and monotonic Care--Urgency sweeps ($\\rho=1.000$, spans $0.224/0.255$\\,m/s). Seed 19 freezes an early low-authority fallback trunk (AAS $-0.252$, $\\rho=-0.600$); mean AAS is $0.052\\pm0.265$. Frozen-trunk projection repeats yield $0.209/-0.093$ AAS; a matched one-phase schedule yields $-0.256$. These observations do not isolate causality; stress suites and physical/probe diagnostics qualify deployment. Anonymized code and paired-seed audit artifacts accompany this work."
+    },
+    "compiled_first_page_2of3_count": 1,
+    "note": "Current preamble shifted the abstract to source line50; line44 is bibliography-format code, not abstract text.",
+    "requested_source_line44": {
+      "line": 44,
+      "text": "\\renewcommand{\\thebibliography}[1]{\\GLMAbibliography{#1}\\setlength{\\baselineskip}{9.2pt}}"
+    },
+    "truncated_2slash_present": false
+  },
+  "integrity": {
+    "archived_results_files_unchanged": 12396,
+    "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+    "manuscript_tex_pdf_bib_supplement_unchanged": true,
+    "original_Holm_family_unchanged": 279,
+    "protected_core_calibration_hash_matches": 8
+  },
+  "limitations": [
+    "The operational callback is empirical one-step feasibility, not a formal infinite-horizon Theorem3 continuation certificate. Accepted samples establish only observed finite-horizon outcomes.",
+    "Candidate-QP solves use isolated copies and fresh OSQP workspaces. Rejected live OSQP states and slew histories remain untouched; accepted candidate histories are committed.",
+    "Switches interpolate cached feature vectors toward prompt15, not newly encoded natural-language strings. Alpha changes all modalities that differ in those contexts.",
+    "Post-switch deltas pair post148 episode-window means, whose end times may differ; this is not a common fixed-time causal effect. Accepted-only deltas are also saved.",
+    "Archived unswitched post means are reconstructed algebraically from archived episode means and the identical replayed prefix; no unavailable per-step archived traces are claimed.",
+    "400-step interpolation probes measure fixed-context modulation, not goal-arrival SR."
+  ],
+  "status": "complete"
+}

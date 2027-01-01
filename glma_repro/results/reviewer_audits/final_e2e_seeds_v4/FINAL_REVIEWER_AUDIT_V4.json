@@ -1,0 +1,1285 @@
+{
+  "aggregate_across_3_independent_training_seeds": {
+    "AAS": {
+      "SD": 0.26475767048273235,
+      "mean": 0.05173398216174844,
+      "n": 3
+    },
+    "CR": {
+      "SD": 0.0,
+      "mean": 0.0,
+      "n": 3
+    },
+    "QP_terminations": {
+      "SD": 0.0,
+      "mean": 0.0,
+      "n": 3
+    },
+    "SCS": {
+      "SD": 0.002400738516749567,
+      "mean": 0.9708051289109337,
+      "n": 3
+    },
+    "SR": {
+      "SD": 0.0,
+      "mean": 1.0,
+      "n": 3
+    },
+    "stage1_transition_after_episode": {
+      "SD": 1.1547005383792515,
+      "mean": 130.66666666666666,
+      "n": 3
+    },
+    "tracking_violations": {
+      "SD": 0.0,
+      "mean": 0.0,
+      "n": 3
+    }
+  },
+  "aggregation_definition": "Mean and sample SD of the three independent training-seed means (n=3), not an SD treating 150 paired evaluation episodes as independent training replicates. QP/Track aggregate means and SDs are across the 3 per-seed 50-episode event totals.",
+  "integrity": {
+    "archived_result_files_unchanged": 10755,
+    "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+    "manuscript_tex_pdf_supplement_bib_unchanged": true,
+    "original_Holm_family_unchanged": 279,
+    "protected_core_calibration_hash_matches": 8,
+    "source_trainer_sha256": "21610a8317122df8acb1c3f6601d23fa07e46e2578c9328155691fdb7b39eb1f",
+    "threads_per_worker": 1,
+    "training_workers": 2,
+    "unmodified_original_training_algorithm": true
+  },
+  "latex_check": {
+    "checked_rows": {
+      "Cluttered lab": {
+        "CR_cell": "0",
+        "columns": 5
+      },
+      "Early switch": {
+        "CR_cell": "0",
+        "columns": 5
+      },
+      "Gantry": {
+        "CR_cell": "0",
+        "columns": 5
+      }
+    },
+    "latest_compilation_overfull_hbox_above_5pt": 0,
+    "latest_compilation_overfull_hbox_count": 0,
+    "run_m3_literal_source_spacing": true,
+    "source_lines": [
+      {
+        "line": 432,
+        "text": "\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lrrrr@{}}\\toprule"
+      },
+      {
+        "line": 433,
+        "text": "Stress/generalization & SR & CR & AAS & Boundary\\\\\\midrule"
+      },
+      {
+        "line": 434,
+        "text": "Density 0.1 & $0.900\\pm0.303$ & 0 & $0.012\\pm0.235$ & 2 QP stops \\\\"
+      },
+      {
+        "line": 436,
+        "text": "Density 0.5 & $0.360\\pm0.485$ & 0 & $-0.200\\pm0.114$ & 6 QP stops \\\\"
+      },
+      {
+        "line": 437,
+        "text": "Cluttered lab & $1.000\\pm0.000$ & 0 & $-0.231\\pm0.050$ & APF/ORCA CR=1 \\\\"
+      },
+      {
+        "line": 438,
+        "text": "Gantry & $1.000\\pm0.000$ & 0 & $0.266\\pm0.023$ & ORCA also SR=1 \\\\"
+      },
+      {
+        "line": 439,
+        "text": "Acoustic $-10$\\,dB & $1.000\\pm0.000$ & 0 & $0.192\\pm0.112$ & Waveform noise \\\\"
+      },
+      {
+        "line": 442,
+        "text": "Contradictory prompts & $1.000\\pm0.000$ & 0 & $0.078\\pm0.023$ & Prompts 15--16 \\\\"
+      },
+      {
+        "line": 443,
+        "text": "Early switch (2.96\\,s) & $1.000\\pm0.000$ & 0 & $0.234\\pm0.047$ & 50/50 rejected \\\\"
+      },
+      {
+        "line": 444,
+        "text": "\\bottomrule\\end{tabular*}"
+      },
+      {
+        "line": 475,
+        "text": "\\noindent\\texttt{python -u bench/run\\_m3.py {-}{-}preset full {-}{-}workers 4 {-}{-}resume}\\par"
+      }
+    ],
+    "status": "pass",
+    "tex_modified": false
+  },
+  "limitations": [
+    "Mean obstacle clearance, mean AAS acceleration-jerk, and exact Full/Joint grand-mean 4D behavior cannot be reconstructed from the archived main-suite JSONs; no trajectories exist for those configs. Missing fields remain null.",
+    "RMS position-difference jerk is reported separately and never substituted for the AAS mean-jerk feature.",
+    "Constant-descriptor AAS calculations are explicit mathematical counterfactuals, not extra physical rollouts or fabricated policy results."
+  ],
+  "neutral_constant_behavior_audit": {
+    "calibration_center_neutral": {
+      "B": [
+        0.5888251901979505,
+        0.5044871713463321,
+        0.37175664412536147,
+        0.029751883047967893
+      ],
+      "mean_AAS": 0.0,
+      "per_prompt_AAS": {
+        "12": 0.0,
+        "13": 0.0,
+        "14": 0.0
+      },
+      "scope": "Explicit analytical neutral reference equal to the locked calibration center, using the canonical zero-vector convention; not a measured GLMA or Joint mean."
+    },
+    "calibration_sha256": "d1a12126c65179ba0be68ab310ef055538a22b1d81ec12f6df98c8a2cc5494d0",
+    "conclusion": "-0.256 is not a universal neutral baseline. A constant descriptor can score positive or negative; the near -0.256 cluster lies near the rank-2 probe negative envelope for these held-out references. Positive mean AAS alone does not establish physical prompt modulation.",
+    "constant_behavior_geometry": {
+      "W_column_norms": [
+        0.05449680188101882,
+        0.05643289816918275,
+        0.004451119645545741,
+        0.03668880875962054
+      ],
+      "W_rank": 2,
+      "equal_3_prompt_mean_score_bounds": [
+        -0.2588007626178948,
+        0.2588007626178948
+      ],
+      "proof": "For constant B with nonzero y=W_eval standardized(B), q=y/||y|| lies in col(W). mean AAS=q^T rbar. Extremes are +/-||Proj_col(W) rbar||; B=calibration center yields zero.",
+      "scope": "Algebraic bounds over all standardized descriptor vectors, not a physical-policy feasibility guarantee.",
+      "weighted_50_seed_mean_score_bounds": [
+        -0.2570895408607827,
+        0.2570895408607827
+      ]
+    },
+    "constant_saved_calibration_descriptors": [
+      {
+        "constant_descriptor_B": [
+          0.8232164203618774,
+          0.4791685029578699,
+          0.31606700928353876,
+          0.051382743527215155
+        ],
+        "mean_AAS_50_seed_weights": 0.2435686492943948,
+        "mean_AAS_equal_prompt_weights": 0.24412628791440594,
+        "per_prompt_AAS": {
+          "12": 0.2692661522581849,
+          "13": 0.19247552589845907,
+          "14": 0.27063718558657385
+        },
+        "saved_calibration_row": 0,
+        "training_label": 0
+      },
+      {
+        "constant_descriptor_B": [
+          0.5660347384651438,
+          0.5678529993012444,
+          0.3176193864874955,
+          0.01712678571612449
+        ],
+        "mean_AAS_50_seed_weights": -0.10212009634529616,
+        "mean_AAS_equal_prompt_weights": -0.09979754884048488,
+        "per_prompt_AAS": {
+          "12": -0.1939452700505175,
+          "13": -0.01663965464571861,
+          "14": -0.08880772182521851
+        },
+        "saved_calibration_row": 1,
+        "training_label": 1
+      },
+      {
+        "constant_descriptor_B": [
+          0.4433060396296343,
+          0.4747705804548569,
+          0.29826609801249326,
+          0.013053457381817879
+        ],
+        "mean_AAS_50_seed_weights": -0.23229479872497358,
+        "mean_AAS_equal_prompt_weights": -0.23522029621837193,
+        "per_prompt_AAS": {
+          "12": -0.18090958335457005,
+          "13": -0.2435489281791172,
+          "14": -0.28120237712142854
+        },
+        "saved_calibration_row": 2,
+        "training_label": 2
+      },
+      {
+        "constant_descriptor_B": [
+          0.7870786278602566,
+          0.46837277114819864,
+          0.4222019363893271,
+          0.051875439313870855
+        ],
+        "mean_AAS_50_seed_weights": 0.23732137476597928,
+        "mean_AAS_equal_prompt_weights": 0.23762745681500105,
+        "per_prompt_AAS": {
+          "12": 0.26988209029403315,
+          "13": 0.18159345537090893,
+          "14": 0.26140682478006105
+        },
+        "saved_calibration_row": 3,
+        "training_label": 0
+      },
+      {
+        "constant_descriptor_B": [
+          0.5259785904569354,
+          0.558105883282319,
+          0.3819911903014257,
+          0.022503960444521902
+        ],
+        "mean_AAS_50_seed_weights": -0.1178766743574191,
+        "mean_AAS_equal_prompt_weights": -0.11575246509943697,
+        "per_prompt_AAS": {
+          "12": -0.2062195078278613,
+          "13": -0.03315713245635378,
+          "14": -0.10788075501409586
+        },
+        "saved_calibration_row": 4,
+        "training_label": 1
+      },
+      {
+        "constant_descriptor_B": [
+          0.43172728632737406,
+          0.4709937754964073,
+          0.3866431518601881,
+          0.013646670597501052
+        ],
+        "mean_AAS_50_seed_weights": -0.23339427767150644,
+        "mean_AAS_equal_prompt_weights": -0.23629719469414054,
+        "per_prompt_AAS": {
+          "12": -0.1829208044129265,
+          "13": -0.24378885455010965,
+          "14": -0.28218192511938545
+        },
+        "saved_calibration_row": 5,
+        "training_label": 2
+      },
+      {
+        "constant_descriptor_B": [
+          0.7482703278236936,
+          0.48056773121769486,
+          0.4093391369350463,
+          0.06150742107554271
+        ],
+        "mean_AAS_50_seed_weights": 0.24336766464443788,
+        "mean_AAS_equal_prompt_weights": 0.24391646117301602,
+        "per_prompt_AAS": {
+          "12": 0.26930971944778437,
+          "13": 0.19210666054641004,
+          "14": 0.2703330035248536
+        },
+        "saved_calibration_row": 6,
+        "training_label": 0
+      },
+      {
+        "constant_descriptor_B": [
+          0.5434843461281347,
+          0.565575335779212,
+          0.42066999594147825,
+          0.020254047778440365
+        ],
+        "mean_AAS_50_seed_weights": -0.09278942605257988,
+        "mean_AAS_equal_prompt_weights": -0.09035700286735261,
+        "per_prompt_AAS": {
+          "12": -0.1864365710274359,
+          "13": -0.007048230257909495,
+          "14": -0.07758620731671244
+        },
+        "saved_calibration_row": 7,
+        "training_label": 1
+      },
+      {
+        "constant_descriptor_B": [
+          0.43033033472850507,
+          0.47497696247918497,
+          0.39301189191726,
+          0.0164164215966766
+        ],
+        "mean_AAS_50_seed_weights": -0.23539299781045564,
+        "mean_AAS_equal_prompt_weights": -0.23825275267335178,
+        "per_prompt_AAS": {
+          "12": -0.18664397478337752,
+          "13": -0.2441720479359093,
+          "14": -0.2839422353007685
+        },
+        "saved_calibration_row": 8,
+        "training_label": 2
+      }
+    ],
+    "definition": "AAS(B,p) = cosine(W_eval ((B-behavior_mean)/behavior_scale), eval_text[p]-reference_mean). Constant B still gives prompt-dependent cosine.",
+    "descriptor_order": [
+      "mean speed m/s",
+      "mean height / 3",
+      "mean nonnegative obstacle clearance / 5",
+      "mean acceleration-difference jerk / 10"
+    ],
+    "empirical_Full_or_Joint_mean_B_available": false,
+    "missing_fields": "The requested exact Full/Joint grand-mean B cannot be reconstructed from these JSONs: mean obstacle clearance and mean AAS jerk were not saved. RMS normalized jerk is not substituted.",
+    "status": "complete_analytical_check_with_archived_descriptor_limit"
+  },
+  "per_independent_training_seed": {
+    "11": {
+      "AAS": {
+        "SD": 0.1705189432594015,
+        "mean": 0.1733033029132936,
+        "n": 50
+      },
+      "CR": {
+        "SD": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "QP_terminations": 0,
+      "SCS": {
+        "SD": 0.01312289705001756,
+        "mean": 0.9688868323049208,
+        "n": 50
+      },
+      "SR": {
+        "SD": 0.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "first_stage2_episode_ordinal": 131,
+      "stage1_transition_after_episode": 130,
+      "tracking_violations": 0,
+      "training": {
+        "all_parameters_finite": true,
+        "checkpoint_sha256": "bac5c98c769f5477c2f4dedad0ab2fcc6c73495a481ae6541587e447cca1d21a",
+        "final_topology_loss": 0.0028846117202192545,
+        "first_stage2_episode_ordinal": 131,
+        "initial_topology_loss": 0.44850820302963257,
+        "seed": 11,
+        "stage1_completed_episodes_at_transition": 130,
+        "stage2_episodes": 190,
+        "training_complete": true,
+        "training_episodes": 320,
+        "training_steps": 252688,
+        "training_wall_seconds": 633.4400108340196,
+        "unmodified_trainer_sha256": "21610a8317122df8acb1c3f6601d23fa07e46e2578c9328155691fdb7b39eb1f"
+      }
+    },
+    "19": {
+      "AAS": {
+        "SD": 0.02975865732520336,
+        "mean": -0.25197515056798236,
+        "n": 50
+      },
+      "CR": {
+        "SD": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "QP_terminations": 0,
+      "SCS": {
+        "SD": 0.01858861807595935,
+        "mean": 0.9734973810839734,
+        "n": 50
+      },
+      "SR": {
+        "SD": 0.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "first_stage2_episode_ordinal": 133,
+      "stage1_transition_after_episode": 132,
+      "tracking_violations": 0,
+      "training": {
+        "all_parameters_finite": true,
+        "checkpoint_sha256": "d4663f817db9726a057abcb8ab55be45072484714009a8d4345c38bb3a81bc82",
+        "final_topology_loss": 0.0030827277805656195,
+        "first_stage2_episode_ordinal": 133,
+        "initial_topology_loss": 0.4468318223953247,
+        "seed": 19,
+        "stage1_completed_episodes_at_transition": 132,
+        "stage2_episodes": 188,
+        "training_complete": true,
+        "training_episodes": 320,
+        "training_steps": 360464,
+        "training_wall_seconds": 881.2953729999717,
+        "unmodified_trainer_sha256": "21610a8317122df8acb1c3f6601d23fa07e46e2578c9328155691fdb7b39eb1f"
+      }
+    },
+    "7": {
+      "AAS": {
+        "SD": 0.046861665942035766,
+        "mean": 0.2338737941399341,
+        "n": 50
+      },
+      "CR": {
+        "SD": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "QP_terminations": 0,
+      "SCS": {
+        "SD": 0.012016615925882112,
+        "mean": 0.9700311733439068,
+        "n": 50
+      },
+      "SR": {
+        "SD": 0.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "first_stage2_episode_ordinal": 131,
+      "stage1_transition_after_episode": 130,
+      "tracking_violations": 0,
+      "training": {
+        "checkpoint_sha256": "0f23edfe630c4d74b9b9f3f7af5572ab0784bc135ae5157ee84719e00fd3bf5a",
+        "final_topology_loss": 0.0023313690908253193,
+        "first_stage2_episode_ordinal": 131,
+        "initial_topology_loss": 0.4453996419906616,
+        "seed": 7,
+        "stage1_completed_episodes_at_transition": 130,
+        "stage2_episodes": 190,
+        "training_complete": true,
+        "training_episodes": 320,
+        "training_wall_seconds": 598.6277402499691
+      }
+    }
+  },
+  "physical_modulation_audit": {
+    "definition": {
+      "equal_scene": "Each common scene contributes equally, then prompt means compared.",
+      "height_m": "Recorded vertical_clearance, mean ground height; NOT mean obstacle clearance.",
+      "jerk_RMS_m_s3": "10 * recorded normalized_jerk: mean across agents of RMS third-position-difference jerk; not the mean acceleration-difference jerk used in the AAS behavior descriptor.",
+      "range": "max minus min of the three per-prompt means.",
+      "speed_m_s": "Recorded mean_speed, episode mean agent speed."
+    },
+    "limitation": "These are descriptive prompt-conditioned measurements with different evaluation seeds; not identical-state causal language interventions. Missing obstacle clearance/mean AAS jerk are not inferred from h_min or inverted from AAS.",
+    "models": {
+      "GLMA-Full_seed7": {
+        "common_scenes_all3_prompts": 12,
+        "equal_scene_weighted_prompt_means": {
+          "12": {
+            "height_m": 1.4888607757121912,
+            "jerk_RMS_m_s3": 0.4595732955079,
+            "speed_m_s": 0.6719500431756269
+          },
+          "13": {
+            "height_m": 1.5296708184980117,
+            "jerk_RMS_m_s3": 0.383145471764275,
+            "speed_m_s": 0.6158126774069236
+          },
+          "14": {
+            "height_m": 1.5080712939760466,
+            "jerk_RMS_m_s3": 0.395069621754649,
+            "speed_m_s": 0.6203634073590729
+          }
+        },
+        "equal_scene_weighted_ranges": {
+          "height_m": 0.040810042785820455,
+          "jerk_RMS_m_s3": 0.076427823743625,
+          "speed_m_s": 0.05613736576870332
+        },
+        "max_minus_min_of_prompt_means": {
+          "height_m": 0.04001956468856105,
+          "jerk_RMS_m_s3": 0.07792347045069131,
+          "obstacle_clearance_m": null,
+          "speed_m_s": 0.05458648076082706
+        },
+        "overall_AAS": {
+          "SD": 0.046861665942035766,
+          "mean": 0.2338737941399341,
+          "n": 50
+        },
+        "per_prompt": {
+          "12": {
+            "AAS": {
+              "SD": 0.007925471619852497,
+              "mean": 0.2630632666477384,
+              "n": 18
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.018915434477557933,
+              "mean": 1.4888425726680945,
+              "n": 18
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.021170409908302882,
+              "mean": 0.4593982443915057,
+              "n": 18
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.03320926225776445,
+              "mean": 0.67175709338633,
+              "n": 18
+            }
+          },
+          "13": {
+            "AAS": {
+              "SD": 0.04506418507796966,
+              "mean": 0.1855253173495578,
+              "n": 17
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.019503186568716212,
+              "mean": 1.5288621373566555,
+              "n": 17
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.021040064811818856,
+              "mean": 0.38147477394081436,
+              "n": 17
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.018391621115946683,
+              "mean": 0.617170612625503,
+              "n": 17
+            }
+          },
+          "14": {
+            "AAS": {
+              "SD": 0.030598631504632944,
+              "mean": 0.25364136749299543,
+              "n": 15
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.01818502964375661,
+              "mean": 1.5080988252033225,
+              "n": 15
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.02279791384804063,
+              "mean": 0.39507902286107577,
+              "n": 15
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.015427167252702783,
+              "mean": 0.6203174290802527,
+              "n": 15
+            }
+          }
+        },
+        "raw_descriptor_availability": "No behavior array or per-episode mean AAS descriptor in these 50 JSONs; zero NPZ files for this config. Speed and height are present; mean obstacle clearance and AAS mean acceleration-jerk are unavailable."
+      },
+      "Joint_1stage": {
+        "common_scenes_all3_prompts": 12,
+        "equal_scene_weighted_prompt_means": {
+          "12": {
+            "height_m": 1.4933093634436394,
+            "jerk_RMS_m_s3": 0.2118717659256013,
+            "speed_m_s": 0.3963784844041303
+          },
+          "13": {
+            "height_m": 1.4993975537624815,
+            "jerk_RMS_m_s3": 0.22649567750564079,
+            "speed_m_s": 0.4142372310444648
+          },
+          "14": {
+            "height_m": 1.5029749190749646,
+            "jerk_RMS_m_s3": 0.24938653069799263,
+            "speed_m_s": 0.4394171997272665
+          }
+        },
+        "equal_scene_weighted_ranges": {
+          "height_m": 0.009665555631325207,
+          "jerk_RMS_m_s3": 0.037514764772391324,
+          "speed_m_s": 0.04303871532313619
+        },
+        "max_minus_min_of_prompt_means": {
+          "height_m": 0.00970370284413491,
+          "jerk_RMS_m_s3": 0.037650130101643864,
+          "obstacle_clearance_m": null,
+          "speed_m_s": 0.043127990653553994
+        },
+        "overall_AAS": {
+          "SD": 0.027515569396655153,
+          "mean": -0.2556291981885615,
+          "n": 50
+        },
+        "per_prompt": {
+          "12": {
+            "AAS": {
+              "SD": 0.004992399925246632,
+              "mean": -0.2423755000819667,
+              "n": 18
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.009815466047416463,
+              "mean": 1.4933000348331325,
+              "n": 18
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.009325930523369027,
+              "mean": 0.21181568095693318,
+              "n": 18
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.023143120700857552,
+              "mean": 0.39636967678184587,
+              "n": 18
+            }
+          },
+          "13": {
+            "AAS": {
+              "SD": 0.003512522293747663,
+              "mean": -0.23361269068647253,
+              "n": 17
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.010539794737370546,
+              "mean": 1.4988067852354088,
+              "n": 17
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.010008812741147828,
+              "mean": 0.2255632909398591,
+              "n": 17
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.02540976908326935,
+              "mean": 0.4139092400789187,
+              "n": 17
+            }
+          },
+          "14": {
+            "AAS": {
+              "SD": 0.00160550625776462,
+              "mean": -0.29648567775217605,
+              "n": 15
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.009751751576620579,
+              "mean": 1.5030037376772674,
+              "n": 15
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.012635616944323504,
+              "mean": 0.24946581105857704,
+              "n": 15
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.019036273761791248,
+              "mean": 0.43949766743539986,
+              "n": 15
+            }
+          }
+        },
+        "raw_descriptor_availability": "No behavior array or per-episode mean AAS descriptor in these 50 JSONs; zero NPZ files for this config. Speed and height are present; mean obstacle clearance and AAS mean acceleration-jerk are unavailable."
+      },
+      "SFM": {
+        "common_scenes_all3_prompts": 12,
+        "equal_scene_weighted_prompt_means": {
+          "12": {
+            "height_m": 1.451043951210252,
+            "jerk_RMS_m_s3": 0.45931495214101753,
+            "speed_m_s": 0.5292210358460837
+          },
+          "13": {
+            "height_m": 1.4510564473268595,
+            "jerk_RMS_m_s3": 0.4589300390075253,
+            "speed_m_s": 0.5292692832841785
+          },
+          "14": {
+            "height_m": 1.4516234763490903,
+            "jerk_RMS_m_s3": 0.4588231975346788,
+            "speed_m_s": 0.5288367783775737
+          }
+        },
+        "equal_scene_weighted_ranges": {
+          "height_m": 0.0005795251388382994,
+          "jerk_RMS_m_s3": 0.0004917546063387124,
+          "speed_m_s": 0.00043250490660484697
+        },
+        "max_minus_min_of_prompt_means": {
+          "height_m": 0.0022445440632250513,
+          "jerk_RMS_m_s3": 0.0018793053807935611,
+          "obstacle_clearance_m": null,
+          "speed_m_s": 0.00298857571941602
+        },
+        "overall_AAS": {
+          "SD": 0.12360162997183431,
+          "mean": -0.07613724788656932,
+          "n": 50
+        },
+        "per_prompt": {
+          "12": {
+            "AAS": {
+              "SD": 0.12286057326465959,
+              "mean": 0.012749581790970086,
+              "n": 18
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.049890827933717866,
+              "mean": 1.4508512405549374,
+              "n": 18
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.02442139865577332,
+              "mean": 0.4593999522764121,
+              "n": 18
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.04674163789699076,
+              "mean": 0.5292718274248496,
+              "n": 18
+            }
+          },
+          "13": {
+            "AAS": {
+              "SD": 0.07429795950911858,
+              "mean": -0.1325382675825651,
+              "n": 17
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.05105208469900804,
+              "mean": 1.4494788331413961,
+              "n": 17
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.022978563399991814,
+              "mean": 0.45752064689561855,
+              "n": 17
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.04688271992301911,
+              "mean": 0.5319041657881958,
+              "n": 17
+            }
+          },
+          "14": {
+            "AAS": {
+              "SD": 0.11337646738904947,
+              "mean": -0.11888028784415469,
+              "n": 15
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.05083513502046424,
+              "mean": 1.4517233772046212,
+              "n": 15
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.02439996728388426,
+              "mean": 0.4588291666066252,
+              "n": 15
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.047158596958638874,
+              "mean": 0.5289155900687798,
+              "n": 15
+            }
+          }
+        },
+        "raw_descriptor_availability": "No behavior array or per-episode mean AAS descriptor in these 50 JSONs; zero NPZ files for this config. Speed and height are present; mean obstacle clearance and AAS mean acceleration-jerk are unavailable."
+      },
+      "VLM-Social-Nav": {
+        "common_scenes_all3_prompts": 12,
+        "equal_scene_weighted_prompt_means": {
+          "12": {
+            "height_m": 1.4002618021739242,
+            "jerk_RMS_m_s3": 0.5030427103399732,
+            "speed_m_s": 0.8540467209030421
+          },
+          "13": {
+            "height_m": 1.4000444099545242,
+            "jerk_RMS_m_s3": 0.4259685825530661,
+            "speed_m_s": 0.7438870903280849
+          },
+          "14": {
+            "height_m": 1.400015582643933,
+            "jerk_RMS_m_s3": 0.40492683248804223,
+            "speed_m_s": 0.721418249929673
+          }
+        },
+        "equal_scene_weighted_ranges": {
+          "height_m": 0.000246219529991043,
+          "jerk_RMS_m_s3": 0.09811587785193093,
+          "speed_m_s": 0.13262847097336916
+        },
+        "max_minus_min_of_prompt_means": {
+          "height_m": 0.00024621918639922136,
+          "jerk_RMS_m_s3": 0.09786639532874719,
+          "obstacle_clearance_m": null,
+          "speed_m_s": 0.13275498014236298
+        },
+        "overall_AAS": {
+          "SD": 0.05693456971431247,
+          "mean": 0.20586085652088584,
+          "n": 50
+        },
+        "per_prompt": {
+          "12": {
+            "AAS": {
+              "SD": 0.0009341683181497152,
+              "mean": 0.2687177103141687,
+              "n": 18
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.00017361136786390432,
+              "mean": 1.4002624425018115,
+              "n": 18
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.017296844745043758,
+              "mean": 0.5030378171840747,
+              "n": 18
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.028615582161999546,
+              "mean": 0.8540247068819589,
+              "n": 18
+            }
+          },
+          "13": {
+            "AAS": {
+              "SD": 0.023701904336405354,
+              "mean": 0.14350758392156848,
+              "n": 17
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.00011505407934037474,
+              "mean": 1.4000460160370645,
+              "n": 17
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.01977156646460899,
+              "mean": 0.4258259661773418,
+              "n": 17
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.018270043676562264,
+              "mean": 0.7438221549526612,
+              "n": 17
+            }
+          },
+          "14": {
+            "AAS": {
+              "SD": 0.029616392832470913,
+              "mean": 0.2010996742481729,
+              "n": 15
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.00010634984414942998,
+              "mean": 1.4000162233154123,
+              "n": 15
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.02165082785189262,
+              "mean": 0.4051714218553275,
+              "n": 15
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.01803446982023349,
+              "mean": 0.7212697267395959,
+              "n": 15
+            }
+          }
+        },
+        "raw_descriptor_availability": "No behavior array or per-episode mean AAS descriptor in these 50 JSONs; zero NPZ files for this config. Speed and height are present; mean obstacle clearance and AAS mean acceleration-jerk are unavailable."
+      },
+      "w/o L_topo": {
+        "common_scenes_all3_prompts": 12,
+        "equal_scene_weighted_prompt_means": {
+          "12": {
+            "height_m": 1.4738191284162596,
+            "jerk_RMS_m_s3": 0.25384015980858093,
+            "speed_m_s": 0.49491422002808155
+          },
+          "13": {
+            "height_m": 1.4749817977604343,
+            "jerk_RMS_m_s3": 0.2710160036049317,
+            "speed_m_s": 0.5138871853696952
+          },
+          "14": {
+            "height_m": 1.4760333800415484,
+            "jerk_RMS_m_s3": 0.24608375011904518,
+            "speed_m_s": 0.48395373690651894
+          }
+        },
+        "equal_scene_weighted_ranges": {
+          "height_m": 0.0022142516252887656,
+          "jerk_RMS_m_s3": 0.02493225348588654,
+          "speed_m_s": 0.029933448463176304
+        },
+        "max_minus_min_of_prompt_means": {
+          "height_m": 0.002266276736434758,
+          "jerk_RMS_m_s3": 0.02374037445252139,
+          "obstacle_clearance_m": null,
+          "speed_m_s": 0.030852192628486763
+        },
+        "overall_AAS": {
+          "SD": 0.03341424603678062,
+          "mean": -0.24990054537674936,
+          "n": 50
+        },
+        "per_prompt": {
+          "12": {
+            "AAS": {
+              "SD": 0.01576822534265507,
+              "mean": -0.21899716518576154,
+              "n": 18
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.013504790022486455,
+              "mean": 1.4738028860697676,
+              "n": 18
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.015325734050146606,
+              "mean": 0.25377203166349777,
+              "n": 18
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.04222266906896878,
+              "mean": 0.4948921624283409,
+              "n": 18
+            }
+          },
+          "13": {
+            "AAS": {
+              "SD": 0.002835377512703394,
+              "mean": -0.24184505198309628,
+              "n": 17
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.014066630883342255,
+              "mean": 1.4739462182205845,
+              "n": 17
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.017560690879179726,
+              "mean": 0.269941263361322,
+              "n": 17
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.05380416480650935,
+              "mean": 0.5149714731147205,
+              "n": 17
+            }
+          },
+          "14": {
+            "AAS": {
+              "SD": 0.0013272361737983762,
+              "mean": -0.29611416078540825,
+              "n": 15
+            },
+            "AAS_descriptor_mean_jerk_m_s3": null,
+            "height_m": {
+              "SD": 0.013424201879606919,
+              "mean": 1.4760691628062024,
+              "n": 15
+            },
+            "jerk_RMS_m_s3": {
+              "SD": 0.01539347027443011,
+              "mean": 0.24620088890880062,
+              "n": 15
+            },
+            "obstacle_clearance_m": null,
+            "speed_m_s": {
+              "SD": 0.03516750233668359,
+              "mean": 0.4841192804862337,
+              "n": 15
+            }
+          }
+        },
+        "raw_descriptor_availability": "No behavior array or per-episode mean AAS descriptor in these 50 JSONs; zero NPZ files for this config. Speed and height are present; mean obstacle clearance and AAS mean acceleration-jerk are unavailable."
+      }
+    },
+    "prompt_counts": {
+      "12": 18,
+      "13": 17,
+      "14": 15
+    },
+    "source_hashes": {
+      "GLMA-Full_seed7": {
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42000_prompt12_scenehospital_wards_0.json": "c4f40268c8ebc6f988a0c1191bf4f5d36aab1678aa275c67a8beedc69bbeb786",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42001_prompt13_scenehospital_wards_1.json": "2b99b7b65e34ffdaa74cec5d58c578374e73c1119e3d0a2c4e4923e9871dd7f0",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42002_prompt14_scenehospital_wards_2.json": "6853fa5edcc41ec9980cd48962233d25246938fa42164ddc37d34aca12df06ab",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42003_prompt12_scenehospital_wards_3.json": "dc44ebbffbb2852e35cb17356de34a6f8c406c9259272b47a143526101e068d4",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42004_prompt13_scenehospital_wards_0.json": "a010ff6d77aadc795cf846bc2bfe9c4ea4526eaee3115c9166c4480cd20704ac",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42005_prompt14_scenehospital_wards_1.json": "934b8d436a16bcc40e2cb564e704f4ca7a41dd01484f274a3a8fcdbb5ec9fd52",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42006_prompt12_scenehospital_wards_2.json": "1e5f92d731a5c0cb9bc5994cd055abc87e4601ba24e372f77fbf7013f8aed860",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42007_prompt13_scenehospital_wards_3.json": "75bf3a597463e66ad51071870aa822ab2867d323fe46d45334c2c475428cdbed",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42008_prompt14_scenehospital_wards_0.json": "79b8977a3013bc523dcfe9b5428feca8f7be59e2aa4b99a741b9ba3ab4775072",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42009_prompt12_scenehospital_wards_1.json": "46ac05b3ec6230ff419a7beff34a31b605943ca8107a588641047ef8ddd6c998",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42010_prompt13_scenehospital_wards_2.json": "af15e179d2abb4145458921aed68683f7dd123bd5fd8879a9669153c7d2fc7a7",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42011_prompt14_scenehospital_wards_3.json": "37ea04c81de4bffbbc61b4b090dbfe7ecce52ad759d009d981db327bb06f7040",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42012_prompt12_scenehospital_wards_0.json": "4a9cd15f76746a1679bbdfd26bdfbcd846b5cc7d1267e81d36faf095e752fe5b",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42013_prompt13_scenehospital_wards_1.json": "1d35287372aede64a8e17c40e98b9b4f09d7e49ace07a0f0e6f2eb73ad4fab2d",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42014_prompt14_scenehospital_wards_2.json": "ac5df5fc574c94f65cd86bb32c484511a49d6d8242efaa3dae194637d19b7c4e",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42015_prompt12_scenehospital_wards_3.json": "6fac11327984d7b965f7ef469a23ffa45bee352cebcb01624ea957b9247f2c39",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42016_prompt13_scenehospital_wards_0.json": "ccb3887fbb12bd1346a4e381e9365714fcae1c8722778a85c4210c9a142b6800",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42017_prompt12_scenefactory_floors_0.json": "7a0f7968f9167ebfe79306005de95dc7d6f800cf61f1acbc66681bfe14eafa39",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42018_prompt13_scenefactory_floors_1.json": "707c418e9377afe2871db1cb66dd27ba03699d1e4c13ddf6ca37d4a3b5e538b6",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42019_prompt14_scenefactory_floors_2.json": "0536073274f45578d8fabaf0299f3265efa4f5aea78e57112e985194b28638ef",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42020_prompt12_scenefactory_floors_3.json": "57847e6a3df9dac70472644692247deac774d36836d51e9a992043e95ee3b8f3",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42021_prompt13_scenefactory_floors_0.json": "440692d4e8791835671a9c04e40e2f8ed90004305335a8028649fdf6741a93ac",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42022_prompt14_scenefactory_floors_1.json": "fa48329ac9ac7c68c1ce4d5cb92b114bd5b68845f83299aa69bccdf3dcd54d3e",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42023_prompt12_scenefactory_floors_2.json": "87b4442b2eb68915913b05e07a827867a072e2f7454f86ca924034dca778d4bb",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42024_prompt13_scenefactory_floors_3.json": "9b3b31abbdadf9a152d0b8a8524a9d82edd08a21072293a280a88f8cd4d7b442",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42025_prompt14_scenefactory_floors_0.json": "fb388fc0f71be8909bfb2094a5b6da779acf76a8a81d8c7d01aa4a89ecc0ed3f",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42026_prompt12_scenefactory_floors_1.json": "1d33a5d8d612da247dc0b11039df7552b26e6e1ffc8bfaa1d4f01fd7227aa945",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42027_prompt13_scenefactory_floors_2.json": "6857d734db7d31074fd43ce984547db2226adae7ccb3ef07ea57712621830025",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42028_prompt14_scenefactory_floors_3.json": "c47538b36646b2fcc529ec6f04472c0ed1f67c08162b9f0e9100efe183261737",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42029_prompt12_scenefactory_floors_0.json": "dab439783835c4aa6b3b8157dc3f3ef1c8700e545adeaea7c0220dbbced3d46e",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42030_prompt13_scenefactory_floors_1.json": "c9786a8fd9c7aa25e67a7842b832f572503c436324a66485a547189a111f1aea",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42031_prompt14_scenefactory_floors_2.json": "ef2882e35b521d3117177dbcd7fcc22c781ecadcd9e47e936fe81da864e32080",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42032_prompt12_scenefactory_floors_3.json": "b1324f3f6f35826083b680743a5013c370c35cf691bdf8eb518e94b4886058d8",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42033_prompt13_scenefactory_floors_0.json": "0b512b64ee839da9f31b62e11f2613560a4344216f8e1654cbdfca9e3eb7bef2",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42034_prompt12_sceneurban_plazas_0.json": "ff294b1898e2378ccdf27cd5b3035fd08a5cc3fedf7484088bdd706030d98e43",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42035_prompt13_sceneurban_plazas_1.json": "4ec5bee7f0a5ac96a273de6378ac2a86287b18b14940c59ae0e826dad4dc9be3",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42036_prompt14_sceneurban_plazas_2.json": "a25d9e457e2180e2fafb2ab78b029a2006328c6c3e7699df0e7adefa08a7f6aa",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42037_prompt12_sceneurban_plazas_3.json": "db0b8328ba7a94c015053b5f7d974024e5e5c112a2a8d158c4a64f59c2367fce",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42038_prompt13_sceneurban_plazas_0.json": "c19f746480bcab42a2fcea6c814a494bd1325b680a7a779b4f152f73696bcc01",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42039_prompt14_sceneurban_plazas_1.json": "7c715a4de2ca4deb6edd873ad36705cf4a27a34a2bc76ed2cd5275a525994c01",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42040_prompt12_sceneurban_plazas_2.json": "bbeeb7425798b19510038a00f17d8dfb9838ad02a22233c1865bd2ea9dc33a43",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42041_prompt13_sceneurban_plazas_3.json": "3930bf98e83227eb367050b871e9a26c7d0f996393edcb4f4438cdac3f6ee557",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42042_prompt14_sceneurban_plazas_0.json": "211fdba9fc187e006e9a0ad8d48dc51cf45ef1c98c67c6b1b72b9ee93c96d9da",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42043_prompt12_sceneurban_plazas_1.json": "5c2622b3d9aa400179b01da5c9dbe6cd8c4a78c32749347d4d369b6f46d44a7f",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42044_prompt13_sceneurban_plazas_2.json": "2a194b58f1f3d8f6ba72f16e3550ed8befc85860cd0f844f56a85e134cf010cb",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42045_prompt14_sceneurban_plazas_3.json": "601f4f3e745460af251f11990725893dafab3f70a1cac22dd6831afdd426ef2b",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42046_prompt12_sceneurban_plazas_0.json": "9a66e92bd1bc97ca4d8a8745bd38961dbca5018d2e8af1e9e4ede4595d927ee2",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42047_prompt13_sceneurban_plazas_1.json": "c73c3cccb4af2e27a7665d5509acc72a309396cf7fc6fcbe3e7acff93a3e2ee7",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42048_prompt14_sceneurban_plazas_2.json": "5fc00b026013474aa768d342613d4156c23a6d50d72709c9c4bcb402d32944ab",
+        "results/m3_full/configs/GLMA-Full__hocbf/episodes/seed42049_prompt12_sceneurban_plazas_3.json": "ca49add0afd39e1b9b10966983aa88f7da20a471c74f9b5da287e686aab8c4ca"
+      },
+      "Joint_1stage": {
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42000.json": "f250a834c4cc5c0c1531e834d504577ddf0ebd942b7f5029786e126863affa0f",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42001.json": "f29c94f04f57e08a4196e5ea3d04983f596072a347b43c18dcdeca0babbad03d",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42002.json": "174887a8ca7988eb2dda299923518dde6671f22983de1c5538bfc087a6a0e11f",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42003.json": "63f733b27a72c3b5284c87749c0d37dda269c41ecc772d21d5076221c8b50860",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42004.json": "398ccc70eab63e56b9e7a196f25dabd1d44c20dbed57161293e7f042a6953252",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42005.json": "931d0709d9555cde3f4c1da4fbdecc9dcf1a29e87aa110ee2b21d06bc1fe3d18",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42006.json": "051e74f6d6bebb52e05d5e309935bb63e8e81b82e1f37d563604b8aa19993845",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42007.json": "0487062dae5e52a99329ac5486d569f81a692bf6afaaa507d5f5c6ffe7aeada3",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42008.json": "2b1ca1268e77cd54f95f8b3dea2f56fcca1753993504a916a952c2eec1b0bec4",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42009.json": "a42f1c9ff89ce06c8eb7eea1de40658b3f5664e69ad79785b77896baf08e0c9f",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42010.json": "29febb6719c042433cf046d6d79594c41bb77a46b022f9ab28ddd631a6ec7a30",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42011.json": "6310420779936bf019e1e69bda54e50bbd3a5c5def9610711e391fab12a85b4b",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42012.json": "d43d4b0fb3f7b1d945858d9e7982969a1b2253d932295bfbb1d386e356ae5c96",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42013.json": "db6456e4e32aea1e69a7b1046b1224a85ed2194fe691dffe59bfa4de9d69dfb2",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42014.json": "bfbfd563a876107d3bffd3f86f1038d786c34b3d0126d29eb737a33d8c910562",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42015.json": "036b1142616d7334f4b064b3b46038f8bb0a079bfee7d7a0aa8d68d78f9f3095",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42016.json": "df4db266919f49c72a29dcaded9a60a478306376df1219f66f77d32bf986bdb6",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42017.json": "3c7a221ea45598cd5e63a35159b54dd79d9ac1fb7bf09fe760e68d2efc985aac",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42018.json": "4a46c632fbf82ef484cb51b277172edc79891b666da68b4f5a1d3baa76c93ad2",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42019.json": "68ee1d74a2742bff972b28ba6983a297d43e3f24fa7749a382730b5d5158bc8c",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42020.json": "eb14503c440209c362928fafbb420af386cead84775d89abedee972980734529",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42021.json": "01bec672a7eee6271ed211808711a0baf6dc56ca23d3bc4f2b07532531d9d85d",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42022.json": "055a5b47cab2e3ae5cdc028689600e8c3f8678b544c2e0c8256a5f3fae565556",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42023.json": "d4d850210932782d4117b9367d38a86f535284cd45049d5a895c1b2c1ea37f29",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42024.json": "4f383aba5f42fe3e626defdcd0e83966a92e3eaa7f2b92b630f159f16f2e176e",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42025.json": "44729dfb05b842e7876ff98aa2a98911f714520fa8fd2cb00588be8a037b8dde",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42026.json": "8047366c991eee7abfa724c00834593f10d3ddbad6262efe59ab563dc1b08b70",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42027.json": "ba223ed793673025dfb43492f79080a8216add3598fc905907aa79992c7cfe56",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42028.json": "7fbb53fc880b6d2602f6f68e6d30c4dd1586b02e332afe4c84b4e7fbd2b12ad1",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42029.json": "ae1fdc32ed0ba04e3169925a9a4a212d9e5d558e0ecebeccf602fa3054623d57",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42030.json": "9bcd6e026e12bb2b13a1ae3c2a2b1e29cb20d244b2901f81e3df8d6656583cca",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42031.json": "9b9aac6dab5d67804f8efece84d5654ac8e8390fc35843a7ea03a7a4cecee0b3",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42032.json": "03a149deb9a4964c83ea3342c2320c1c019256aa9a6889bc22b9d14d1f24fd82",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42033.json": "57c77066740b8da7e69f183413221d00c5202269a54fdfadf79d4479fd9030c4",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42034.json": "14c4a5ae5f3fddbef0556985c95515764f04234a734920989bff3e6d429d2cf5",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42035.json": "0d4ffa2a59df7fbb725b754f862cde878778a2fbbf0b67e6c7db6e7cc0696749",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42036.json": "23815a7a07e15af2ebd34dfb8357abb4184b95b14be55bd667858b8504856db3",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42037.json": "7108b409c067892303b40c17782347b6ab454ac8c47409bd5805b5385d186891",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42038.json": "92b9375b9b52a792f93a8b90eeeefe288c2b614a9b5c671ccc6b379dea273b3d",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42039.json": "e35d99afe1804143f12c7f6cd15534f0e748e7e55a00c0310717feb88aa83891",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42040.json": "e1eeefeda68c57c911c4857f8f5c35af224bddcbcb0058a049279baf8e970ad1",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42041.json": "bd0487e784abcfe8fe7bfb7d8bc154290b0a0aba1da89e1ed1607dd64f87977c",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42042.json": "e6b37211a52ae7025465a83a9b8266656b066740d9233eaeb9ad53ef06a30aa9",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42043.json": "e691e66724c6c646de2cd76737210fe6fa758122ee1fe8f6310574ff6a8592ef",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42044.json": "91a41be1acfc8a442861c3c72a947bce9bb74d2f93eddf817a935eded48a4e5b",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42045.json": "803048dede9c0f89469db4c55af7ba9f9ee301bedf83c36db6d0d517cdbba783",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42046.json": "f88326db4f9a64ea2a9caf310b98432ca4b099f3adc1ff032618c280b92d0292",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42047.json": "65d9b943914e6a89403ba5b365759858ab3a608eb1f4d64d3599464061684f5b",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42048.json": "b9cd1de45ec48885e2f3c83bdc34b42cf20861143c5fe8953796f76071445b11",
+        "results/reviewer_audits/final_joint_ablation_v3/evaluation50/episodes/seed42049.json": "1190ed577ae94dcaecedd113a2c4652a9b027399ed7db5566ac5a400979b4b8a"
+      },
+      "SFM": {
+        "results/m3_full/configs/SFM__off/episodes/seed42000_prompt12_scenehospital_wards_0.json": "8329e3a8bcce2f26a96f8c93021f3886431d28de2c569d976c11ec5099204d32",
+        "results/m3_full/configs/SFM__off/episodes/seed42001_prompt13_scenehospital_wards_1.json": "689d4c30d997ee635e2a77768a4b7a159db0cea5f8de43ad280075eca1ced827",
+        "results/m3_full/configs/SFM__off/episodes/seed42002_prompt14_scenehospital_wards_2.json": "dab766e8ae75d6341498e4f161e14ccff9f0b8742f45f46fedea07c05ebffbbf",
+        "results/m3_full/configs/SFM__off/episodes/seed42003_prompt12_scenehospital_wards_3.json": "893f461cea756224b8d0c0751baeb62e417e4b9618c6b78d630263479ad8485f",
+        "results/m3_full/configs/SFM__off/episodes/seed42004_prompt13_scenehospital_wards_0.json": "6ec29bacfef057cedce056dcff241f72c29cda504e1cb22706e60bdb611d9fcd",
+        "results/m3_full/configs/SFM__off/episodes/seed42005_prompt14_scenehospital_wards_1.json": "27c66ecd16e010fd239d2e9b4184a6e4b155c463b62a6e06f7098b6ecc347102",
+        "results/m3_full/configs/SFM__off/episodes/seed42006_prompt12_scenehospital_wards_2.json": "77e3f8ee90d1e144e2965ff00e0013c0baa953692820e82371a2167a1f4e9da3",
+        "results/m3_full/configs/SFM__off/episodes/seed42007_prompt13_scenehospital_wards_3.json": "87c0711982f6e72f779d38fd7f208b21942d6541f69e4486f3842cdce554e31b",
+        "results/m3_full/configs/SFM__off/episodes/seed42008_prompt14_scenehospital_wards_0.json": "3e64dbbad4286ff6d706913792f7b9f49cc85044e04599be6aba2e099c4f4948",
+        "results/m3_full/configs/SFM__off/episodes/seed42009_prompt12_scenehospital_wards_1.json": "e397e07edbfa768607c5f527d8d3fbffb7ae38cbf6e0caa84a74c301729132ec",
+        "results/m3_full/configs/SFM__off/episodes/seed42010_prompt13_scenehospital_wards_2.json": "384ce8841ab400ba3211f13bad4a4d31373128cbe8c2c7b7a215d0e1d3db063a",
+        "results/m3_full/configs/SFM__off/episodes/seed42011_prompt14_scenehospital_wards_3.json": "0ad4bf4f824c920de58ac1f3e075197ffbb10a32b084d4848995c11bc46a4142",
+        "results/m3_full/configs/SFM__off/episodes/seed42012_prompt12_scenehospital_wards_0.json": "9ba25dbda9ec093f79d5ec134ae3d625d227bc8a2a33b5dbd156f412a5059a02",
+        "results/m3_full/configs/SFM__off/episodes/seed42013_prompt13_scenehospital_wards_1.json": "b3a4169cba980f42dcef482690dda0b9d84b9c9ba1cfb00c02a1462a1bf438bc",
+        "results/m3_full/configs/SFM__off/episodes/seed42014_prompt14_scenehospital_wards_2.json": "813422f3979f441c2649d95012d4ef9fb45a5478b260edeef44ca032078f674b",
+        "results/m3_full/configs/SFM__off/episodes/seed42015_prompt12_scenehospital_wards_3.json": "fb0749d2b135ebc0477ffde549e0306a20d4188a612f31424737878505ead1ba",
+        "results/m3_full/configs/SFM__off/episodes/seed42016_prompt13_scenehospital_wards_0.json": "639f7a03a5cd4fa9f85c873526c88f42b1e1f7f7ca652f763b48f40205a3e6b1",
+        "results/m3_full/configs/SFM__off/episodes/seed42017_prompt12_scenefactory_floors_0.json": "e386643e141080411f4cbd85cc077758bc5fb731f8800835766934693ae0da57",
+        "results/m3_full/configs/SFM__off/episodes/seed42018_prompt13_scenefactory_floors_1.json": "57fee30d1711783bdb09a5ba8406795bab1791f4aca2e175697a2fa038adcaaa",
+        "results/m3_full/configs/SFM__off/episodes/seed42019_prompt14_scenefactory_floors_2.json": "e295960d621572665247c5315dbc5f19924cceb1ebe79c54546767e097a4c76d",
+        "results/m3_full/configs/SFM__off/episodes/seed42020_prompt12_scenefactory_floors_3.json": "baf606f9dc2af34137797d4f42bb97f7737ad88f02c1172dffbe1273749e35d4",
+        "results/m3_full/configs/SFM__off/episodes/seed42021_prompt13_scenefactory_floors_0.json": "c7d04110b841ec7bbe94b88b215477de0579414fce439df6da26ed306929f915",
+        "results/m3_full/configs/SFM__off/episodes/seed42022_prompt14_scenefactory_floors_1.json": "9d7c415bf56de89699dcdfa6c16f65ca469456e1600769997f3d38bdffbc4aaa",
+        "results/m3_full/configs/SFM__off/episodes/seed42023_prompt12_scenefactory_floors_2.json": "d53c026340dd9c9e5d30ee702595dec108b67c69d3dfbcac0fb062fb3d8fac3e",
+        "results/m3_full/configs/SFM__off/episodes/seed42024_prompt13_scenefactory_floors_3.json": "1eb50805177f9c8a09f6af1ba1d84dea41147207545c2b38bdabaa1c29f5825b",
+        "results/m3_full/configs/SFM__off/episodes/seed42025_prompt14_scenefactory_floors_0.json": "41bbe59e2b7674c2d8f7f0ff9a2b6387614b5f450b7d2bf40ad05fada4aa7d3d",
+        "results/m3_full/configs/SFM__off/episodes/seed42026_prompt12_scenefactory_floors_1.json": "0d7f63f35426ce01e7e41cf2bf9ef276610b9acf6fce8693714ada1b9cfdf73a",
+        "results/m3_full/configs/SFM__off/episodes/seed42027_prompt13_scenefactory_floors_2.json": "baec4d3997a4b4b13e781a0ba9d7b54da47a29ba27608b24028cf54afdd7b109",
+        "results/m3_full/configs/SFM__off/episodes/seed42028_prompt14_scenefactory_floors_3.json": "e3a4b3dcffd6ba763e29b9814250ab23e900a575422b9c4922f292572f83b77d",
+        "results/m3_full/configs/SFM__off/episodes/seed42029_prompt12_scenefactory_floors_0.json": "5d02f8873636b88710da61e7e8d8196daba27ed1f218d2b77f53c6cdf8222dc5",
+        "results/m3_full/configs/SFM__off/episodes/seed42030_prompt13_scenefactory_floors_1.json": "9ef7c790569b792e3f7f517f607f7856c0336bd1af1d2b80472eafe2f9637fe7",
+        "results/m3_full/configs/SFM__off/episodes/seed42031_prompt14_scenefactory_floors_2.json": "2b0af3e6c3b2fcc928b1eb204d00e5522437b61ac2f796db2a4066b6d2f41d54",
+        "results/m3_full/configs/SFM__off/episodes/seed42032_prompt12_scenefactory_floors_3.json": "3c6755b1d99d153848ace6083d5403ee9d5f983a793bce7dbe990dadae5db56b",
+        "results/m3_full/configs/SFM__off/episodes/seed42033_prompt13_scenefactory_floors_0.json": "05ee59344b0d3094f2e8815e4efc4ffaacd3d020392a545f8e15c5c08c89b05d",
+        "results/m3_full/configs/SFM__off/episodes/seed42034_prompt12_sceneurban_plazas_0.json": "dd24ec8483de5fbf669970baa0e3bc97ec9840c88f0ae996df96b15dce0f7e7b",
+        "results/m3_full/configs/SFM__off/episodes/seed42035_prompt13_sceneurban_plazas_1.json": "20d7a4a4a39e1403c8a609ee9c08197f7102cb5f32da57acf0a2fbb1282718e8",
+        "results/m3_full/configs/SFM__off/episodes/seed42036_prompt14_sceneurban_plazas_2.json": "5563dd4917e3b46e9d81e41dda37990f3f4edc3f517b6af5a2cde08ea4965847",
+        "results/m3_full/configs/SFM__off/episodes/seed42037_prompt12_sceneurban_plazas_3.json": "25d6705ab96a8ba2ff4d7b76fc698c8bf8376f6f5722179f0ec5b0e26fd46286",
+        "results/m3_full/configs/SFM__off/episodes/seed42038_prompt13_sceneurban_plazas_0.json": "6a9f6c46ce0722b2b42c9a7134fc9cacb23d7d2b857de0e3cf7b294ce7bc104c",
+        "results/m3_full/configs/SFM__off/episodes/seed42039_prompt14_sceneurban_plazas_1.json": "ad5aaddd4ed60e23fbead8983b51e64b5e165b485608a621b561647e9caa6e45",
+        "results/m3_full/configs/SFM__off/episodes/seed42040_prompt12_sceneurban_plazas_2.json": "066d60514eb31c0a114c0d0636fab1d88c3e2b23571980189a7fa486628cbfb1",
+        "results/m3_full/configs/SFM__off/episodes/seed42041_prompt13_sceneurban_plazas_3.json": "fb972155cd76e0c9d04a091bd04d6a7519a1f02ebf1d4ab02a33051ace9125aa",
+        "results/m3_full/configs/SFM__off/episodes/seed42042_prompt14_sceneurban_plazas_0.json": "6f55639fcf2d91396c7efbe7a02832d4ec37a425210a4a973b3f43b696a15eee",
+        "results/m3_full/configs/SFM__off/episodes/seed42043_prompt12_sceneurban_plazas_1.json": "2969620c964deca36c748c96e692a65546e6ee6d5f75cdc3dfe2d608d77985b9",
+        "results/m3_full/configs/SFM__off/episodes/seed42044_prompt13_sceneurban_plazas_2.json": "5e6ca4237cde71633dc5b3043d9cd8c78bc4d0251c1fb40f8a15cbb75662d220",
+        "results/m3_full/configs/SFM__off/episodes/seed42045_prompt14_sceneurban_plazas_3.json": "a1c8bec892adea2aa95bdded9aaf8bc78c4ea23b4ba3762bea45454306f9ed6a",
+        "results/m3_full/configs/SFM__off/episodes/seed42046_prompt12_sceneurban_plazas_0.json": "e7662a8524c2dbc67ebccb591893d125d4e54186cb29de524deef927642bdfb7",
+        "results/m3_full/configs/SFM__off/episodes/seed42047_prompt13_sceneurban_plazas_1.json": "f9f8b2bbffc79c0af4e11a4f89b334da32402d23e58a01cb0a94ab4c4b4d797d",
+        "results/m3_full/configs/SFM__off/episodes/seed42048_prompt14_sceneurban_plazas_2.json": "a668f8a9ac176124e17c4652751e591fd768b277e045cb87271131b278005f37",
+        "results/m3_full/configs/SFM__off/episodes/seed42049_prompt12_sceneurban_plazas_3.json": "cf68fb3e3d7e3ee41c3a94544e094d65992520a077615dc2b7ab439c734f42c7"
+      },
+      "VLM-Social-Nav": {
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42000_prompt12_scenehospital_wards_0.json": "f41bc96b0d9a953df22abf82410f9f4392a5a51a883bb920f6cadefd7b2d351b",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42001_prompt13_scenehospital_wards_1.json": "bec362f2cc54595ffa1a1f7c27e0535534bdefe1cbd25da73c7948570586089b",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42002_prompt14_scenehospital_wards_2.json": "6babd052aba347b0d9652d2bdb148e2b74d3cbbe07d30d36e8bd4afcc2c984b0",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42003_prompt12_scenehospital_wards_3.json": "aba8a12d5e1d509b5ecf29f0d9dc98573caab833544a155d3930a41074152209",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42004_prompt13_scenehospital_wards_0.json": "7d91ff346ef381ead593afd8a5d3cb09af7d39d9ade876ad10584e682d7d7f6e",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42005_prompt14_scenehospital_wards_1.json": "028279afe7ebdddd9cd5a42dde16a82da648dcebfdc5555a8cfac06a602bd165",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42006_prompt12_scenehospital_wards_2.json": "5639597e24c8581b41a6efc226c09fe80f8f474f4756880a551fa1a75222bdf1",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42007_prompt13_scenehospital_wards_3.json": "d0c00175b3506f3bbc2e8b30af91345fa2b1bf845415701f49497dfe45e9382f",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42008_prompt14_scenehospital_wards_0.json": "118b203d97526da7d5a4025222c1794b488fce77fa05fc0e0d95c710a831965d",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42009_prompt12_scenehospital_wards_1.json": "76ad479ceae98b3be37ea9155bfcf340eca3ad46f02059907239ae728fac8576",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42010_prompt13_scenehospital_wards_2.json": "255928213bc5105df3bce2268705d92bf539b3cb01de4e745ed1744db546c64b",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42011_prompt14_scenehospital_wards_3.json": "91a5027bdc9294cc19a551fc9bb6420f66151980f5f2c9b1123dced7e986f8de",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42012_prompt12_scenehospital_wards_0.json": "847e226fa4fdfe4b8d49810a6ff6f190f260beacae0be95adb6ded8496965b43",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42013_prompt13_scenehospital_wards_1.json": "daf36bda409b5df76a319e420a0e62455b1dcba358e96357a863d557bfe15cdb",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42014_prompt14_scenehospital_wards_2.json": "ee4ce05bf3a28b7c3a1aa70aac7d26bc87b8ce36db3d70613e613915d001fcf7",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42015_prompt12_scenehospital_wards_3.json": "466fa1ab324966f7c3b17332aaecc730e471a1be6b25d0d3b917047294f68530",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42016_prompt13_scenehospital_wards_0.json": "d62e657016fa4e13c27c8145f98dc622b5c041b8e9d63518a5688c1c35fa6c96",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42017_prompt12_scenefactory_floors_0.json": "f6ff08b3ef0e022f2fc9c968331eedb05b144769563cefa20f03c6682956b840",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42018_prompt13_scenefactory_floors_1.json": "483b5713425b653aee1098c2dc8cb69bcca5549daa8b5c4fd1b69d46d960b3ce",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42019_prompt14_scenefactory_floors_2.json": "9281b873ec5206badb87d8985f031cb80eccfb699c166a2b1dd600bc54fd4ce9",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42020_prompt12_scenefactory_floors_3.json": "8979c3c961cc9fba1f4931c4a67f56283bc95c9010f584de6b5bcb20849b5167",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42021_prompt13_scenefactory_floors_0.json": "db7a2be5f99beac5772a7ab43421480036e2455de7c9a6661adf129a9f8b191c",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42022_prompt14_scenefactory_floors_1.json": "9d04a4c2581dc793b5771e5d78a26180a24a8e11024983e4dcb1e2f2f62d1215",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42023_prompt12_scenefactory_floors_2.json": "4e416bd3488add181684857505a4a0eff03908e9e45d48aaf2bf43a0af0efb09",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42024_prompt13_scenefactory_floors_3.json": "d770c7c9a6ec869b9ef6d3b1c7361d00d73aa62c105e426be1bdb7820ad42c99",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42025_prompt14_scenefactory_floors_0.json": "89fa0fdd1145af03abb564210bc200e8821f10edeb28e7aaf091a77534e49547",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42026_prompt12_scenefactory_floors_1.json": "87689605feea640cdc5c3079106e2fe1fa626a8e5b38b0aa91df3d49aacb1db5",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42027_prompt13_scenefactory_floors_2.json": "e4ff3ca13d65287f318d27198e3e926a723adf60aa4ab491de27da642b3becfc",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42028_prompt14_scenefactory_floors_3.json": "0773a70f8bdd651500dcc0044fb8f7d3b19105258bf801169ff93c92b44c669f",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42029_prompt12_scenefactory_floors_0.json": "48cbdfd63f82c8f05172adbfcce518fe3261ad21988f4c8a1bb2e015e3a9712b",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42030_prompt13_scenefactory_floors_1.json": "782575f2e6fa8ab6173b5b85faa43a8cef773a21a7d77ce4a4d9317656685a0a",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42031_prompt14_scenefactory_floors_2.json": "8521a23922b5be72a58ea24b4fefa25bb189a2543a974c6522ea120b66d4294e",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42032_prompt12_scenefactory_floors_3.json": "9ffa7ca5d87ccea7f99f4f95251fcfdd8056bcd9a3880ec9b53ff02b9f24caa7",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42033_prompt13_scenefactory_floors_0.json": "f736099787539ef09a1c9a4457bfb0197a5909ce685f87f5be0a97e4d3c8d25f",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42034_prompt12_sceneurban_plazas_0.json": "c16d8e68a089528b6f123c3ca94bd2f68026d52b66cb3a3d15672ec12d2142bd",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42035_prompt13_sceneurban_plazas_1.json": "0c913b36ad6e0f4d98ac4413cc2bb5f11387c6a45b2e28799fdcc71edea717bc",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42036_prompt14_sceneurban_plazas_2.json": "c93ecf78fe4e4acb48fbc5e67370d06743fc6115456856ad1495f383213c2058",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42037_prompt12_sceneurban_plazas_3.json": "905b16756913b5e56c138671038eade2b674f2854890d5a3c2322c5fc97ee48b",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42038_prompt13_sceneurban_plazas_0.json": "216cea35a318de61689a7a14c1a17893702ba534b7afa776cb6a296803ba711f",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42039_prompt14_sceneurban_plazas_1.json": "17a5405c1aa72484a4b05937a4d459855c4be1a32ffb4a79871a103069865d78",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42040_prompt12_sceneurban_plazas_2.json": "a12484c379928fafb8af9924eb1d99a2cd5ca0f5c02fa539f96022bdfdf86f15",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42041_prompt13_sceneurban_plazas_3.json": "f2eabf181d5101f6119685b9a5eabda25f1ae52292cb5e7d20b17d135b765379",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42042_prompt14_sceneurban_plazas_0.json": "e8127c1b6462ce82b05e9a4552460663bab52e777d25645fab5e8eec9bb77a2a",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42043_prompt12_sceneurban_plazas_1.json": "c326368590f0235aa2308d5be8185b5cba56a543077d6c93a0d2862feee95898",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42044_prompt13_sceneurban_plazas_2.json": "b4942cbd342ccf6b917d1afe7b01dc57455c9630c59ecc5799cefff660893e31",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42045_prompt14_sceneurban_plazas_3.json": "828eb2aa342313b8c24e996c1b0ff1869ef54cb3326d64ab1bc4d641dbc7d238",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42046_prompt12_sceneurban_plazas_0.json": "8c980bdde09e0825f7b58f02ab6e7697517631e4e8e2fd5d9e145ad99b2e220c",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42047_prompt13_sceneurban_plazas_1.json": "f44d5c485e06bb4db58a50c4c278b6c16b95f0e6d6a9e12412a83848a3c57924",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42048_prompt14_sceneurban_plazas_2.json": "cf982df7b532652ccb4d6b867af72c7cf576891ea5ec21f317c54667a68decdf",
+        "results/m3_full/configs/VLM-Social-Nav__off/episodes/seed42049_prompt12_sceneurban_plazas_3.json": "d327d0aaeda7b44fff41682fd71d1d848245997c07d26fca074a12f315045808"
+      },
+      "w/o L_topo": {
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42000_prompt12_scenehospital_wards_0.json": "04067e55d09c11b163e0bb9dafedef748ff2e09b60fa58cfd98c173a1d8fae32",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42001_prompt13_scenehospital_wards_1.json": "266512e8fdfe228845160b56c0c86c730435cb2ab3de9556c8bb32d7263d6e74",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42002_prompt14_scenehospital_wards_2.json": "4e5915058ea9318a995c727aa6a4917bd599b89e1fef2f482389c97bf5f0869c",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42003_prompt12_scenehospital_wards_3.json": "91d3366e9a44cf82f4ed3c48fa93465cc92b47bf6ead061b30ea0df925ababde",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42004_prompt13_scenehospital_wards_0.json": "47520c9499022910ddaaa5718e6993dfdf445bdd1ce591cd87db8cc0f4c5ddb3",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42005_prompt14_scenehospital_wards_1.json": "fe6a459a74c3798707acab3148607e14259ee7b7ba4cc7a6b7d4e83bea791d3d",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42006_prompt12_scenehospital_wards_2.json": "0db2d24b547069b00430583bd6d581b48b0aad728af98186b7274fba585b270d",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42007_prompt13_scenehospital_wards_3.json": "91f8b7f05e1f2f92a29ca19266d0773cfb7a615ef7a190085419e8ab43335d18",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42008_prompt14_scenehospital_wards_0.json": "528ee3dfea04c573671848c8756075b9d802e6d266e845fec3bf2a3d059707ca",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42009_prompt12_scenehospital_wards_1.json": "1486dd3533b675f3cd370d0f6f3794b2fd859c3e02d016cc00e8cc9aed7779f8",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42010_prompt13_scenehospital_wards_2.json": "0281d48f2c5e836fd3f3322c506cbb7e776de0c35a8b8548b02a92fca1dae4cd",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42011_prompt14_scenehospital_wards_3.json": "fe4481f1e92ecabccf4ea908856a1ab1ebf13506feaf73c4313291255617133c",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42012_prompt12_scenehospital_wards_0.json": "99b4124c152be0af88ab5ffec710718782d26b0d0c1b096a8be70c7c3376d5d5",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42013_prompt13_scenehospital_wards_1.json": "2a3b29772279034c2c4b120d459c7f7dcc0b8900e69badebfe51694dbe978b46",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42014_prompt14_scenehospital_wards_2.json": "8770a79d0d612a1b51ed1cfddd5483006923cc4e4a2cf1da4a4cd59e764b6167",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42015_prompt12_scenehospital_wards_3.json": "d5b76784a62186580e2e81d673adcf09b2c5152507c43a09a6a7966c9a9aed0c",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42016_prompt13_scenehospital_wards_0.json": "cc2374ca0eb353fad68582127211d5c2a4aee7c70fcd30103ade7aa82878502b",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42017_prompt12_scenefactory_floors_0.json": "62316e22e051a9afc850f8589b090f4df991c57e37ff9983cb16893bf03ef692",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42018_prompt13_scenefactory_floors_1.json": "3a14782017b06e7884d8e682752fb762bba89cec4be8892f00592342ee0d6749",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42019_prompt14_scenefactory_floors_2.json": "af4465f9125b8989b98c4bc8d89dff6ee814c8aaa4788243541a60478f658f8b",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42020_prompt12_scenefactory_floors_3.json": "26fa321890a8f534cba2688962e05eb13c216b649e0c0985b1bedb837a880bdc",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42021_prompt13_scenefactory_floors_0.json": "3e12d50ba89df7c44f723c2f1ec590cebbac1d16cedabc8e3aa0187d0e741149",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42022_prompt14_scenefactory_floors_1.json": "f24600b26f5f23b571edafa8be7ed48760306f44622b9c1910c135883efdee77",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42023_prompt12_scenefactory_floors_2.json": "8a35b581e015a41fcec4995130441f2649ac2c0fe688c06f14ce45c177c51b23",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42024_prompt13_scenefactory_floors_3.json": "57fbd0e43b49dc733ae3487b3605f7f5da3d5cc4ebee80c01ee177a01b254359",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42025_prompt14_scenefactory_floors_0.json": "5e6a76bb69f05ba709651bd912f158d2797f8d174c4758547b8f46fdd72e11d9",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42026_prompt12_scenefactory_floors_1.json": "80d9dd9d9713df61c9d47dd41661276b85d1358a71c43f26df7284c500fc0947",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42027_prompt13_scenefactory_floors_2.json": "a4a0caee4db1d27d4fd31098867ae975611375da6409f9ff4417c3aab6364fc2",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42028_prompt14_scenefactory_floors_3.json": "c4a5cc0de2d2ddd07e67c6663be984c152becf15b0046fbcd6f5d6cc23f7598d",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42029_prompt12_scenefactory_floors_0.json": "978384c3a27c97c82b192f7351ebce810c208ccff5c34071e0cf31f681f02bfb",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42030_prompt13_scenefactory_floors_1.json": "e577d08f87fc0ec6c6b27613614c1dab4120ed9c98815a84fba9999796997af6",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42031_prompt14_scenefactory_floors_2.json": "6c61c72ec3c263eb59af93eec53a43b7862ccdc427b9806f0415b46ce14ee7ad",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42032_prompt12_scenefactory_floors_3.json": "af4167c42e70e23f4d0b19525cf0e8e0c1362b171ffaeba90fae59d0ab236d62",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42033_prompt13_scenefactory_floors_0.json": "0ae90f09b7b568b649a9c63f568e0cd070e556cca34248c0873cdc36cc9a9acf",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42034_prompt12_sceneurban_plazas_0.json": "03b6ac6c062451c587ef06c29c15df049f660735581e4bf3539bc6935cbae571",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42035_prompt13_sceneurban_plazas_1.json": "9271eb1dd1ff3f84daf0f10a718c64ab70946b8d88fba1db10ea496a327c2734",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42036_prompt14_sceneurban_plazas_2.json": "5cca480841294bd8db8b777fd3ab86a096cb51af76205164ec952ecb992a09e0",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42037_prompt12_sceneurban_plazas_3.json": "572eeb45ab2364f18348e0fbc11b3c5a2caab6e1e94f38d22776244cf2654e2a",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42038_prompt13_sceneurban_plazas_0.json": "80823126a9613d0fdba53ede86d904e1ab954da7414ecb0e323e249f78af558d",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42039_prompt14_sceneurban_plazas_1.json": "14bff5c6b89ab30f012813ad8ea3cd85f4c48f5cb3c2aa7b10d261185274a9a4",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42040_prompt12_sceneurban_plazas_2.json": "bd2747961b869624130841321c1cecf91556eaed9f5166edb37eb60457e69372",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42041_prompt13_sceneurban_plazas_3.json": "3c446e2f5bcd1438be553653164a697d8a6f4e076627b67aa13f5dd2fd9b5656",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42042_prompt14_sceneurban_plazas_0.json": "c9dae6afdc7184f1de59b31cee975b3972cd0b71322d8ea5f42eb0f1cf632755",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42043_prompt12_sceneurban_plazas_1.json": "5f287acec93a2a1b2dfd7d130f7072930032ba89bc3f6c8ec416acd0e6817a71",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42044_prompt13_sceneurban_plazas_2.json": "46a12b57b98d0573656547cd8bbec99c9260976e5f9a242fd74ea5cb285ea142",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42045_prompt14_sceneurban_plazas_3.json": "e917ad823cd9bd4b63ef92e25151e5490723c274cf9d34368a0f61280d32782e",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42046_prompt12_sceneurban_plazas_0.json": "f438f9e31b55c40bd8b6481cf2a1a5867fceaa4b0b6553670851692601001b4d",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42047_prompt13_sceneurban_plazas_1.json": "b56abca2334082b19775e89375410bbe0dfa4231f501d0ff651ee7e20e4536e4",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42048_prompt14_sceneurban_plazas_2.json": "d1c4c969660b3c50a36153312aa625928eabbeee35ed9ad38440be3efb2c6f04",
+        "results/m3_full/configs/ablation_no_ltopo/episodes/seed42049_prompt12_sceneurban_plazas_3.json": "fb554141ad8fe90452da8a381d5cea0a67d8e66377b91feee00af2e3b3acf938"
+      }
+    },
+    "status": "partial_missing_archived_fields"
+  },
+  "status": "complete",
+  "transition_definition": "stage1_transition_after_episode is the number of completed Stage1 episodes before the first active Stage2 episode; first_stage2_episode_ordinal=that count+1. No-transition seeds are reported as censored, not imputed."
+}
